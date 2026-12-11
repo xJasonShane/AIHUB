@@ -1846,5 +1846,514 @@
     ],
     "officialUrl": "https://docs.dev.runwayml.com/guides/models",
     "sourceName": "Runway Dev 官方文档"
+  },
+  {
+    "slug": "muse-spark-open",
+    "name": "Muse Spark Open",
+    "vendor": "meta",
+    "releaseDate": "2026-06-17",
+    "summary": "Meta 面向开放权重场景发布的 Muse 模型，权重可下载用于本地部署与二次微调；综合榜得分 25。",
+    "highlights": [
+      "开放权重发布，支持本地部署",
+      "综合榜收录，得分 25"
+    ],
+    "series": "Muse",
+    "category": "文本",
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://ai.meta.com",
+    "sourceName": "Meta AI 官网"
+  },
+  {
+    "slug": "muse-spark-1-3",
+    "name": "Muse Spark 1.3",
+    "vendor": "meta",
+    "releaseDate": "2026-08-20",
+    "summary": "Muse 系列均衡档模型，LiveBench 2.0 编程 84.4、推理 89.7。",
+    "highlights": [
+      "编程与推理能力均衡",
+      "面向日常开发与企业工作流"
+    ],
+    "series": "Muse",
+    "category": "文本",
+    "officialUrl": "https://ai.meta.com",
+    "sourceName": "Meta AI 官网"
+  },
+  {
+    "slug": "muse-wonder-1-0",
+    "name": "Muse Wonder 1.0",
+    "vendor": "meta",
+    "releaseDate": "2026-09-17",
+    "summary": "Muse Wonder 系列首个正式版本，推理榜 90.6、编程榜 74.9，数学榜 51.9。",
+    "highlights": [
+      "旗舰 Wonder 系列首个正式版",
+      "数学与推理表现突出"
+    ],
+    "series": "Muse",
+    "category": "推理",
+    "officialUrl": "https://ai.meta.com",
+    "sourceName": "Meta AI 官网"
+  },
+  {
+    "slug": "muse-ember-1-1",
+    "name": "Muse Ember 1.1",
+    "vendor": "meta",
+    "releaseDate": "2026-10-22",
+    "summary": "Muse 系列均衡档升级版本，综合榜 41，推理与编程分别为 90.6 与 78.2。",
+    "highlights": [
+      "综合榜排名第 17",
+      "推理与编程同步提升"
+    ],
+    "series": "Muse",
+    "category": "文本",
+    "officialUrl": "https://ai.meta.com",
+    "sourceName": "Meta AI 官网"
+  },
+  {
+    "slug": "muse-wonder-full",
+    "name": "Muse Wonder Full",
+    "vendor": "meta",
+    "releaseDate": "2026-11-05",
+    "summary": "Muse 系列旗舰版本，综合榜排名第 11（50 分），面向高难度专业任务。",
+    "highlights": [
+      "综合榜第 11 名（50 分）",
+      "旗舰档定位，覆盖复杂专业工作"
+    ],
+    "series": "Muse",
+    "category": "推理",
+    "officialUrl": "https://ai.meta.com",
+    "sourceName": "Meta AI 官网"
+  },
+  {
+    "slug": "grok-4-6",
+    "name": "Grok 4.6",
+    "vendor": "xai",
+    "releaseDate": "2026-08-12",
+    "summary": "Grok 4 系列升级版本，推理榜 91.2、编程榜 76.7。",
+    "highlights": [
+      "推理能力进入 91 分档",
+      "编程榜同步收录"
+    ],
+    "series": "Grok",
+    "category": "推理",
+    "officialUrl": "https://docs.x.ai/docs/models",
+    "sourceName": "xAI 模型文档"
+  },
+  {
+    "slug": "grok-4-7",
+    "name": "Grok 4.7",
+    "vendor": "xai",
+    "releaseDate": "2026-10-28",
+    "summary": "Grok 4.7 在综合榜得分 35（Xhigh 推理档），编程 73.1、推理 82.7。",
+    "highlights": [
+      "综合榜 35 分",
+      "提供 Xhigh 推理强度档位"
+    ],
+    "series": "Grok",
+    "category": "推理",
+    "officialUrl": "https://docs.x.ai/docs/models",
+    "sourceName": "xAI 模型文档"
+  },
+  {
+    "slug": "kimi-k3",
+    "name": "Kimi K3",
+    "vendor": "moonshot",
+    "releaseDate": "2026-05-14",
+    "summary": "Kimi K3 以开放权重形式发布，推理榜 90.7，编程榜 53.1。",
+    "highlights": [
+      "开放权重发布",
+      "推理榜 90.7"
+    ],
+    "series": "Kimi",
+    "category": "推理",
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://platform.moonshot.cn/docs",
+    "sourceName": "月之暗面开放平台文档"
+  },
+  {
+    "slug": "kimi-k3-1-pro",
+    "name": "Kimi K3.1 Pro",
+    "vendor": "moonshot",
+    "releaseDate": "2026-09-24",
+    "summary": "Kimi K3.1 Pro 在综合榜得分 47，推理 91.1、数学 54.3，权重开放。",
+    "highlights": [
+      "综合榜 47 分",
+      "推理与数学双榜收录"
+    ],
+    "series": "Kimi",
+    "category": "推理",
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://platform.moonshot.cn/docs",
+    "sourceName": "月之暗面开放平台文档"
+  },
+  {
+    "slug": "minimax-m3-1-flash",
+    "name": "MiniMax-M3.1-Flash",
+    "vendor": "minimax",
+    "releaseDate": "2026-07-09",
+    "summary": "面向高吞吐场景的开放权重模型，综合榜 29、推理榜 82.9。",
+    "highlights": [
+      "开放权重，适合高并发部署",
+      "综合榜 29 分"
+    ],
+    "series": "MiniMax",
+    "category": "文本",
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://www.minimax.io",
+    "sourceName": "MiniMax 官网"
+  },
+  {
+    "slug": "minimax-m4",
+    "name": "MiniMax-M4",
+    "vendor": "minimax",
+    "releaseDate": "2026-10-16",
+    "summary": "MiniMax-M4 综合榜 47、推理 85.8、编程 79.3，权重开放。",
+    "highlights": [
+      "综合榜 47 分",
+      "开放权重发布"
+    ],
+    "series": "MiniMax",
+    "category": "推理",
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://www.minimax.io",
+    "sourceName": "MiniMax 官网"
+  },
+  {
+    "slug": "mistral-large-4",
+    "name": "Mistral Large 4",
+    "vendor": "mistral",
+    "releaseDate": "2026-10-29",
+    "summary": "Mistral Large 4 综合榜 26，编程 79.4、推理 85.2，部分权重开放。",
+    "highlights": [
+      "编程榜 79.4（开放权重）",
+      "综合榜收录，26 分"
+    ],
+    "series": "Mistral Large",
+    "category": "文本",
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://docs.mistral.ai/getting-started/models/models_overview",
+    "sourceName": "Mistral AI 模型文档"
+  },
+  {
+    "slug": "glm-5-3-flash",
+    "name": "GLM-5.3-Flash",
+    "vendor": "zai",
+    "releaseDate": "2026-06-18",
+    "summary": "GLM-5.3-Flash 面向低成本高吞吐场景，综合榜 28、编程 70.9，权重开放。",
+    "highlights": [
+      "低成本高吞吐定位",
+      "开放权重，综合榜 28 分"
+    ],
+    "series": "GLM",
+    "category": "文本",
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://docs.z.ai",
+    "sourceName": "Z.ai 开发者文档"
+  },
+  {
+    "slug": "glm-5-4",
+    "name": "GLM-5.4",
+    "vendor": "zai",
+    "releaseDate": "2026-11-11",
+    "summary": "GLM-5.4 综合榜 42、推理 85.2、编程 74.5。",
+    "highlights": [
+      "综合榜 42 分",
+      "推理榜 85.2"
+    ],
+    "series": "GLM",
+    "category": "推理",
+    "officialUrl": "https://docs.z.ai",
+    "sourceName": "Z.ai 开发者文档"
+  },
+  {
+    "slug": "amazon-ergo-1-0",
+    "name": "Amazon Ergo 1.0",
+    "vendor": "amazon",
+    "releaseDate": "2026-10-30",
+    "summary": "AWS 的 Ergo 1.0 综合榜 38，编程 84.4（开放权重）、推理 87.7。",
+    "highlights": [
+      "开放权重发布",
+      "编程榜 84.4、推理榜 87.7"
+    ],
+    "series": "Ergo",
+    "category": "文本",
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://aws.amazon.com/ai",
+    "sourceName": "AWS AI 官网"
+  },
+  {
+    "slug": "ernie-5-5-flash-preview",
+    "name": "ERNIE 5.5 Flash Preview",
+    "vendor": "baidu",
+    "releaseDate": "2026-09-26",
+    "summary": "文心 ERNIE 5.5 Flash 预览版，综合榜得分 31。",
+    "highlights": [
+      "预览版形式进入综合榜",
+      "面向高吞吐场景"
+    ],
+    "series": "ERNIE",
+    "category": "文本",
+    "releaseType": "预览版",
+    "officialUrl": "https://ernie.baidu.com",
+    "sourceName": "文心大模型官网"
+  },
+  {
+    "slug": "tencent-hy4",
+    "name": "Tencent Hy4",
+    "vendor": "tencent",
+    "releaseDate": "2026-11-01",
+    "summary": "腾讯混元 Hy4，综合榜得分 35。",
+    "highlights": [
+      "综合榜 35 分",
+      "混元系列最新一代"
+    ],
+    "series": "Hunyuan",
+    "category": "文本",
+    "officialUrl": "https://hunyuan.tencent.com",
+    "sourceName": "腾讯混元官网"
+  },
+  {
+    "slug": "mimo-v2-6-flash",
+    "name": "MiMo-V2.6-Flash",
+    "vendor": "xiaomi",
+    "releaseDate": "2026-08-06",
+    "summary": "MiMo-V2.6-Flash 综合榜 27，面向低成本推理场景。",
+    "highlights": [
+      "低成本推理定位",
+      "综合榜 27 分"
+    ],
+    "series": "MiMo",
+    "category": "文本",
+    "officialUrl": "https://github.com/XiaomiMiMo",
+    "sourceName": "小米 MiMo 开源仓库"
+  },
+  {
+    "slug": "mimo-v2-6-pro",
+    "name": "MiMo-V2.6-Pro",
+    "vendor": "xiaomi",
+    "releaseDate": "2026-10-15",
+    "summary": "MiMo-V2.6-Pro 综合榜 30、推理 79.6、编程 64.5，权重开放。",
+    "highlights": [
+      "开放权重发布",
+      "推理榜 79.6"
+    ],
+    "series": "MiMo",
+    "category": "推理",
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://github.com/XiaomiMiMo",
+    "sourceName": "小米 MiMo 开源仓库"
+  },
+  {
+    "slug": "step-5",
+    "name": "Step 5",
+    "vendor": "stepfun",
+    "releaseDate": "2026-11-18",
+    "summary": "阶跃星辰 Step 5，综合榜得分 40。",
+    "highlights": [
+      "综合榜 40 分",
+      "Step 系列最新一代"
+    ],
+    "series": "Step",
+    "category": "推理",
+    "officialUrl": "https://www.stepfun.com",
+    "sourceName": "阶跃星辰官网"
+  },
+  {
+    "slug": "inkling-2-small",
+    "name": "Inkling 2 Small",
+    "vendor": "thinking-machines",
+    "releaseDate": "2026-10-09",
+    "summary": "Inkling 2 Small 综合榜 31，编程 78.9、推理 87.1，权重开放。",
+    "highlights": [
+      "开放权重发布",
+      "推理榜 87.1"
+    ],
+    "series": "Inkling",
+    "category": "文本",
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://thinkingmachines.ai",
+    "sourceName": "Thinking Machines 官网"
+  },
+  {
+    "slug": "baichuan4",
+    "name": "Baichuan4",
+    "vendor": "baichuan",
+    "releaseDate": "2025-01-20",
+    "summary": "百川智能通用旗舰 Baichuan4，面向中文与行业场景。",
+    "highlights": [
+      "通用旗舰定位",
+      "通过官方 API 提供"
+    ],
+    "series": "Baichuan4",
+    "category": "文本",
+    "officialUrl": "https://www.baichuan-ai.com/home",
+    "sourceName": "百川智能官网"
+  },
+  {
+    "slug": "baichuan-m2",
+    "name": "Baichuan-M2",
+    "vendor": "baichuan",
+    "releaseDate": "2025-08-11",
+    "summary": "百川智能医疗增强模型 Baichuan-M2，权重在官方组织下开放。",
+    "highlights": [
+      "医疗场景增强",
+      "开放权重发布"
+    ],
+    "series": "Baichuan-M",
+    "category": "文本",
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://www.baichuan-ai.com/home",
+    "sourceName": "百川智能官网"
+  },
+  {
+    "slug": "claude-fable-5-1",
+    "name": "Claude Fable 5.1",
+    "vendor": "anthropic",
+    "releaseDate": "2026-08-19",
+    "summary": "Claude Fable 5.1 编程 89.7、推理 91.7，数学榜 73.3（max 档）。",
+    "highlights": [
+      "编程与推理双榜前列",
+      "数学榜提供多推理档位"
+    ],
+    "series": "Claude Fable",
+    "category": "推理",
+    "officialUrl": "https://www.anthropic.com/news",
+    "sourceName": "Anthropic 官方公告"
+  },
+  {
+    "slug": "gpt-5-6-sol",
+    "name": "GPT-5.6 Sol",
+    "vendor": "openai",
+    "releaseDate": "2026-06-26",
+    "summary": "GPT-5.6 Sol 预览版，数学榜 56.6（max 档）。",
+    "highlights": [
+      "预览版形式发布",
+      "数学榜 56.6"
+    ],
+    "series": "GPT-5.6",
+    "category": "推理",
+    "releaseType": "预览版",
+    "officialUrl": "https://openai.com/index/previewing-gpt-5-6-sol/",
+    "sourceName": "OpenAI 官方公告"
+  },
+  {
+    "slug": "gpt-5-6-terra",
+    "name": "GPT-5.6 Terra",
+    "vendor": "openai",
+    "releaseDate": "2026-08-05",
+    "summary": "GPT-5.6 Terra 编程 84.2、推理 90.6。",
+    "highlights": [
+      "编程榜 84.2",
+      "推理榜 90.6"
+    ],
+    "series": "GPT-5.6",
+    "category": "文本",
+    "officialUrl": "https://openai.com/index/",
+    "sourceName": "OpenAI 官方公告"
+  },
+  {
+    "slug": "gpt-6-cyber",
+    "name": "GPT-6 Cyber",
+    "vendor": "openai",
+    "releaseDate": "2026-11-05",
+    "summary": "面向防御方的网络安全专用模型，用于在授权环境中调查漏洞、复现问题或验证修复。",
+    "highlights": [
+      "网络安全防御场景专用",
+      "在授权环境中使用"
+    ],
+    "series": "GPT-6",
+    "category": "编程",
+    "officialUrl": "https://openai.com/index/introducing-gpt-6-cyber/",
+    "sourceName": "OpenAI 官方公告"
+  },
+  {
+    "slug": "images-2-6",
+    "name": "Images 2.6",
+    "vendor": "openai",
+    "releaseDate": "2026-11-04",
+    "summary": "图像生成模型更新：更快的生成速度、GIF 制作、更精确的编辑与新的 API 控制项。",
+    "highlights": [
+      "更快的图像生成速度",
+      "新增 GIF 与编辑控制"
+    ],
+    "series": "Images",
+    "category": "图像",
+    "officialUrl": "https://openai.com/index/introducing-images-2-6/",
+    "sourceName": "OpenAI 官方公告"
+  },
+  {
+    "slug": "gpt-live-1",
+    "name": "GPT-Live-1",
+    "vendor": "openai",
+    "releaseDate": "2026-09-10",
+    "summary": "把自然的全双工语音对话带入 API，提供更强的指令遵循、自定义音色与电话支持。",
+    "highlights": [
+      "全双工语音对话",
+      "支持自定义音色与电话场景"
+    ],
+    "series": "GPT-Live",
+    "category": "语音",
+    "releaseType": "API 上线",
+    "officialUrl": "https://openai.com/index/introducing-gpt-live-1-in-the-api/",
+    "sourceName": "OpenAI 官方公告"
+  },
+  {
+    "slug": "qwen3-8-max",
+    "name": "Qwen3.8 Max",
+    "vendor": "alibaba",
+    "releaseDate": "2026-06-10",
+    "summary": "Qwen3.8 Max 推理榜 88.2、编程 60.9、数学 47.2，权重开放。",
+    "highlights": [
+      "推理榜 88.2",
+      "开放权重发布"
+    ],
+    "series": "Qwen",
+    "category": "推理",
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://qwen.ai",
+    "sourceName": "Qwen 官方站点"
+  },
+  {
+    "slug": "qwen3-8-flash-next",
+    "name": "Qwen3.8-Flash-Next",
+    "vendor": "alibaba",
+    "releaseDate": "2026-08-28",
+    "summary": "Qwen3.8-Flash-Next 综合榜 28，面向高吞吐推理场景。",
+    "highlights": [
+      "高吞吐定位",
+      "综合榜 28 分"
+    ],
+    "series": "Qwen",
+    "category": "文本",
+    "officialUrl": "https://qwen.ai",
+    "sourceName": "Qwen 官方站点"
+  },
+  {
+    "slug": "qwen4-35b-a3b",
+    "name": "Qwen4-35B-A3B",
+    "vendor": "alibaba",
+    "releaseDate": "2026-10-20",
+    "summary": "Qwen4 系列的 35B 总参数 / 3B 激活开放权重版本，编程 77.8、推理 75.8。",
+    "highlights": [
+      "开放权重，MoE 结构",
+      "编程榜 77.8"
+    ],
+    "series": "Qwen4",
+    "category": "文本",
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://qwen.ai",
+    "sourceName": "Qwen 官方站点"
   }
 ]

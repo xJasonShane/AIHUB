@@ -45,15 +45,19 @@ const vendorOverview = vendors.map((vendor) => ({
 }));
 
 const dataSources = [
-  { label: '综合榜', value: 'Artificial Analysis' },
+  { label: '综合', value: 'Artificial Analysis' },
   { label: '编程 / 推理', value: 'LiveBench 2.0' },
   { label: '数学', value: 'MathArena' },
+  { label: '对话偏好', value: 'LMArena' },
+  { label: '智能体编程', value: 'SWE-bench Verified' },
+  { label: '多模态', value: 'MMMU-Pro' },
+  { label: '图像 / 视频', value: 'Artificial Analysis' },
 ];
 ---
 
 <BaseLayout
   title="AI 模型信息平台"
-  description="AIHUB：收录 OpenAI、Anthropic、Google、Meta、xAI、DeepSeek、阿里巴巴等 17 家 AI 厂商的模型时间线与排行榜，所有数据均标注来源。"
+  description={`AIHUB：收录 OpenAI、Anthropic、Google、Meta、xAI、DeepSeek、阿里巴巴等 ${vendors.length} 家 AI 厂商的模型清单、发布时间线与多分类评测榜单，所有数据均标注来源。`}
 >
   <section class="nb-card overflow-hidden">
     <div class="grid lg:grid-cols-[1.5fr_1fr]">

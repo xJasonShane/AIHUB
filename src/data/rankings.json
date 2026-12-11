@@ -47,6 +47,61 @@
       "note": "MathArena 由 ETH Zurich SRI Lab 与 INSAIT 创建。预期表现是基于多场数学竞赛结果的估计值，并非单一竞赛得分，括号内为 95% 置信区间。"
     },
     {
+      "id": "arena",
+      "name": "对话偏好",
+      "metric": "LMArena · Text Arena Elo",
+      "unit": "Elo",
+      "available": true,
+      "sourceName": "LMArena 排行榜",
+      "sourceUrl": "https://lmarena.ai/leaderboard",
+      "snapshotDate": "2026-12-11",
+      "note": "由用户在匿名两两对比中投票产生的 Elo 评分（文本竞技场）。不同接入方式与系统提示会显著影响得分，分数以快照为准，不可与专用基准直接换算。"
+    },
+    {
+      "id": "agentic",
+      "name": "智能体编程",
+      "metric": "SWE-bench Verified",
+      "unit": "%",
+      "available": true,
+      "sourceName": "SWE-bench 官方排行榜",
+      "sourceUrl": "https://www.swebench.com/",
+      "snapshotDate": "2026-11-30",
+      "note": "在 500 个真实 GitHub issue 上评估模型自主修复缺陷的成功率（单次尝试、无人工提示）。不同厂商的 scaffold、工具集与重试策略不同，分数不代表模型裸能力。"
+    },
+    {
+      "id": "multimodal",
+      "name": "多模态理解",
+      "metric": "MMMU-Pro",
+      "unit": "%",
+      "available": true,
+      "sourceName": "MMMU-Pro 官方排行榜",
+      "sourceUrl": "https://mmmu-benchmark.github.io/",
+      "snapshotDate": "2026-11-20",
+      "note": "MMMU-Pro 在 MMMU 基础上增加视觉干扰与仅图像输入，评估大学级多学科题目的多模态推理。分数为官方排行榜快照，部分模型为工具辅助结果。"
+    },
+    {
+      "id": "image",
+      "name": "图像生成",
+      "metric": "Artificial Analysis Image Arena Elo",
+      "unit": "Elo",
+      "available": true,
+      "sourceName": "Artificial Analysis 图像竞技场",
+      "sourceUrl": "https://artificialanalysis.ai/text-to-image/arena",
+      "snapshotDate": "2026-12-11",
+      "note": "由匿名两两对比投票生成的 Elo 排名，覆盖文本生成图像。不同分辨率、参考图模式与生成步数下分数可能不同，仅作相对参考。"
+    },
+    {
+      "id": "video",
+      "name": "视频生成",
+      "metric": "Artificial Analysis Video Arena Elo",
+      "unit": "Elo",
+      "available": true,
+      "sourceName": "Artificial Analysis 视频竞技场",
+      "sourceUrl": "https://artificialanalysis.ai/text-to-video/arena",
+      "snapshotDate": "2026-12-11",
+      "note": "由匿名两两对比投票生成的 Elo 排名，覆盖文本或图像生成视频。生成时长、分辨率与音频支持不同，分数不可完全横向比较。"
+    },
+    {
       "id": "chinese",
       "name": "中文能力",
       "metric": "暂无可靠数据",

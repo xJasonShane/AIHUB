@@ -129,6 +129,16 @@ const VENDOR_LEADERBOARD_NAMES: Record<string, string[]> = {
   xiaomi: ['小米'],
   stepfun: ['StepFun'],
   'thinking-machines': ['Thinking Machines'],
+  bytedance: ['字节跳动'],
+  microsoft: ['Microsoft'],
+  nvidia: ['NVIDIA'],
+  cohere: ['Cohere'],
+  huawei: ['华为'],
+  '01-ai': ['01.AI', 'Yi'],
+  baichuan: ['百川智能'],
+  'black-forest-labs': ['Black Forest Labs'],
+  'stability-ai': ['Stability AI'],
+  runway: ['Runway'],
 };
 
 export interface VendorLeaderboardModel {
