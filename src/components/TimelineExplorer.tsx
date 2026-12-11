@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ArrowDownWideNarrow, ArrowUpNarrowWide, ExternalLink } from 'lucide-react';
 import { EVENT_TYPE_META, getEventType } from '../lib/theme';
+import TimelineBand from './TimelineBand';
 import type { TimelineEvent, Vendor } from '../types';
 
 interface Props {
@@ -38,6 +39,22 @@ export default function TimelineExplorer({ events, vendors }: Props) {
       );
   }, [events, vendorFilter, order]);
 
+  const bandEvents = useMemo(() => {
+    return events
+      .filter((event) => vendorFilter === 'all' || event.vendor === vendorFilter)
+      .sort((a, b) => a.date.localeCompare(b.date));
+  }, [events, vendorFilter]);
+
+  const scopeName =
+    vendorFilter === 'all' ? '全部厂商' : vendorMap.get(vendorFilter)?.name ?? vendorFilter;
+  const scopeFounded =
+    vendorFilter === 'all'
+      ? bandEvents[0]?.date.slice(0, 4)
+      : vendorMap.get(vendorFilter)?.founded;
+  const bandMeta = scopeFounded
+    ? `${scopeName} · ${scopeFounded} 年至今 · 共 ${bandEvents.length} 条`
+    : `${scopeName} · 共 0 条`;
+
   const groups = useMemo(() => {
     const result: { year: string; items: TimelineEvent[] }[] = [];
     for (const event of filtered) {
@@ -54,6 +71,21 @@ export default function TimelineExplorer({ events, vendors }: Props) {
 
   return (
     <div>
+      <section className="mb-8">
+        <TimelineBand
+          events={bandEvents}
+          eyebrow="时间线"
+          title="大事记"
+          meta={bandMeta}
+          ariaLabel={`${scopeName} 大事记时间线`}
+          emptyText={
+            vendorFilter === 'all'
+              ? '暂无已整理的发布记录。'
+              : `${scopeName}暂无已整理的发布记录。`
+          }
+        />
+      </section>
+
       <div className="nb-box p-4 sm:p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex flex-wrap gap-2" role="group" aria-label="按厂商筛选">
