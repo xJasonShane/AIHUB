@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ModelCard from '../../components/ModelCard.astro';
 import SectionHeader from '../../components/SectionHeader.astro';
+import VendorLogo from '../../components/VendorLogo.astro';
 import VendorTimeline from '../../components/VendorTimeline';
 import { ExternalLinkIcon } from '../../components/Icons';
 import {
@@ -13,7 +14,7 @@ import {
   sortTimeline,
   vendors,
 } from '../../lib/data';
-import { EVENT_TYPE_META, getEventType, vendorInitial } from '../../lib/theme';
+import { EVENT_TYPE_META, getEventType } from '../../lib/theme';
 import type { Vendor } from '../../types';
 
 export function getStaticPaths() {
@@ -56,12 +57,7 @@ const meta = [
 
   <header class="nb-card p-6 sm:p-8">
     <div class="flex flex-wrap items-start gap-5">
-      <span
-        class="flex h-20 w-20 shrink-0 items-center justify-center border-[1.5px] border-line bg-surface font-display text-4xl font-black"
-        aria-hidden="true"
-      >
-        {vendorInitial(vendor.name)}
-      </span>
+      <VendorLogo slug={vendor.slug} name={vendor.name} size="lg" />
       <div class="min-w-0 flex-1">
         <p class="eyebrow">厂商档案</p>
         <h1 class="mt-2 text-3xl leading-tight sm:text-5xl">{vendor.name}</h1>

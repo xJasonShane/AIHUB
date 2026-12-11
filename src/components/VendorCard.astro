@@ -1,6 +1,6 @@
 ---
 import { ArrowRightIcon, ExternalLinkIcon } from './Icons';
-import { vendorInitial } from '../lib/theme';
+import VendorLogo from './VendorLogo.astro';
 import type { Vendor } from '../types';
 
 interface Props {
@@ -15,12 +15,7 @@ const { vendor, modelCount, leaderboardCount = 0, best = null } = Astro.props;
 
 <article class="nb-box nb-lift flex h-full flex-col p-3.5">
   <div class="flex items-start gap-2.5">
-    <span
-      class="flex h-9 w-9 shrink-0 items-center justify-center border-[1.5px] border-line bg-surface font-display text-base font-black"
-      aria-hidden="true"
-    >
-      {vendorInitial(vendor.name)}
-    </span>
+    <VendorLogo slug={vendor.slug} name={vendor.name} size="sm" />
     <div class="min-w-0">
       <h3 class="text-[15px] leading-snug">
         <a
