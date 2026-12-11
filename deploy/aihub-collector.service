@@ -1,0 +1,24 @@
+[Unit]
+Description=AIHUB 官方信息源采集与站点更新
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=aihub
+Group=aihub
+WorkingDirectory=/opt/aihub
+EnvironmentFile=/etc/aihub/collector.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 -m collector serve
+Restart=always
+RestartSec=30
+# 收到 SIGTERM 时完成当前采集与部署后再退出
+KillSignal=SIGTERM
+# 等待当前采集与部署命令结束（覆盖 AIHUB_DEPLOY_TIMEOUT 默认值）
+TimeoutStopSec=960
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,4 +1,4 @@
-"""路径与运行配置（全部通过环境变量可调，密钥不写入仓库）。"""
+"""路径与运行配置（全部通过环境变量或 .env 文件可调，密钥不写入仓库）。"""
 
 from __future__ import annotations
 
@@ -8,9 +8,48 @@ from pathlib import Path
 
 COLLECTOR_DIR = Path(__file__).resolve().parent
 ROOT = COLLECTOR_DIR.parent
-DATA_DIR = ROOT / "src" / "data"
-STATE_DIR = COLLECTOR_DIR / "state"
-CHANGELOG_DIR = COLLECTOR_DIR / "changelog"
+
+
+def load_dotenv(path: Path) -> None:
+    """读取简单的 KEY=VALUE 配置（不覆盖已有环境变量）。"""
+    if not path.exists():
+        return
+    try:
+        lines = path.read_text(encoding="utf-8-sig", errors="ignore").splitlines()
+    except OSError:
+        return
+    for raw in lines:
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("export "):
+            line = line[len("export ") :].lstrip()
+        key, sep, value = line.partition("=")
+        key = key.strip()
+        if not sep or not key:
+            continue
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
+            value = value[1:-1]
+        os.environ.setdefault(key, value)
+
+
+def _env_path(name: str, default: Path) -> Path:
+    raw = os.environ.get(name)
+    if not raw:
+        return default
+    try:
+        return Path(raw).expanduser().resolve()
+    except OSError:
+        return default
+
+
+load_dotenv(_env_path("AIHUB_ENV_FILE", ROOT / ".env"))
+
+# 服务器部署时可把数据、状态、变更记录指向独立目录（例如挂载盘或 /var/lib）
+DATA_DIR = _env_path("AIHUB_DATA_DIR", ROOT / "src" / "data")
+STATE_DIR = _env_path("AIHUB_STATE_DIR", COLLECTOR_DIR / "state")
+CHANGELOG_DIR = _env_path("AIHUB_CHANGELOG_DIR", COLLECTOR_DIR / "changelog")
 
 VENDORS_FILE = DATA_DIR / "vendors.json"
 MODELS_FILE = DATA_DIR / "models.json"
@@ -22,8 +61,9 @@ SOURCES_FILE = DATA_DIR / "sources.json"
 STATE_FILE = STATE_DIR / "source_state.json"
 PENDING_FILE = STATE_DIR / "pending.json"
 REPORT_FILE = STATE_DIR / "last_report.json"
+LOCK_FILE = STATE_DIR / "run.lock"
 
-DEFAULT_USER_AGENT = "AIHUB-Collector/1.0 (official-source-only; +https://github.com/aihub)"
+DEFAULT_USER_AGENT = "AIHUB-Collector/1.0 (official-source-only)"
 
 
 def _env_int(name: str, default: int) -> int:
@@ -66,6 +106,11 @@ class Settings:
     github_token: str = ""
     dry_run: bool = False
     use_ai: bool = True
+    # 服务器部署：数据有变化后执行的本地构建/发布命令，以及常驻调度间隔
+    deploy_command: str = ""
+    deploy_timeout: int = 900
+    serve_interval_hours: float = 6.0
+    serve_jitter_minutes: int = 15
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -87,6 +132,10 @@ class Settings:
             ai_timeout=_env_int("AI_TIMEOUT", 60),
             github_token=os.environ.get("GITHUB_TOKEN", ""),
             use_ai=os.environ.get("AIHUB_USE_AI", "1") != "0",
+            deploy_command=os.environ.get("AIHUB_DEPLOY_COMMAND", "").strip(),
+            deploy_timeout=_env_int("AIHUB_DEPLOY_TIMEOUT", 900),
+            serve_interval_hours=_env_float("AIHUB_SERVE_INTERVAL_HOURS", 6.0),
+            serve_jitter_minutes=_env_int("AIHUB_SERVE_JITTER_MINUTES", 15),
         )
 
     @property

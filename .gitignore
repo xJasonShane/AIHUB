@@ -21,7 +21,7 @@ pnpm-debug.log*
 *.tsbuildinfo
 .cache/
 
-# 采集程序运行状态（通过 Actions 缓存持久化，不入库）
+# 采集程序运行状态（本地或服务器持久化，不入库）
 collector/state/
 __pycache__/
 *.pyc

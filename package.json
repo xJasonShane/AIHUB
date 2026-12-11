@@ -10,6 +10,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "collector:run": "python -m collector run",
+    "collector:serve": "python -m collector serve",
     "collector:dry": "python -m collector run --dry-run",
     "collector:status": "python -m collector status",
     "collector:validate": "python -m collector validate-data",

@@ -1,12 +1,10 @@
-"""命令行入口：run / status / rollback / validate-data。"""
+"""命令行入口：run / serve / status / rollback / validate-data。"""
 
 from __future__ import annotations
 
 import argparse
-import json
 import re
 import sys
-from pathlib import Path
 
 from .config import (
     BENCHMARKS_FILE,
@@ -18,37 +16,46 @@ from .config import (
     Settings,
 )
 from .extract import CATEGORIES, RELEASE_TYPES
-from .pipeline import load_pending, load_state, run
+from .pipeline import load_pending, load_state
+from .runtime import execute_run, serve
 from .sources import load_sources
 from .store import DataStore, read_json
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
-def _cmd_run(args: argparse.Namespace) -> int:
+def _settings_from_args(args: argparse.Namespace) -> Settings:
     settings = Settings.from_env()
-    settings.dry_run = args.dry_run
-    if args.no_ai:
+    settings.dry_run = bool(getattr(args, "dry_run", False))
+    if getattr(args, "no_ai", False):
         settings.use_ai = False
-    if args.max_items:
+    if getattr(args, "max_items", None):
         settings.max_items_per_source = args.max_items
-    if args.source_timeout:
+    if getattr(args, "source_timeout", None):
         settings.source_timeout = args.source_timeout
-    if args.run_timeout:
+    if getattr(args, "run_timeout", None):
         settings.run_timeout = args.run_timeout
-    if args.lookback_days:
+    if getattr(args, "lookback_days", None):
         settings.lookback_days = args.lookback_days
+    return settings
 
-    report = run(settings, vendor_filter=args.vendor, dry_run=args.dry_run)
-    markdown = report.to_markdown()
-    print(markdown)
 
-    if args.report:
-        Path(args.report).write_text(
-            json.dumps(report.to_dict(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-        )
-    if args.summary:
-        Path(args.summary).write_text(markdown, encoding="utf-8")
+def _cmd_run(args: argparse.Namespace) -> int:
+    settings = _settings_from_args(args)
+    outcome = execute_run(
+        settings,
+        vendor_filter=args.vendor,
+        dry_run=settings.dry_run,
+        report_path=args.report,
+        summary_path=args.summary,
+    )
+    if outcome.skipped:
+        return 0
+
+    report = outcome.report
+    if report is None:
+        return 1
+    print(report.to_markdown())
 
     if args.fail_on_stale and report.stale_sources:
         print(f"存在 {len(report.stale_sources)} 个长期失效的信息源", file=sys.stderr)
@@ -56,7 +63,22 @@ def _cmd_run(args: argparse.Namespace) -> int:
     if args.strict and any(item.status != "ok" for item in report.sources):
         print("存在采集失败的信息源", file=sys.stderr)
         return 1
+    if outcome.deploy_status == "failed":
+        print("部署命令执行失败", file=sys.stderr)
+        return 1
     return 0
+
+
+def _cmd_serve(args: argparse.Namespace) -> int:
+    settings = _settings_from_args(args)
+    return serve(
+        settings,
+        interval_hours=args.interval_hours,
+        jitter_minutes=args.jitter_minutes,
+        run_now=not args.no_run_now,
+        max_runs=args.max_runs,
+        run_options={"vendor_filter": args.vendor, "dry_run": settings.dry_run},
+    )
 
 
 def _cmd_status(args: argparse.Namespace) -> int:
@@ -154,23 +176,43 @@ def _cmd_validate(args: argparse.Namespace) -> int:
     return 0
 
 
+def _add_common_run_options(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--vendor", help="只采集指定厂商 slug")
+    parser.add_argument("--dry-run", action="store_true", help="只规划变更，不写入 JSON")
+    parser.add_argument("--no-ai", action="store_true", help="禁用 AI 提取，仅使用规则")
+    parser.add_argument("--max-items", type=int, help="每个信息源最多处理的条目数")
+    parser.add_argument("--source-timeout", type=int, help="单个信息源的时间预算（秒）")
+    parser.add_argument("--run-timeout", type=int, help="整次运行的时间预算（秒）")
+    parser.add_argument("--lookback-days", type=int, help="只处理该天数内发布的条目")
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="collector", description="AIHUB 自动采集程序")
     sub = parser.add_subparsers(dest="command", required=True)
 
     run_parser = sub.add_parser("run", help="执行一次采集并更新 JSON")
-    run_parser.add_argument("--vendor", help="只采集指定厂商 slug")
-    run_parser.add_argument("--dry-run", action="store_true", help="只规划变更，不写入 JSON")
-    run_parser.add_argument("--no-ai", action="store_true", help="禁用 AI 提取，仅使用规则")
-    run_parser.add_argument("--max-items", type=int, help="每个信息源最多处理的条目数")
-    run_parser.add_argument("--source-timeout", type=int, help="单个信息源的时间预算（秒）")
-    run_parser.add_argument("--run-timeout", type=int, help="整次运行的时间预算（秒）")
-    run_parser.add_argument("--lookback-days", type=int, help="只处理该天数内发布的条目")
+    _add_common_run_options(run_parser)
     run_parser.add_argument("--report", help="把 JSON 报告写入文件")
-    run_parser.add_argument("--summary", help="把 Markdown 报告写入文件（用于 Actions 摘要）")
+    run_parser.add_argument("--summary", help="把 Markdown 报告写入文件")
     run_parser.add_argument("--strict", action="store_true", help="任一信息源失败时返回非零退出码")
     run_parser.add_argument("--fail-on-stale", action="store_true", help="存在长期失效信息源时返回非零退出码")
     run_parser.set_defaults(func=_cmd_run)
+
+    serve_parser = sub.add_parser("serve", help="常驻调度：按间隔循环采集，并在数据变化后执行部署命令")
+    _add_common_run_options(serve_parser)
+    serve_parser.add_argument(
+        "--interval-hours",
+        type=float,
+        help="采集间隔（小时），默认读 AIHUB_SERVE_INTERVAL_HOURS 或 6",
+    )
+    serve_parser.add_argument(
+        "--jitter-minutes",
+        type=int,
+        help="间隔抖动（分钟），默认读 AIHUB_SERVE_JITTER_MINUTES 或 15",
+    )
+    serve_parser.add_argument("--no-run-now", action="store_true", help="启动时不立即采集，等待下一个周期")
+    serve_parser.add_argument("--max-runs", type=int, default=0, help="最多执行次数（0 表示不限制，主要用于测试）")
+    serve_parser.set_defaults(func=_cmd_serve)
 
     status_parser = sub.add_parser("status", help="查看各信息源最近成功采集时间")
     status_parser.set_defaults(func=_cmd_status)
