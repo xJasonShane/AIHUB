@@ -9,11 +9,8 @@ import {
   Trophy,
   X,
 } from 'lucide-react';
-import type { Vendor } from '../types';
-
 interface Props {
   pathname: string;
-  vendors: Vendor[];
   updatedAt: string;
 }
 
@@ -35,7 +32,7 @@ function isActive(pathname: string, href: string): boolean {
   return current === target || current.startsWith(`${target}/`);
 }
 
-export default function Sidebar({ pathname, vendors, updatedAt }: Props) {
+export default function Sidebar({ pathname, updatedAt }: Props) {
   const [open, setOpen] = useState(false);
   const [dark, setDark] = useState(false);
 
@@ -133,34 +130,6 @@ export default function Sidebar({ pathname, vendors, updatedAt }: Props) {
                     >
                       <Icon className="h-4 w-4 shrink-0" />
                       {item.label}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-
-          <div>
-            <p className="px-1 pb-3 text-xs font-black uppercase tracking-widest text-ink-muted">
-              主流厂商
-            </p>
-            <ul className="space-y-2">
-              {vendors.map((vendor) => {
-                const href = `/vendors/${vendor.slug}.html`;
-                const active = normalizePath(pathname) === normalizePath(href);
-                return (
-                  <li key={vendor.slug}>
-                    <a
-                      href={href}
-                      aria-current={active ? 'page' : undefined}
-                      className={`flex items-center gap-2.5 border-2 border-line px-3 py-1.5 text-sm font-bold transition ${
-                        active
-                          ? 'nb-yellow shadow-[var(--shadow-sm)]'
-                          : 'bg-surface hover:bg-surface-muted'
-                      }`}
-                    >
-                      <span className="h-2 w-2 shrink-0 bg-ink" aria-hidden="true" />
-                      {vendor.name}
                     </a>
                   </li>
                 );

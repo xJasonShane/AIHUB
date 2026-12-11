@@ -92,6 +92,87 @@ export function getModelScores(modelSlug: string) {
     .filter((item): item is NonNullable<typeof item> => item !== null);
 }
 
+/** 榜单中的厂商名称与本地厂商 slug 的对应关系。 */
+const VENDOR_LEADERBOARD_NAMES: Record<string, string[]> = {
+  openai: ['OpenAI'],
+  anthropic: ['Anthropic'],
+  google: ['Google'],
+  deepseek: ['DeepSeek'],
+  alibaba: ['阿里巴巴'],
+  meta: ['Meta'],
+  xai: ['xAI'],
+  moonshot: ['Moonshot AI'],
+  minimax: ['MiniMax'],
+  mistral: ['Mistral'],
+  zai: ['Z.ai'],
+  amazon: ['Amazon'],
+  baidu: ['百度'],
+  tencent: ['腾讯'],
+  xiaomi: ['小米'],
+  stepfun: ['StepFun'],
+  'thinking-machines': ['Thinking Machines'],
+};
+
+export interface VendorLeaderboardModel {
+  model: string;
+  openWeights: boolean;
+  overall: number | null;
+  scores: { category: string; score: number }[];
+}
+
+/** 某厂商在各榜单分类中的原始条目。 */
+export function getVendorLeaderboardEntries(vendorSlug: string) {
+  const names = VENDOR_LEADERBOARD_NAMES[vendorSlug] ?? [];
+  return leaderboard.categories
+    .filter((category) => category.available)
+    .flatMap((category) =>
+      category.entries
+        .filter((entry) => names.includes(entry.vendor))
+        .map((entry) => ({ category, entry })),
+    );
+}
+
+/** 汇总某厂商在榜单中的模型与各分类得分，按综合分排序。 */
+export function getVendorLeaderboardModels(vendorSlug: string): VendorLeaderboardModel[] {
+  const map = new Map<string, VendorLeaderboardModel>();
+
+  for (const { category, entry } of getVendorLeaderboardEntries(vendorSlug)) {
+    if (entry.score === null) continue;
+    const item = map.get(entry.model) ?? {
+      model: entry.model,
+      openWeights: false,
+      overall: null,
+      scores: [],
+    };
+    if (!item.scores.some((score) => score.category === category.name)) {
+      item.scores.push({ category: category.name, score: entry.score });
+    }
+    if (category.id === 'overall') item.overall = entry.score;
+    if (entry.openWeights) item.openWeights = true;
+    map.set(entry.model, item);
+  }
+
+  return [...map.values()].sort(
+    (a, b) =>
+      (b.overall ?? -1) - (a.overall ?? -1) ||
+      Math.max(...b.scores.map((score) => score.score)) -
+        Math.max(...a.scores.map((score) => score.score)),
+  );
+}
+
+/** 某厂商在综合榜中的最佳条目。 */
+export function getVendorLeaderboardBest(
+  vendorSlug: string,
+): { model: string; score: number; rank: number | null } | null {
+  const overall = getCategory('overall');
+  if (!overall) return null;
+  const names = VENDOR_LEADERBOARD_NAMES[vendorSlug] ?? [];
+  const best = getRankedEntries(overall).find(
+    (entry) => names.includes(entry.vendor) && entry.score !== null,
+  );
+  return best ? { model: best.model, score: best.score as number, rank: best.rank } : null;
+}
+
 export function formatDate(date: string): string {
   const [year, month, day] = date.split('-');
   return `${year} 年 ${Number(month)} 月 ${Number(day)} 日`;

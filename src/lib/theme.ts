@@ -7,6 +7,18 @@ const VENDOR_ACCENTS: Record<string, string> = {
   google: 'nb-blue',
   deepseek: 'nb-yellow',
   alibaba: 'nb-blue',
+  meta: 'nb-blue',
+  xai: 'nb-mint',
+  moonshot: 'nb-coral',
+  minimax: 'nb-yellow',
+  mistral: 'nb-mint',
+  zai: 'nb-blue',
+  amazon: 'nb-coral',
+  baidu: 'nb-yellow',
+  tencent: 'nb-mint',
+  xiaomi: 'nb-coral',
+  stepfun: 'nb-blue',
+  'thinking-machines': 'nb-yellow',
 };
 
 export function vendorAccent(slug: string): string {

@@ -6,9 +6,11 @@ import type { Vendor } from '../types';
 interface Props {
   vendor: Vendor;
   modelCount: number;
+  leaderboardCount?: number;
+  best?: { model: string; score: number; rank: number | null } | null;
 }
 
-const { vendor, modelCount } = Astro.props;
+const { vendor, modelCount, leaderboardCount = 0, best = null } = Astro.props;
 ---
 
 <article class="nb-card nb-lift flex h-full flex-col p-5">
@@ -28,10 +30,20 @@ const { vendor, modelCount } = Astro.props;
       <div class="mt-2 flex flex-wrap gap-2">
         <span class="nb-tag bg-surface text-ink">{vendor.region}</span>
         <span class="nb-tag bg-surface text-ink">成立于 {vendor.founded}</span>
+        {leaderboardCount > 0 && (
+          <span class="nb-tag bg-surface text-ink">榜单 {leaderboardCount} 条</span>
+        )}
       </div>
     </div>
   </div>
   <p class="mt-4 flex-1 text-sm leading-relaxed text-ink-muted">{vendor.summary}</p>
+  {best && (
+    <p class="nb-box mt-4 px-3 py-2 text-xs font-bold">
+      综合榜最佳：{best.model}
+      <span class="font-mono"> {best.score} 分</span>
+      {best.rank !== null && <span class="text-ink-muted">（第 {best.rank} 名）</span>}
+    </p>
+  )}
   <div class="mt-5 flex flex-wrap items-center justify-between gap-3 text-xs">
     <a href={`/vendors/${vendor.slug}.html`} class="nb-btn nb-yellow px-3 py-1.5">
       查看 {modelCount} 个模型

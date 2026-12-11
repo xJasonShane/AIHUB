@@ -2,7 +2,14 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ModelCard from '../../components/ModelCard.astro';
 import { ArrowRightIcon, ExternalLinkIcon } from '../../components/Icons';
-import { formatDate, getModelsByVendor, getTimelineByVendor, vendors } from '../../lib/data';
+import {
+  formatDate,
+  getModelsByVendor,
+  getTimelineByVendor,
+  getVendorLeaderboardBest,
+  getVendorLeaderboardModels,
+  vendors,
+} from '../../lib/data';
 import { EVENT_TYPE_META, getEventType, vendorAccent, vendorInitial } from '../../lib/theme';
 import type { Vendor } from '../../types';
 
@@ -20,9 +27,11 @@ interface Props {
 const { vendor } = Astro.props;
 const vendorModels = getModelsByVendor(vendor.slug);
 const vendorTimeline = getTimelineByVendor(vendor.slug);
+const leaderboardModels = getVendorLeaderboardModels(vendor.slug);
+const best = getVendorLeaderboardBest(vendor.slug);
 ---
 
-<BaseLayout title={vendor.name} description={`${vendor.name} 简介、旗下模型与发布记录。`}>
+<BaseLayout title={vendor.name} description={`${vendor.name} 简介、旗下模型、榜单成绩与发布记录。`}>
   <nav class="mb-6 flex flex-wrap items-center gap-2 text-xs font-bold text-ink-muted" aria-label="面包屑">
     <a href="/" class="nb-link">首页</a>
     <span>/</span>
@@ -46,6 +55,9 @@ const vendorTimeline = getTimelineByVendor(vendor.slug);
           <span class="nb-tag bg-surface text-ink">成立于 {vendor.founded} 年</span>
           <span class="nb-tag bg-surface text-ink">{vendorModels.length} 个模型</span>
           <span class="nb-tag bg-surface text-ink">{vendorTimeline.length} 条发布记录</span>
+          {leaderboardModels.length > 0 && (
+            <span class="nb-tag bg-surface text-ink">{leaderboardModels.length} 个榜单模型</span>
+          )}
         </div>
       </div>
     </div>
@@ -85,10 +97,64 @@ const vendorTimeline = getTimelineByVendor(vendor.slug);
     <p class="nb-tag nb-blue">模型</p>
     <h2 class="mt-3 text-2xl sm:text-3xl">旗下模型</h2>
     <p class="mt-2 text-sm text-ink-muted">共 {vendorModels.length} 个模型，按发布时间倒序</p>
-    <div class="mt-6 grid gap-5 sm:grid-cols-2">
-      {vendorModels.map((model) => <ModelCard model={model} />)}
-    </div>
+    {
+      vendorModels.length > 0 ? (
+        <div class="mt-6 grid gap-5 sm:grid-cols-2">
+          {vendorModels.map((model) => <ModelCard model={model} />)}
+        </div>
+      ) : (
+        <p class="nb-box mt-6 p-6 text-sm leading-relaxed text-ink-muted">
+          暂无独立模型详情页。该厂商在公开榜单中收录的模型与评分见下方「榜单收录」。
+        </p>
+      )
+    }
   </section>
+
+  {
+    leaderboardModels.length > 0 && (
+      <section class="mt-14">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="nb-tag nb-yellow">榜单</p>
+            <h2 class="mt-3 text-2xl sm:text-3xl">榜单收录</h2>
+            <p class="mt-2 text-sm text-ink-muted">来自公开榜单快照，按综合得分排序</p>
+          </div>
+          <a href="/leaderboard.html" class="nb-btn bg-surface text-ink">
+            完整榜单
+            <ArrowRightIcon className="h-3.5 w-3.5" />
+          </a>
+        </div>
+        <ol class="mt-6 space-y-4">
+          {leaderboardModels.map((model) => (
+            <li class="nb-card p-4 sm:p-5">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <h3 class="text-lg leading-snug">{model.model}</h3>
+                <div class="flex flex-wrap items-center gap-2">
+                  {model.openWeights && <span class="nb-tag nb-mint">开放权重</span>}
+                  {model.overall !== null && (
+                    <span class="nb-tag nb-yellow">综合 {model.overall} 分</span>
+                  )}
+                </div>
+              </div>
+              <div class="mt-3 flex flex-wrap gap-2">
+                {model.scores.map((score) => (
+                  <span class="nb-tag bg-surface text-ink">
+                    {score.category} {score.score}
+                  </span>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ol>
+        {best && (
+          <p class="nb-box mt-4 p-3 text-xs font-bold leading-relaxed text-ink-muted">
+            综合榜最佳：{best.model}，{best.score} 分
+            {best.rank !== null ? `（第 ${best.rank} 名）` : ''}。分数来自公开榜单快照，未做估算。
+          </p>
+        )}
+      </section>
+    )
+  }
 
   <section class="mt-14">
     <div class="flex flex-wrap items-end justify-between gap-4">
@@ -102,42 +168,48 @@ const vendorTimeline = getTimelineByVendor(vendor.slug);
         <ArrowRightIcon className="h-3.5 w-3.5" />
       </a>
     </div>
-    <ol class="mt-6 space-y-4">
-      {
-        vendorTimeline.map((event) => {
-          const type = EVENT_TYPE_META[getEventType(event)];
-          return (
-            <li class="nb-card p-4 sm:p-5">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="nb-tag bg-surface font-mono text-ink">{formatDate(event.date)}</span>
-                <span class={`nb-tag ${type.className}`}>{type.label}</span>
-              </div>
-              <h3 class="mt-3 text-lg leading-snug">
-                {event.modelSlug ? (
-                  <a
-                    href={`/models/${event.modelSlug}.html`}
-                    class="transition hover:bg-nb-yellow hover:text-nb-on"
-                  >
-                    {event.name}
-                  </a>
-                ) : (
-                  event.name
-                )}
-              </h3>
-              <p class="mt-2 text-sm leading-relaxed text-ink-muted">{event.summary}</p>
-              <a
-                href={event.sourceUrl}
-                target="_blank"
-                rel="noreferrer"
-                class="nb-link mt-3 inline-flex items-center gap-1 text-xs"
-              >
-                {event.sourceName}
-                <ExternalLinkIcon />
-              </a>
-            </li>
-          );
-        })
-      }
-    </ol>
+    {
+      vendorTimeline.length > 0 ? (
+        <ol class="mt-6 space-y-4">
+          {vendorTimeline.map((event) => {
+            const type = EVENT_TYPE_META[getEventType(event)];
+            return (
+              <li class="nb-card p-4 sm:p-5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="nb-tag bg-surface font-mono text-ink">{formatDate(event.date)}</span>
+                  <span class={`nb-tag ${type.className}`}>{type.label}</span>
+                </div>
+                <h3 class="mt-3 text-lg leading-snug">
+                  {event.modelSlug ? (
+                    <a
+                      href={`/models/${event.modelSlug}.html`}
+                      class="transition hover:bg-nb-yellow hover:text-nb-on"
+                    >
+                      {event.name}
+                    </a>
+                  ) : (
+                    event.name
+                  )}
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-ink-muted">{event.summary}</p>
+                <a
+                  href={event.sourceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  class="nb-link mt-3 inline-flex items-center gap-1 text-xs"
+                >
+                  {event.sourceName}
+                  <ExternalLinkIcon />
+                </a>
+              </li>
+            );
+          })}
+        </ol>
+      ) : (
+        <p class="nb-box mt-6 p-6 text-sm leading-relaxed text-ink-muted">
+          暂无已整理的发布记录。新增记录会标注官方公告或文档来源。
+        </p>
+      )
+    }
   </section>
 </BaseLayout>

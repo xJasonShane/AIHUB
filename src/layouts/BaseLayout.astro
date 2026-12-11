@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import Sidebar from '../components/Sidebar';
-import { leaderboard, vendors } from '../lib/data';
+import { leaderboard } from '../lib/data';
 
 interface Props {
   title: string;
@@ -36,7 +36,7 @@ const pathname = Astro.url.pathname;
   </head>
   <body class="min-h-screen bg-bg text-ink">
     <div class="lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">
-      <Sidebar client:load pathname={pathname} vendors={vendors} updatedAt={leaderboard.updatedAt} />
+      <Sidebar client:load pathname={pathname} updatedAt={leaderboard.updatedAt} />
       <div class="flex min-w-0 flex-col">
         <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-8 lg:px-12 lg:py-12">
           <slot />
