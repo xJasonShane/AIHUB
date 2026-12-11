@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Leaderboard from '../components/Leaderboard';
+import { getRankedEntries, leaderboard } from '../lib/data';
+
+const categories = leaderboard.categories.map((category) => ({
+  ...category,
+  entries: getRankedEntries(category),
+}));
+---
+
+<BaseLayout
+  title="模型排行榜"
+  description="汇总公开榜单的模型评分，提供综合、编程、推理、数学等分类，支持分类切换与搜索；暂无可靠数据的分类明确标注。"
+>
+  <PageHeader
+    eyebrow="排行榜"
+    title="模型排行榜"
+    description="汇总公开榜单的评分，支持分类切换与搜索。不同来源、不同推理档位的分数不可直接比较；暂无可靠数据时明确标注，不做估算。"
+  />
+  <Leaderboard client:load categories={categories} />
+  <p class="nb-box mt-6 p-4 text-xs leading-relaxed text-ink-muted">
+    说明：{leaderboard.note}（数据更新日期：{leaderboard.updatedAt}）
+  </p>
+</BaseLayout>

@@ -1,0 +1,715 @@
+[
+  {
+    "id": "openai-gpt-6-2",
+    "name": "GPT-6.2 Astra / GPT-6.2 Sol",
+    "vendor": "openai",
+    "date": "2026-11-17",
+    "summary": "OpenAI 发布 GPT-6.2 Astra 与 Sol：专业产出、编码、计算机使用与效率全面提升，并在 ChatGPT Work、Codex 与 API 中同步上线。",
+    "sourceName": "OpenAI 官方公告",
+    "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+    "modelSlug": "gpt-6-2-astra"
+  },
+  {
+    "id": "openai-gpt-6-cyber",
+    "name": "GPT-6 Cyber",
+    "vendor": "openai",
+    "date": "2026-11-05",
+    "summary": "面向防御方的网络安全专用模型，用于在授权环境中调查漏洞、复现问题或验证修复。",
+    "sourceName": "OpenAI 官方公告",
+    "sourceUrl": "https://openai.com/index/introducing-gpt-6-cyber/"
+  },
+  {
+    "id": "openai-images-2-6",
+    "name": "Images 2.6",
+    "vendor": "openai",
+    "date": "2026-11-04",
+    "summary": "图像生成模型更新：更快的生成速度、GIF 制作、更精确的编辑与新的 API 控制项，覆盖 ChatGPT、Codex 与 API。",
+    "sourceName": "OpenAI 官方公告",
+    "sourceUrl": "https://openai.com/index/introducing-images-2-6/"
+  },
+  {
+    "id": "openai-gpt-6-1-terra",
+    "name": "GPT-6.1 Terra",
+    "vendor": "openai",
+    "date": "2026-10-26",
+    "summary": "面向规模化计算机使用的快速高效模型，在 API、ChatGPT Work 与 Codex 中推出。",
+    "sourceName": "OpenAI 官方公告",
+    "sourceUrl": "https://openai.com/index/introducing-gpt-6-1-terra/",
+    "modelSlug": "gpt-6-1-terra"
+  },
+  {
+    "id": "openai-gpt-6-for-everyone",
+    "name": "GPT-6 面向所有 ChatGPT 用户",
+    "vendor": "openai",
+    "date": "2026-10-07",
+    "summary": "GPT-6 在 ChatGPT 中全球推出，并带来 Intelligent UI：更快的响应与可直接交互的可视化体验。",
+    "sourceName": "OpenAI 官方公告",
+    "sourceUrl": "https://openai.com/index/gpt-6-for-everyone/"
+  },
+  {
+    "id": "openai-gpt-6-1-sol",
+    "name": "GPT-6.1 Sol",
+    "vendor": "openai",
+    "date": "2026-09-29",
+    "summary": "以约五分之一的 Astra 标准 API 价格提供接近 Astra 的智能，覆盖编码、计算机使用与专业工作。",
+    "sourceName": "OpenAI 官方公告",
+    "sourceUrl": "https://openai.com/index/introducing-gpt-6-1-sol/",
+    "modelSlug": "gpt-6-1-sol"
+  },
+  {
+    "id": "openai-gpt-6-sol-luna",
+    "name": "GPT-6 Sol / GPT-6 Luna",
+    "vendor": "openai",
+    "date": "2026-09-22",
+    "summary": "两款以不同能力与成本组合把前沿智能带到日常工作的模型。",
+    "sourceName": "OpenAI 官方公告",
+    "sourceUrl": "https://openai.com/index/introducing-gpt-6-sol-and-luna/",
+    "modelSlug": "gpt-6-sol"
+  },
+  {
+    "id": "openai-gpt-live-1-api",
+    "name": "GPT-Live-1（API）",
+    "vendor": "openai",
+    "date": "2026-09-10",
+    "summary": "把自然的全双工语音对话带入 API，提供更强的指令遵循、自定义音色与电话支持。",
+    "sourceName": "OpenAI 官方公告",
+    "sourceUrl": "https://openai.com/index/introducing-gpt-live-1-in-the-api/"
+  },
+  {
+    "id": "openai-gpt-6-astra",
+    "name": "GPT-6 Astra",
+    "vendor": "openai",
+    "date": "2026-09-03",
+    "summary": "GPT-6 世代首个模型，OpenAI 称其为当时最智能、最对齐的模型，在计算机使用、编码、网络安全与科学上达到前沿水平。",
+    "sourceName": "OpenAI 官方公告",
+    "sourceUrl": "https://openai.com/index/gpt-6-astra/",
+    "modelSlug": "gpt-6-astra"
+  },
+  {
+    "id": "openai-gpt-live",
+    "name": "GPT-Live",
+    "vendor": "openai",
+    "date": "2026-07-08",
+    "summary": "新一代语音模型，为自然的人机交互设计，并驱动 ChatGPT Voice。",
+    "sourceName": "OpenAI 官方公告",
+    "sourceUrl": "https://openai.com/index/introducing-gpt-live/"
+  },
+  {
+    "id": "openai-gpt-5-6",
+    "name": "GPT-5.6",
+    "vendor": "openai",
+    "date": "2026-07-09",
+    "summary": "GPT-5 系列迭代：每个 token 带来更多智能、更高的性价比与按需扩展的能力。",
+    "sourceName": "OpenAI 官方公告",
+    "sourceUrl": "https://openai.com/index/gpt-5-6/",
+    "modelSlug": "gpt-5-6"
+  },
+  {
+    "id": "openai-gpt-5-6-sol-preview",
+    "name": "GPT-5.6 Sol 预览",
+    "vendor": "openai",
+    "date": "2026-06-26",
+    "summary": "OpenAI 预览下一代模型 GPT-5.6 Sol：编码、科学与网络安全能力更强，并配备当时最先进的安全栈。",
+    "sourceName": "OpenAI 官方公告",
+    "sourceUrl": "https://openai.com/index/previewing-gpt-5-6-sol/"
+  },
+  {
+    "id": "openai-gpt-5-5",
+    "name": "GPT-5.5",
+    "vendor": "openai",
+    "date": "2026-04-23",
+    "summary": "面向实际工作的新一代智能，OpenAI 称其为当时最智能、交互最直观的模型。",
+    "sourceName": "OpenAI 官方公告",
+    "sourceUrl": "https://openai.com/index/introducing-gpt-5-5/",
+    "modelSlug": "gpt-5-5"
+  },
+  {
+    "id": "openai-gpt-5-4-mini",
+    "name": "GPT-5.4 mini",
+    "vendor": "openai",
+    "date": "2026-03-18",
+    "summary": "GPT-5.4 mini 在 ChatGPT 中推出：免费与 Go 用户可通过“Thinking”功能使用，付费用户在达到限额后自动回退到该模型。",
+    "sourceName": "OpenAI 模型发布说明",
+    "sourceUrl": "https://help.openai.com/en/articles/9624314-model-release-notes"
+  },
+  {
+    "id": "openai-gpt-5-4",
+    "name": "GPT-5.4",
+    "vendor": "openai",
+    "date": "2026-03-05",
+    "summary": "面向专业工作的前沿模型，整合 GPT-5.3-Codex 的编码能力，同期发布 GPT-5.4 Pro。",
+    "sourceName": "OpenAI 官方公告",
+    "sourceUrl": "https://openai.com/index/introducing-gpt-5-4/",
+    "modelSlug": "gpt-5-4"
+  },
+  {
+    "id": "openai-gpt-5-3-codex",
+    "name": "GPT-5.3-Codex",
+    "vendor": "openai",
+    "date": "2026-02-05",
+    "summary": "当时最强的智能体编程模型，首次融合 Codex 与 GPT-5 的训练栈，速度约提升 25%。",
+    "sourceName": "OpenAI 模型发布说明",
+    "sourceUrl": "https://openai.com/index/introducing-gpt-5-3-codex/",
+    "modelSlug": "gpt-5-3-codex"
+  },
+  {
+    "id": "openai-gpt-5-2",
+    "name": "GPT-5.2",
+    "vendor": "openai",
+    "date": "2025-12-11",
+    "summary": "面向专业工作与长时运行智能体的前沿模型。",
+    "sourceName": "OpenAI 官方公告",
+    "sourceUrl": "https://openai.com/index/introducing-gpt-5-2/",
+    "modelSlug": "gpt-5-2"
+  },
+  {
+    "id": "openai-gpt-5-1",
+    "name": "GPT-5.1",
+    "vendor": "openai",
+    "date": "2025-11-12",
+    "summary": "GPT-5 系列升级：Instant 更温暖、更有对话性，Thinking 更易理解，并推出更直观的风格控制。",
+    "sourceName": "OpenAI 官方公告",
+    "sourceUrl": "https://openai.com/index/gpt-5-1/",
+    "modelSlug": "gpt-5-1"
+  },
+  {
+    "id": "openai-gpt-5",
+    "name": "GPT-5",
+    "vendor": "openai",
+    "date": "2025-08-07",
+    "summary": "把内置思考能力与通用对话整合为一个统一系统，让专家级智能触手可及。",
+    "sourceName": "OpenAI 官方公告",
+    "sourceUrl": "https://openai.com/index/introducing-gpt-5/",
+    "modelSlug": "gpt-5"
+  },
+  {
+    "id": "openai-o3-o4-mini",
+    "name": "OpenAI o3 / o4-mini",
+    "vendor": "openai",
+    "date": "2025-04-16",
+    "summary": "具备完整工具访问能力的推理模型，可在思考过程中使用工具并处理图像。",
+    "sourceName": "OpenAI 官方公告",
+    "sourceUrl": "https://openai.com/index/introducing-o3-and-o4-mini/",
+    "modelSlug": "o3"
+  },
+  {
+    "id": "openai-gpt-4-1",
+    "name": "GPT-4.1",
+    "vendor": "openai",
+    "date": "2025-04-14",
+    "summary": "面向 API 的新系列：编码、指令遵循与长上下文大幅改进，并首次推出 nano 型号。",
+    "sourceName": "OpenAI 官方公告",
+    "sourceUrl": "https://openai.com/index/gpt-4-1/",
+    "modelSlug": "gpt-4-1"
+  },
+  {
+    "id": "openai-gpt-4-5",
+    "name": "GPT-4.5（研究预览）",
+    "vendor": "openai",
+    "date": "2025-02-27",
+    "summary": "通过扩大无监督学习规模提升知识广度与自然交互体验的大型聊天模型。",
+    "sourceName": "OpenAI 官方公告",
+    "sourceUrl": "https://openai.com/index/introducing-gpt-4-5/",
+    "modelSlug": "gpt-4-5"
+  },
+  {
+    "id": "openai-o3-mini",
+    "name": "OpenAI o3-mini",
+    "vendor": "openai",
+    "date": "2025-01-31",
+    "summary": "o 系列中成本效率最高的小型推理模型，STEM 能力突出。",
+    "sourceName": "OpenAI 官方公告",
+    "sourceUrl": "https://openai.com/index/openai-o3-mini/",
+    "modelSlug": "o3-mini"
+  },
+  {
+    "id": "openai-o1",
+    "name": "OpenAI o1",
+    "vendor": "openai",
+    "date": "2024-12-05",
+    "summary": "随 ChatGPT Pro 套餐上线，提供更长时间思考的推理模型与 o1 pro 模式。",
+    "sourceName": "OpenAI 官方公告",
+    "sourceUrl": "https://openai.com/index/introducing-chatgpt-pro/",
+    "modelSlug": "o1"
+  },
+  {
+    "id": "openai-o1-preview",
+    "name": "OpenAI o1-preview / o1-mini",
+    "vendor": "openai",
+    "date": "2024-09-12",
+    "summary": "o 系列首个预览模型：在回答前花更多时间思考，显著提升科学、编码与数学能力。",
+    "sourceName": "OpenAI 官方公告",
+    "sourceUrl": "https://openai.com/index/introducing-openai-o1-preview/",
+    "modelSlug": "o1-preview"
+  },
+  {
+    "id": "openai-gpt-4o-mini",
+    "name": "GPT-4o mini",
+    "vendor": "openai",
+    "date": "2024-07-18",
+    "summary": "当时最具成本效率的小型模型，MMLU 82%，价格比此前的前沿模型低一个数量级。",
+    "sourceName": "OpenAI 官方公告",
+    "sourceUrl": "https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/",
+    "modelSlug": "gpt-4o-mini"
+  },
+  {
+    "id": "openai-gpt-4o",
+    "name": "GPT-4o",
+    "vendor": "openai",
+    "date": "2024-05-13",
+    "summary": "可跨音频、视觉与文本实时推理的旗舰模型，“o”代表 omni。",
+    "sourceName": "OpenAI 官方公告",
+    "sourceUrl": "https://openai.com/index/hello-gpt-4o/",
+    "modelSlug": "gpt-4o"
+  },
+  {
+    "id": "openai-gpt-4-turbo",
+    "name": "GPT-4 Turbo",
+    "vendor": "openai",
+    "date": "2023-11-06",
+    "summary": "在 DevDay 上发布：128K 上下文、更低价格，并带来 Assistants API 等开发者产品。",
+    "sourceName": "OpenAI 官方公告",
+    "sourceUrl": "https://openai.com/index/new-models-and-developer-products-announced-at-devday/",
+    "modelSlug": "gpt-4-turbo"
+  },
+  {
+    "id": "openai-gpt-4",
+    "name": "GPT-4",
+    "vendor": "openai",
+    "date": "2023-03-14",
+    "summary": "OpenAI 的里程碑式多模态大模型，可接受文本与图像输入并生成文本。",
+    "sourceName": "OpenAI 官方公告",
+    "sourceUrl": "https://openai.com/index/gpt-4-research/",
+    "modelSlug": "gpt-4"
+  },
+  {
+    "id": "openai-gpt-3-5-turbo",
+    "name": "GPT-3.5 Turbo API",
+    "vendor": "openai",
+    "date": "2023-03-01",
+    "summary": "ChatGPT 同源模型与 Whisper 通过 API 开放，开发者可将对话与语音识别能力集成到应用中。",
+    "sourceName": "OpenAI 官方公告",
+    "sourceUrl": "https://openai.com/index/introducing-chatgpt-and-whisper-apis/",
+    "modelSlug": "gpt-3-5-turbo"
+  },
+  {
+    "id": "openai-chatgpt",
+    "name": "ChatGPT",
+    "vendor": "openai",
+    "date": "2022-11-30",
+    "summary": "以对话形式交互的模型（GPT-3.5），研究预览阶段免费开放。",
+    "sourceName": "OpenAI 官方公告",
+    "sourceUrl": "https://openai.com/index/chatgpt/",
+    "modelSlug": "chatgpt"
+  },
+  {
+    "id": "openai-gpt-3",
+    "name": "GPT-3",
+    "vendor": "openai",
+    "date": "2020-05-28",
+    "summary": "1750 亿参数的自回归语言模型，展示少样本学习在多种任务上的能力。",
+    "sourceName": "OpenAI 官方研究文章",
+    "sourceUrl": "https://openai.com/index/language-models-are-few-shot-learners/",
+    "modelSlug": "gpt-3"
+  },
+  {
+    "id": "openai-gpt-2",
+    "name": "GPT-2",
+    "vendor": "openai",
+    "date": "2019-02-14",
+    "summary": "15 亿参数的 Transformer 语言模型，仅靠预测下一个词即可完成多种语言任务。",
+    "sourceName": "OpenAI 官方研究文章",
+    "sourceUrl": "https://openai.com/index/better-language-models/",
+    "modelSlug": "gpt-2"
+  },
+  {
+    "id": "openai-gpt-1",
+    "name": "GPT（初代）",
+    "vendor": "openai",
+    "date": "2018-06-11",
+    "summary": "GPT 系列的开端：把 Transformer 与无监督预训练结合的任务无关语言模型。",
+    "sourceName": "OpenAI 官方研究文章",
+    "sourceUrl": "https://openai.com/index/language-unsupervised/",
+    "modelSlug": "gpt-1"
+  },
+  {
+    "id": "anthropic-fable-5-2",
+    "name": "Claude Fable 5.2 / Claude Mythos 5.2",
+    "vendor": "anthropic",
+    "date": "2026-11-09",
+    "summary": "Anthropic 面向高难度技术工作的最强模型，在编码、金融与科学领域设定新标准。",
+    "sourceName": "Anthropic 官方公告",
+    "sourceUrl": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+    "modelSlug": "claude-fable-5-2"
+  },
+  {
+    "id": "anthropic-haiku-5-5",
+    "name": "Claude Haiku 5.5",
+    "vendor": "anthropic",
+    "date": "2026-10-07",
+    "summary": "当时最便宜、最快、最强的小型模型，面向高吞吐与成本敏感任务。",
+    "sourceName": "Anthropic 官方公告",
+    "sourceUrl": "https://www.anthropic.com/claude-haiku-5-5",
+    "modelSlug": "claude-haiku-5-5"
+  },
+  {
+    "id": "anthropic-sonnet-5-5",
+    "name": "Claude Sonnet 5.5",
+    "vendor": "anthropic",
+    "date": "2026-09-28",
+    "summary": "Claude 5.5 家族第二个模型：比 Sonnet 5 快 30% 以上，多数工作成本最多降低 30%。",
+    "sourceName": "Anthropic 官方公告",
+    "sourceUrl": "https://www.anthropic.com/claude-sonnet-5-5",
+    "modelSlug": "claude-sonnet-5-5"
+  },
+  {
+    "id": "anthropic-opus-5-5",
+    "name": "Claude Opus 5.5",
+    "vendor": "anthropic",
+    "date": "2026-09-22",
+    "summary": "Claude 5.5 家族首个模型：在智能体编程与知识工作上领先，运行成本比 Opus 5 低 40%。",
+    "sourceName": "Anthropic 官方公告",
+    "sourceUrl": "https://www.anthropic.com/claude-opus-5-5",
+    "modelSlug": "claude-opus-5-5"
+  },
+  {
+    "id": "anthropic-opus-5",
+    "name": "Claude Opus 5",
+    "vendor": "anthropic",
+    "date": "2026-07-24",
+    "summary": "Claude 5 世代的 Opus 档，面向复杂智能体编程与企业工作。",
+    "sourceName": "Anthropic 模型文档",
+    "sourceUrl": "https://platform.claude.com/docs/en/about-claude/models/overview",
+    "modelSlug": "claude-opus-5"
+  },
+  {
+    "id": "anthropic-sonnet-5",
+    "name": "Claude Sonnet 5",
+    "vendor": "anthropic",
+    "date": "2026-06-30",
+    "summary": "Claude 5 世代的 Sonnet 档，兼顾速度与智能。",
+    "sourceName": "Anthropic 模型文档",
+    "sourceUrl": "https://platform.claude.com/docs/en/about-claude/models/overview",
+    "modelSlug": "claude-sonnet-5"
+  },
+  {
+    "id": "anthropic-fable-5",
+    "name": "Claude Fable 5 / Claude Mythos 5",
+    "vendor": "anthropic",
+    "date": "2026-06-09",
+    "summary": "Anthropic 的下一代智能模型：Fable 5 面向长时运行智能体，Mythos 5 面向 Project Glasswing 的防御性网络安全工作。",
+    "sourceName": "Anthropic 模型文档",
+    "sourceUrl": "https://platform.claude.com/docs/en/about-claude/models/overview",
+    "modelSlug": "claude-fable-5"
+  },
+  {
+    "id": "anthropic-opus-4-7",
+    "name": "Claude Opus 4.7",
+    "vendor": "anthropic",
+    "date": "2026-04-16",
+    "summary": "面向复杂推理与智能体编程的最强通用可用模型，定价与 Opus 4.6 相同。",
+    "sourceName": "Anthropic 平台发布说明",
+    "sourceUrl": "https://docs.claude.com/en/release-notes/overview",
+    "modelSlug": "claude-opus-4-7"
+  },
+  {
+    "id": "anthropic-sonnet-4-6",
+    "name": "Claude Sonnet 4.6",
+    "vendor": "anthropic",
+    "date": "2026-02-17",
+    "summary": "兼顾速度与智能的均衡模型，改进了智能体搜索表现并消耗更少 token。",
+    "sourceName": "Anthropic 平台发布说明",
+    "sourceUrl": "https://docs.claude.com/en/release-notes/overview",
+    "modelSlug": "claude-sonnet-4-6"
+  },
+  {
+    "id": "anthropic-opus-4-6",
+    "name": "Claude Opus 4.6",
+    "vendor": "anthropic",
+    "date": "2026-02-05",
+    "summary": "面向复杂智能体任务与长时程工作的最智能模型，引入 effort 参数与上下文压缩 API。",
+    "sourceName": "Anthropic 平台发布说明",
+    "sourceUrl": "https://docs.claude.com/en/release-notes/overview",
+    "modelSlug": "claude-opus-4-6"
+  },
+  {
+    "id": "anthropic-opus-4-5",
+    "name": "Claude Opus 4.5",
+    "vendor": "anthropic",
+    "date": "2025-11-24",
+    "summary": "兼顾最强能力与实用性能的模型，视觉、编码与计算机使用能力显著提升。",
+    "sourceName": "Anthropic 平台发布说明",
+    "sourceUrl": "https://docs.claude.com/en/release-notes/overview",
+    "modelSlug": "claude-opus-4-5"
+  },
+  {
+    "id": "anthropic-haiku-4-5",
+    "name": "Claude Haiku 4.5",
+    "vendor": "anthropic",
+    "date": "2025-10-15",
+    "summary": "当时最快、最智能的 Haiku 模型，接近前沿水平，适合实时与高吞吐场景。",
+    "sourceName": "Anthropic 平台发布说明",
+    "sourceUrl": "https://docs.claude.com/en/release-notes/overview",
+    "modelSlug": "claude-haiku-4-5"
+  },
+  {
+    "id": "anthropic-sonnet-4-5",
+    "name": "Claude Sonnet 4.5",
+    "vendor": "anthropic",
+    "date": "2025-09-29",
+    "summary": "面向复杂智能体与编码的模型，同期推出记忆工具与上下文编辑（beta）。",
+    "sourceName": "Anthropic 平台发布说明",
+    "sourceUrl": "https://docs.claude.com/en/release-notes/overview",
+    "modelSlug": "claude-sonnet-4-5"
+  },
+  {
+    "id": "anthropic-claude-4",
+    "name": "Claude 4（Opus 4 / Sonnet 4）",
+    "vendor": "anthropic",
+    "date": "2025-05-22",
+    "summary": "Claude 4 世代：在编码、高级推理与智能体上设定新标准，支持带工具使用的扩展思考（beta）。",
+    "sourceName": "Anthropic 官方公告",
+    "sourceUrl": "https://www.anthropic.com/news/claude-4",
+    "modelSlug": "claude-4"
+  },
+  {
+    "id": "anthropic-claude-3",
+    "name": "Claude 3（Haiku / Sonnet / Opus）",
+    "vendor": "anthropic",
+    "date": "2024-03-04",
+    "summary": "Claude 3 家族发布，三个型号按能力递增，Opus 在多数基准上超越同期对手。",
+    "sourceName": "Anthropic 官方公告",
+    "sourceUrl": "https://www.anthropic.com/news/claude-3-family",
+    "modelSlug": "claude-3"
+  },
+  {
+    "id": "google-gemini-4-neon",
+    "name": "Gemini 4 Neon",
+    "vendor": "google",
+    "date": "2026-11-18",
+    "summary": "以快速的端到端任务完成能力提供前沿级智能，覆盖复杂软件工程、知识工作与科学工作流。",
+    "sourceName": "Google 官方博客",
+    "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+    "modelSlug": "gemini-4-neon"
+  },
+  {
+    "id": "google-gemini-4-hydrogen",
+    "name": "Gemini 4 Hydrogen",
+    "vendor": "google",
+    "date": "2026-11-12",
+    "summary": "把前沿智能带给所有用户，兼顾速度与效率，发布当日即全面开放。",
+    "sourceName": "Google 官方博客",
+    "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
+    "modelSlug": "gemini-4-hydrogen"
+  },
+  {
+    "id": "google-gemini-4-carbon",
+    "name": "Gemini 4 Carbon",
+    "vendor": "google",
+    "date": "2026-10-28",
+    "summary": "Gemini 4 世代旗舰：网络安全与长时程能力达到当时领先水平，并采取分阶段发布。",
+    "sourceName": "Google 官方博客",
+    "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
+    "modelSlug": "gemini-4-carbon"
+  },
+  {
+    "id": "google-gemini-4-argon-ga",
+    "name": "Gemini 4 Argon 正式可用（GA）",
+    "vendor": "google",
+    "date": "2026-10-13",
+    "summary": "Gemini 4 Argon 在 Gemini API 中正式可用，面向复杂编码、智能体、数学与科学任务。",
+    "sourceName": "Gemini API 更新日志",
+    "sourceUrl": "https://ai.google.dev/gemini-api/docs/changelog",
+    "modelSlug": "gemini-4-argon"
+  },
+  {
+    "id": "google-gemini-4-argon",
+    "name": "Gemini 4 Argon",
+    "vendor": "google",
+    "date": "2026-09-30",
+    "summary": "Gemini 4 世代首个型号：支持 100 万 token 上下文，面向复杂软件工程、企业知识工作与网络安全防御。",
+    "sourceName": "Google 官方博客",
+    "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/",
+    "modelSlug": "gemini-4-argon"
+  },
+  {
+    "id": "google-gemini-3-8-flash",
+    "name": "Gemini 3.8 Flash",
+    "vendor": "google",
+    "date": "2026-09-02",
+    "summary": "当时最智能的 Flash 模型，面向长时程软件工程、自主智能体与复杂企业工作流。",
+    "sourceName": "Gemini API 更新日志",
+    "sourceUrl": "https://ai.google.dev/gemini-api/docs/changelog",
+    "modelSlug": "gemini-3-8-flash"
+  },
+  {
+    "id": "google-gemini-3-7-flash",
+    "name": "Gemini 3.7 Flash",
+    "vendor": "google",
+    "date": "2026-08-13",
+    "summary": "面向编码与智能体的主力 Flash 模型，在软件工程、Web 开发与智能体工作流上显著提升。",
+    "sourceName": "Gemini API 更新日志",
+    "sourceUrl": "https://ai.google.dev/gemini-api/docs/changelog",
+    "modelSlug": "gemini-3-7-flash"
+  },
+  {
+    "id": "google-gemini-3-6-flash",
+    "name": "Gemini 3.6 Flash / 3.5 Flash-Lite",
+    "vendor": "google",
+    "date": "2026-07-21",
+    "summary": "3.x Flash 系列正式可用：3.6 Flash 提升 token 效率与代码/智能体规划能力，3.5 Flash-Lite 面向高吞吐自动化。",
+    "sourceName": "Gemini API 更新日志",
+    "sourceUrl": "https://ai.google.dev/gemini-api/docs/changelog",
+    "modelSlug": "gemini-3-6-flash"
+  },
+  {
+    "id": "google-gemini-3-1-pro",
+    "name": "Gemini 3.1 Pro",
+    "vendor": "google",
+    "date": "2026-02-19",
+    "summary": "Gemini 3.1 世代的 Pro 档模型，以预览形式提供。",
+    "sourceName": "Google 官方博客",
+    "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/",
+    "modelSlug": "gemini-3-1-pro"
+  },
+  {
+    "id": "google-gemini-2-5-pro",
+    "name": "Gemini 2.5 Pro（实验版）",
+    "vendor": "google",
+    "date": "2025-03-25",
+    "summary": "Gemini 2.5 世代首个模型：具备思考能力，在推理与编码基准上领先，支持 100 万 token 上下文。",
+    "sourceName": "Google 官方博客",
+    "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-model-thinking-updates-march-2025/",
+    "modelSlug": "gemini-2-5-pro"
+  },
+  {
+    "id": "deepseek-v4-1-flash-1017",
+    "name": "DeepSeek-V4.1-Flash-1017",
+    "vendor": "deepseek",
+    "date": "2026-10-17",
+    "summary": "V4.1 Flash 升级版本：多项基准提升，同时缩短任务耗时与输出长度，API 调用方式与价格不变。",
+    "sourceName": "DeepSeek API 更新日志",
+    "sourceUrl": "https://api-docs.deepseek.com/updates",
+    "modelSlug": "deepseek-v4-1-flash-1017"
+  },
+  {
+    "id": "deepseek-v4-1-flash",
+    "name": "DeepSeek-V4.1-Flash",
+    "vendor": "deepseek",
+    "date": "2026-09-10",
+    "summary": "V4.1 架构家族中最小的模型，具备原生多模态视觉理解能力，API 价格相应下调。",
+    "sourceName": "DeepSeek 官方发布文档",
+    "sourceUrl": "https://api-docs.deepseek.com/news/news260910",
+    "modelSlug": "deepseek-v4-1-flash"
+  },
+  {
+    "id": "deepseek-v4-pro",
+    "name": "DeepSeek-V4-Pro（正式版）",
+    "vendor": "deepseek",
+    "date": "2026-08-13",
+    "summary": "V4-Pro 正式版在 App、Web 与 API 上线：智能体能力显著增强，并原生支持 Responses API。",
+    "sourceName": "DeepSeek 官方发布文档",
+    "sourceUrl": "https://api-docs.deepseek.com/news/news260813",
+    "modelSlug": "deepseek-v4-pro"
+  },
+  {
+    "id": "deepseek-v4-flash",
+    "name": "DeepSeek-V4-Flash（正式版）",
+    "vendor": "deepseek",
+    "date": "2026-07-31",
+    "summary": "V4-Flash 官方版本 API 进入公测，智能体能力显著增强。",
+    "sourceName": "DeepSeek API 更新日志",
+    "sourceUrl": "https://api-docs.deepseek.com/updates",
+    "modelSlug": "deepseek-v4-flash"
+  },
+  {
+    "id": "deepseek-v4",
+    "name": "DeepSeek-V4（V4-Pro / V4-Flash）",
+    "vendor": "deepseek",
+    "date": "2026-04-24",
+    "summary": "DeepSeek API 支持 V4-Pro 与 V4-Flash，同时提供 OpenAI 与 Anthropic 两种接口格式。",
+    "sourceName": "DeepSeek 官方发布文档",
+    "sourceUrl": "https://api-docs.deepseek.com/news/news260424",
+    "modelSlug": "deepseek-v4"
+  },
+  {
+    "id": "deepseek-v3-2",
+    "name": "DeepSeek-V3.2",
+    "vendor": "deepseek",
+    "date": "2025-12-01",
+    "summary": "deepseek-chat 与 deepseek-reasoner 升级至 V3.2，分别对应非思考与思考模式。",
+    "sourceName": "DeepSeek 官方发布文档",
+    "sourceUrl": "https://api-docs.deepseek.com/news/news251201",
+    "modelSlug": "deepseek-v3-2"
+  },
+  {
+    "id": "deepseek-v3-1",
+    "name": "DeepSeek-V3.1",
+    "vendor": "deepseek",
+    "date": "2025-08-21",
+    "summary": "采用混合推理架构，单一模型同时支持思考与非思考模式，并提升推理效率与智能体能力。",
+    "sourceName": "DeepSeek API 更新日志",
+    "sourceUrl": "https://api-docs.deepseek.com/updates",
+    "modelSlug": "deepseek-v3-1"
+  },
+  {
+    "id": "deepseek-r1-0528",
+    "name": "DeepSeek-R1-0528",
+    "vendor": "deepseek",
+    "date": "2025-05-28",
+    "summary": "R1 升级版本：AIME 2025 由 70.0 提升至 87.5，GPQA 由 71.5 提升至 81.0。",
+    "sourceName": "DeepSeek API 更新日志",
+    "sourceUrl": "https://api-docs.deepseek.com/updates",
+    "modelSlug": "deepseek-r1-0528"
+  },
+  {
+    "id": "deepseek-v3-0324",
+    "name": "DeepSeek-V3-0324",
+    "vendor": "deepseek",
+    "date": "2025-03-24",
+    "summary": "deepseek-chat 升级至 V3-0324：MMLU-Pro、GPQA、AIME 与 LiveCodeBench 成绩全面提升。",
+    "sourceName": "DeepSeek API 更新日志",
+    "sourceUrl": "https://api-docs.deepseek.com/updates",
+    "modelSlug": "deepseek-v3"
+  },
+  {
+    "id": "deepseek-r1",
+    "name": "DeepSeek-R1",
+    "vendor": "deepseek",
+    "date": "2025-01-20",
+    "summary": "DeepSeek 的推理模型 R1 上线，通过 deepseek-reasoner 模型名调用。",
+    "sourceName": "DeepSeek 官方发布文档",
+    "sourceUrl": "https://api-docs.deepseek.com/news/news250120",
+    "modelSlug": "deepseek-r1"
+  },
+  {
+    "id": "deepseek-v3",
+    "name": "DeepSeek-V3",
+    "vendor": "deepseek",
+    "date": "2024-12-26",
+    "summary": "deepseek-chat 升级至 DeepSeek-V3，API 调用方式保持不变。",
+    "sourceName": "DeepSeek 官方发布文档",
+    "sourceUrl": "https://api-docs.deepseek.com/news/news1226",
+    "modelSlug": "deepseek-v3"
+  },
+  {
+    "id": "alibaba-qwen4-max",
+    "name": "Qwen4-Max",
+    "vendor": "alibaba",
+    "date": "2026-11-16",
+    "summary": "Qwen4 世代首个模型：总参数 2.4 万亿，具备原生视觉能力并支持 100 万 token 上下文。",
+    "sourceName": "Qwen 官方博客",
+    "sourceUrl": "https://qwen.ai/blog?id=qwen4-max",
+    "modelSlug": "qwen4-max"
+  },
+  {
+    "id": "alibaba-qwen3",
+    "name": "Qwen3",
+    "vendor": "alibaba",
+    "date": "2025-04-29",
+    "summary": "Qwen3 发布：旗舰 Qwen3-235B-A22B 在编码、数学与通用能力上具备竞争力，并开放多个尺寸的模型权重。",
+    "sourceName": "Qwen 官方博客",
+    "sourceUrl": "https://qwenlm.github.io/blog/qwen3/",
+    "modelSlug": "qwen3"
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "slug": "openai",
+    "name": "OpenAI",
+    "region": "美国",
+    "founded": "2015",
+    "website": "https://openai.com",
+    "modelsPage": "https://developers.openai.com/api/docs/models",
+    "summary": "GPT 系列大模型的研发方，2015 年成立，产品覆盖 ChatGPT、API 与 Codex。模型长期沿两条线演进：GPT 系列面向通用与专业工作，o 系列面向复杂推理。2026 年 9 月起进入 GPT-6 时代，形成 Astra（旗舰）、Sol（均衡）、Terra / Luna（高效）的分层命名。",
+    "highlights": [
+      "GPT 系列与 o 系列推理模型并行迭代",
+      "通过 ChatGPT、API、Codex 等多端交付",
+      "2026 年 11 月发布 GPT-6.2 Astra 与 Sol"
+    ],
+    "sourceName": "OpenAI 官网",
+    "sourceUrl": "https://openai.com"
+  },
+  {
+    "slug": "anthropic",
+    "name": "Anthropic",
+    "region": "美国",
+    "founded": "2021",
+    "website": "https://www.anthropic.com",
+    "modelsPage": "https://platform.claude.com/docs/en/about-claude/models/overview",
+    "summary": "Claude 系列模型的研发方，2021 年成立。Claude 家族按能力分为 Fable（最高能力）、Opus、Sonnet、Haiku 四档：Fable 面向最复杂的工作，Opus 面向复杂智能体编程与企业场景，Sonnet 兼顾速度与智能，Haiku 面向高吞吐与成本敏感任务。",
+    "highlights": [
+      "Fable / Opus / Sonnet / Haiku 四档分层",
+      "2026 年 6 月推出 Claude Fable 5，11 月发布 Fable 5.2",
+      "Claude 5.5 家族于 2026 年 9 月起陆续发布"
+    ],
+    "sourceName": "Anthropic 模型文档",
+    "sourceUrl": "https://platform.claude.com/docs/en/about-claude/models/overview"
+  },
+  {
+    "slug": "google",
+    "name": "Google（Google DeepMind）",
+    "region": "美国",
+    "founded": "2010",
+    "website": "https://deepmind.google",
+    "modelsPage": "https://ai.google.dev/gemini-api/docs/models",
+    "summary": "Gemini 系列由 Google DeepMind 研发。2025 年 3 月推出思考模型 Gemini 2.5，2026 年进入 Gemini 4 时代：9 月发布 Gemini 4 Argon，10 月推出 Carbon，11 月陆续发布 Hydrogen 与 Neon；3.x 系列则以 Flash / Pro 分层覆盖不同成本与速度需求。",
+    "highlights": [
+      "Gemini 4 系列采用元素命名（Argon / Carbon / Hydrogen / Neon）",
+      "3.x 系列以 Flash 档覆盖高吞吐场景",
+      "Gemini API 文档公开模型目录与更新日志"
+    ],
+    "sourceName": "Gemini API 更新日志",
+    "sourceUrl": "https://ai.google.dev/gemini-api/docs/changelog"
+  },
+  {
+    "slug": "deepseek",
+    "name": "DeepSeek（深度求索）",
+    "region": "中国",
+    "founded": "2023",
+    "website": "https://www.deepseek.com",
+    "modelsPage": "https://api-docs.deepseek.com/quick_start/pricing",
+    "summary": "DeepSeek（深度求索）2023 年成立，2024 年 12 月发布 DeepSeek-V3，2025 年 1 月发布推理模型 DeepSeek-R1。2026 年进入 V4 时代：4 月 API 上线 V4-Pro 与 V4-Flash，9 月发布 V4.1-Flash，10 月更新为 V4.1-Flash-1017。",
+    "highlights": [
+      "V3 / R1 之后进入 V4 架构家族",
+      "单一模型同时支持思考与非思考模式",
+      "API 同时提供 OpenAI 与 Anthropic 接口格式"
+    ],
+    "sourceName": "DeepSeek API 更新日志",
+    "sourceUrl": "https://api-docs.deepseek.com/updates"
+  },
+  {
+    "slug": "alibaba",
+    "name": "阿里巴巴（通义千问 Qwen）",
+    "region": "中国",
+    "founded": "1999",
+    "website": "https://qwen.ai",
+    "modelsPage": "https://qwen.ai/blog",
+    "summary": "通义千问（Qwen）系列由阿里巴巴研发。2025 年 4 月发布 Qwen3 并开放多个尺寸的模型权重；2026 年 11 月 16 日发布 Qwen4 世代首个模型 Qwen4-Max，总参数达 2.4 万亿，具备原生视觉能力并支持 100 万 token 上下文。",
+    "highlights": [
+      "Qwen3 起持续开放模型权重",
+      "Qwen4-Max 为 Qwen4 世代首个模型",
+      "面向工作、创意与研究类长链路任务"
+    ],
+    "sourceName": "Qwen 官方博客",
+    "sourceUrl": "https://qwen.ai/blog?id=qwen4-max"
+  }
+]

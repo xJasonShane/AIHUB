@@ -1,0 +1,50 @@
+---
+import { ArrowRightIcon, ExternalLinkIcon } from './Icons';
+import { vendorAccent, vendorInitial } from '../lib/theme';
+import type { Vendor } from '../types';
+
+interface Props {
+  vendor: Vendor;
+  modelCount: number;
+}
+
+const { vendor, modelCount } = Astro.props;
+---
+
+<article class="nb-card nb-lift flex h-full flex-col p-5">
+  <div class="flex items-start gap-4">
+    <span
+      class={`flex h-14 w-14 shrink-0 items-center justify-center border-2 border-line font-display text-2xl font-black shadow-[var(--shadow-sm)] ${vendorAccent(vendor.slug)}`}
+      aria-hidden="true"
+    >
+      {vendorInitial(vendor.name)}
+    </span>
+    <div class="min-w-0">
+      <h3 class="text-lg leading-snug">
+        <a href={`/vendors/${vendor.slug}.html`} class="transition hover:bg-nb-yellow hover:text-nb-on">
+          {vendor.name}
+        </a>
+      </h3>
+      <div class="mt-2 flex flex-wrap gap-2">
+        <span class="nb-tag bg-surface text-ink">{vendor.region}</span>
+        <span class="nb-tag bg-surface text-ink">成立于 {vendor.founded}</span>
+      </div>
+    </div>
+  </div>
+  <p class="mt-4 flex-1 text-sm leading-relaxed text-ink-muted">{vendor.summary}</p>
+  <div class="mt-5 flex flex-wrap items-center justify-between gap-3 text-xs">
+    <a href={`/vendors/${vendor.slug}.html`} class="nb-btn nb-yellow px-3 py-1.5">
+      查看 {modelCount} 个模型
+      <ArrowRightIcon className="h-3.5 w-3.5" />
+    </a>
+    <a
+      href={vendor.website}
+      target="_blank"
+      rel="noreferrer"
+      class="inline-flex items-center gap-1 font-bold text-ink-muted transition hover:text-ink"
+    >
+      官网
+      <ExternalLinkIcon />
+    </a>
+  </div>
+</article>

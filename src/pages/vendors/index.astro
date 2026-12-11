@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import VendorCard from '../../components/VendorCard.astro';
+import { getModelsByVendor, vendors } from '../../lib/data';
+---
+
+<BaseLayout title="厂商" description="OpenAI、Anthropic、Google、DeepSeek、阿里巴巴等主流 AI 厂商的简介与旗下模型。">
+  <PageHeader
+    eyebrow="厂商"
+    title="主流 AI 厂商"
+    description="收录厂商简介、旗下模型与官方来源。点击厂商可查看其模型列表与发布记录。"
+  />
+  <div class="grid gap-4 sm:grid-cols-2">
+    {
+      vendors.map((vendor) => (
+        <VendorCard vendor={vendor} modelCount={getModelsByVendor(vendor.slug).length} />
+      ))
+    }
+  </div>
+</BaseLayout>

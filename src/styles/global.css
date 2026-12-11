@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f5f2e9;
+  --surface: #ffffff;
+  --surface-muted: #ece7d8;
+  --ink: #171717;
+  --ink-muted: #4a4740;
+  --line: #171717;
+  --nb-yellow: #ffe66d;
+  --nb-blue: #7dbbff;
+  --nb-mint: #b8f28b;
+  --nb-coral: #ff9278;
+  --nb-on: #171717;
+  --shadow-sm: 2px 2px 0 #171717;
+  --shadow: 4px 4px 0 #171717;
+  --shadow-lg: 6px 6px 0 #171717;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #141414;
+  --surface: #1e1e1e;
+  --surface-muted: #2a2a2a;
+  --ink: #f5f2e9;
+  --ink-muted: #c4beb0;
+  --line: #f5f2e9;
+  --nb-on: #171717;
+  --shadow-sm: 2px 2px 0 #f5f2e9;
+  --shadow: 4px 4px 0 #f5f2e9;
+  --shadow-lg: 6px 6px 0 #f5f2e9;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-nb-yellow: var(--nb-yellow);
+  --color-nb-blue: var(--nb-blue);
+  --color-nb-mint: var(--nb-mint);
+  --color-nb-coral: var(--nb-coral);
+  --color-nb-on: var(--nb-on);
+  --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans SC", "Source Han Sans SC", system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --font-display: "Arial Black", "Inter", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono",
+    Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background-color: var(--nb-yellow);
+    color: var(--nb-on);
+  }
+
+  a {
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--nb-blue);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- Neo-Brutalism 基础模块 ---------- */
+
+@utility nb-card {
+  background-color: var(--surface);
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+@utility nb-box {
+  border: 2px solid var(--line);
+  background-color: var(--surface);
+}
+
+@utility nb-lift {
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
+  &:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+@utility nb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border: 2px solid var(--line);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 800;
+  line-height: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    background-color 120ms ease;
+  &:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow);
+  }
+  &:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
+}
+
+@utility nb-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border: 2px solid var(--line);
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.25rem;
+}
+
+@utility nb-invert {
+  background-color: var(--ink);
+  color: var(--bg);
+}
+
+@utility nb-link {
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition: background-color 120ms ease;
+  &:hover {
+    background-color: var(--nb-yellow);
+    color: var(--nb-on);
+  }
+}
+
+@utility nb-input {
+  border: 2px solid var(--line);
+  background-color: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  &:focus {
+    outline: none;
+    box-shadow: var(--shadow);
+  }
+}
+
+@utility nb-bar {
+  height: 0.75rem;
+  border: 2px solid var(--line);
+}
+
+@utility nb-bar-fill {
+  height: 100%;
+}
+
+/* ---------- 色块 ---------- */
+
+@utility nb-yellow {
+  background-color: var(--nb-yellow);
+  color: var(--nb-on);
+}
+
+@utility nb-blue {
+  background-color: var(--nb-blue);
+  color: var(--nb-on);
+}
+
+@utility nb-mint {
+  background-color: var(--nb-mint);
+  color: var(--nb-on);
+}
+
+@utility nb-coral {
+  background-color: var(--nb-coral);
+  color: var(--nb-on);
+}

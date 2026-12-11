@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import TimelineExplorer from '../components/TimelineExplorer';
+import { timeline, vendors } from '../lib/data';
+---
+
+<BaseLayout
+  title="模型时间线"
+  description="按发布时间展示主流 AI 厂商的模型发布记录，支持按厂商筛选与时间排序，每条记录均标注官方来源。"
+>
+  <PageHeader
+    eyebrow="时间线"
+    title="模型时间线"
+    description="按发布时间整理各厂商的模型发布记录，优先收录 OpenAI 的完整发布历史。每条记录包含模型名称、发布日期、简介与官方来源；点击模型名称可查看详情。"
+  />
+  <TimelineExplorer client:load events={timeline} vendors={vendors} />
+</BaseLayout>

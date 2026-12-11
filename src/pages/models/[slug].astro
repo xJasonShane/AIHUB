@@ -1,0 +1,236 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ExternalLinkIcon, InfoIcon } from '../../components/Icons';
+import {
+  formatDate,
+  getModelScores,
+  getTimelineByModel,
+  getVendor,
+  models,
+} from '../../lib/data';
+import { EVENT_TYPE_META, getEventType, vendorAccent } from '../../lib/theme';
+import type { Model } from '../../types';
+
+export function getStaticPaths() {
+  return models.map((model) => ({
+    params: { slug: model.slug },
+    props: { model },
+  }));
+}
+
+interface Props {
+  model: Model;
+}
+
+const { model } = Astro.props;
+const vendor = getVendor(model.vendor);
+const events = getTimelineByModel(model.slug);
+const scores = getModelScores(model.slug).map(({ category, entry }) => {
+  const maxScore = category.entries.reduce((max, item) => Math.max(max, item.score ?? 0), 0);
+  const width =
+    entry.score === null
+      ? 0
+      : category.unit === '%'
+        ? Math.min(100, entry.score)
+        : maxScore > 0
+          ? Math.min(100, (entry.score / maxScore) * 100)
+          : 0;
+  return { category, entry, width };
+});
+const specs = model.specs ? Object.entries(model.specs) : [];
+---
+
+<BaseLayout title={model.name} description={`${model.name} 模型介绍、所属厂商、发布时间、主要特点与官方链接。`}>
+  <nav class="mb-6 flex flex-wrap items-center gap-2 text-xs font-bold text-ink-muted" aria-label="面包屑">
+    <a href="/" class="nb-link">首页</a>
+    <span>/</span>
+    <a href="/vendors.html" class="nb-link">厂商</a>
+    {
+      vendor && (
+        <>
+          <span>/</span>
+          <a href={`/vendors/${vendor.slug}.html`} class="nb-link">
+            {vendor.name}
+          </a>
+        </>
+      )
+    }
+    <span>/</span>
+    <span class="text-ink">{model.name}</span>
+  </nav>
+
+  <header class="nb-card p-6 sm:p-8">
+    <h1 class="text-3xl leading-tight sm:text-5xl">{model.name}</h1>
+    <div class="mt-4 flex flex-wrap items-center gap-2">
+      {
+        vendor && (
+          <a href={`/vendors/${vendor.slug}.html`} class={`nb-tag ${vendorAccent(vendor.slug)}`}>
+            {vendor.name}
+          </a>
+        )
+      }
+      <span class="nb-tag nb-yellow font-mono">{formatDate(model.releaseDate)} 发布</span>
+    </div>
+    <p class="mt-5 max-w-3xl text-sm leading-relaxed text-ink-muted sm:text-base">
+      {model.summary}
+    </p>
+    <div class="mt-6 flex flex-wrap items-center gap-3">
+      <a href={model.officialUrl} target="_blank" rel="noreferrer" class="nb-btn nb-yellow">
+        官方链接
+        <ExternalLinkIcon />
+      </a>
+      <span class="nb-tag bg-surface text-ink">来源：{model.sourceName}</span>
+    </div>
+  </header>
+
+  <section class="mt-12">
+    <p class="nb-tag nb-mint">特点</p>
+    <h2 class="mt-3 text-2xl sm:text-3xl">主要特点</h2>
+    <ul class="mt-6 grid gap-4 sm:grid-cols-3">
+      {
+        model.highlights.map((item, index) => (
+          <li class="nb-box p-4">
+            <span class="nb-tag nb-invert font-mono">0{index + 1}</span>
+            <p class="mt-3 text-sm leading-relaxed text-ink-muted">{item}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  {
+    specs.length > 0 && (
+      <section class="mt-12">
+        <p class="nb-tag nb-blue">规格</p>
+        <h2 class="mt-3 text-2xl sm:text-3xl">规格与定价</h2>
+        <div class="nb-card mt-6 overflow-hidden">
+          <dl class="divide-y-2 divide-line text-sm">
+            {specs.map(([label, value]) => (
+              <div class="flex flex-col sm:flex-row">
+                <dt class="border-b-2 border-line bg-surface-muted px-4 py-3 font-bold sm:w-44 sm:shrink-0 sm:border-b-0 sm:border-r-2">
+                  {label}
+                </dt>
+                <dd class="px-4 py-3 font-mono break-words">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        {model.specsSource && (
+          <p class="nb-box mt-4 flex items-start gap-2 p-3 text-xs leading-relaxed text-ink-muted">
+            <InfoIcon className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
+            <span class="break-all">
+              规格来源：
+              <a href={model.specsSource} target="_blank" rel="noreferrer" class="nb-link">
+                {model.specsSource}
+              </a>
+            </span>
+          </p>
+        )}
+      </section>
+    )
+  }
+
+  {
+    scores.length > 0 && (
+      <section class="mt-12">
+        <p class="nb-tag nb-coral">榜单</p>
+        <h2 class="mt-3 text-2xl sm:text-3xl">榜单表现</h2>
+        <p class="mt-2 text-sm text-ink-muted">
+          来自公开榜单的快照评分，不同来源之间不可直接比较
+        </p>
+        <div class="nb-card mt-6 overflow-x-auto">
+          <table class="w-full min-w-[34rem] border-collapse text-sm">
+            <thead>
+              <tr class="nb-invert border-b-2 border-line text-left text-xs">
+                <th class="px-4 py-2.5 font-black">分类</th>
+                <th class="px-4 py-2.5 font-black">指标</th>
+                <th class="px-4 py-2.5 font-black">排名</th>
+                <th class="w-48 px-4 py-2.5 text-right font-black">评分</th>
+              </tr>
+            </thead>
+            <tbody>
+              {scores.map(({ category, entry, width }) => (
+                <tr class="border-b-2 border-line last:border-b-0">
+                  <td class="px-4 py-3 font-bold">{category.name}</td>
+                  <td class="px-4 py-3 text-ink-muted">
+                    <a
+                      href={category.sourceUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      class="nb-link inline-flex items-center gap-1"
+                    >
+                      {category.metric}
+                      <ExternalLinkIcon />
+                    </a>
+                  </td>
+                  <td class="px-4 py-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="font-mono font-black">
+                        {entry.rank === null ? '—' : `#${entry.rank}`}
+                      </span>
+                      {entry.variant && (
+                        <span class="nb-tag bg-surface text-ink">{entry.variant}</span>
+                      )}
+                    </div>
+                  </td>
+                  <td class="px-4 py-3">
+                    {entry.score === null ? (
+                      <div class="flex justify-end">
+                        <span class="nb-tag bg-surface text-ink">暂无可靠数据</span>
+                      </div>
+                    ) : (
+                      <div class="flex flex-col items-end gap-1.5">
+                        <span class="font-mono text-base font-black">
+                          {category.unit === '%' ? `${entry.score}%` : entry.score}
+                          {entry.ci && (
+                            <span class="ml-1.5 text-xs font-bold text-ink-muted">{entry.ci}</span>
+                          )}
+                        </span>
+                        <div class="nb-bar w-32 bg-surface">
+                          <div class="nb-bar-fill bg-nb-yellow" style={`width: ${width}%`} />
+                        </div>
+                      </div>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    events.length > 0 && (
+      <section class="mt-12">
+        <p class="nb-tag nb-yellow">时间线</p>
+        <h2 class="mt-3 text-2xl sm:text-3xl">相关发布记录</h2>
+        <ol class="mt-6 space-y-4">
+          {events.map((event) => {
+            const type = EVENT_TYPE_META[getEventType(event)];
+            return (
+              <li class="nb-card p-4 sm:p-5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="nb-tag bg-surface font-mono text-ink">{formatDate(event.date)}</span>
+                  <span class={`nb-tag ${type.className}`}>{type.label}</span>
+                </div>
+                <h3 class="mt-3 text-lg leading-snug">{event.name}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-ink-muted">{event.summary}</p>
+                <a
+                  href={event.sourceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  class="nb-link mt-3 inline-flex items-center gap-1 text-xs"
+                >
+                  {event.sourceName}
+                  <ExternalLinkIcon />
+                </a>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    )
+  }
+</BaseLayout>

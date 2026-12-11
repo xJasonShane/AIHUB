@@ -1,0 +1,29 @@
+# 依赖
+node_modules/
+
+# Astro 生成文件与构建产物
+.astro/
+dist/
+
+# 环境变量（示例文件除外）
+.env
+.env.*
+!.env.example
+
+# 日志
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# TypeScript / 缓存
+*.tsbuildinfo
+.cache/
+
+# 编辑器与系统文件
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.local

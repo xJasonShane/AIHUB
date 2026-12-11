@@ -1,0 +1,233 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ModelCard from '../components/ModelCard.astro';
+import VendorCard from '../components/VendorCard.astro';
+import { ArrowRightIcon, ExternalLinkIcon, InfoIcon } from '../components/Icons';
+import {
+  formatDate,
+  getCategory,
+  getLatestReleases,
+  getModelsByVendor,
+  getTopEntries,
+  getVendor,
+  leaderboard,
+  models,
+  timeline,
+  vendors,
+} from '../lib/data';
+import { EVENT_TYPE_META, getEventType } from '../lib/theme';
+
+const latest = getLatestReleases(6);
+const overall = getCategory('overall');
+const top5 = getTopEntries('overall', 5);
+const top5Max = top5.reduce((max, entry) => Math.max(max, entry.score ?? 0), 0);
+const latestModels = [...models]
+  .sort((a, b) => b.releaseDate.localeCompare(a.releaseDate))
+  .slice(0, 6);
+
+const rankStyles = ['nb-yellow', 'nb-blue', 'nb-coral'];
+
+const stats = [
+  { label: '收录厂商', value: vendors.length, className: 'nb-yellow' },
+  { label: '模型详情', value: models.length, className: 'nb-blue' },
+  { label: '时间线记录', value: timeline.length, className: 'nb-mint' },
+  { label: '榜单分类', value: leaderboard.categories.length, className: 'nb-coral' },
+];
+---
+
+<BaseLayout
+  title="AI 模型信息平台"
+  description="AIHUB：收录主流 AI 厂商、模型发布时间线与模型排行榜的中文信息平台，所有数据均标注来源。"
+>
+  <section class="nb-card p-6 sm:p-10">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="nb-tag nb-invert">AIHUB</span>
+      <span class="nb-tag nb-yellow">第一阶段 MVP</span>
+      <span class="nb-tag bg-surface text-ink">数据快照 {leaderboard.updatedAt}</span>
+    </div>
+    <h1 class="mt-6 text-4xl leading-[1.08] sm:text-6xl">
+      一处看清<br />
+      <span class="border-2 border-line bg-nb-yellow px-2 text-nb-on">主流 AI 模型</span>
+    </h1>
+    <p class="mt-6 max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">
+      AIHUB 是一个面向中文用户的 AI 模型信息平台：整理 OpenAI、Anthropic、Google、DeepSeek、阿里巴巴等主流厂商的模型发布历史，并汇总公开榜单的评分。每一条记录都标注官方或榜单来源，暂无可靠数据时明确留空，不做估算。
+    </p>
+    <div class="mt-8 flex flex-wrap gap-4">
+      <a href="/timeline.html" class="nb-btn nb-yellow">
+        浏览模型时间线
+        <ArrowRightIcon className="h-4 w-4" />
+      </a>
+      <a href="/leaderboard.html" class="nb-btn bg-surface text-ink">查看模型排行榜</a>
+    </div>
+  </section>
+
+  <dl class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+    {
+      stats.map((stat) => (
+        <div class={`border-2 border-line p-4 shadow-[var(--shadow)] ${stat.className}`}>
+          <dt class="text-xs font-black uppercase tracking-widest">{stat.label}</dt>
+          <dd class="mt-2 font-display text-4xl font-black leading-none sm:text-5xl">
+            {stat.value}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <section class="mt-14">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="nb-tag nb-blue">发布动态</p>
+        <h2 class="mt-3 text-2xl sm:text-3xl">最新模型发布</h2>
+        <p class="mt-2 text-sm text-ink-muted">按发布时间倒序，来源为各厂商官方公告</p>
+      </div>
+      <a href="/timeline.html" class="nb-btn bg-surface text-ink">
+        全部记录
+        <ArrowRightIcon className="h-3.5 w-3.5" />
+      </a>
+    </div>
+    <ol class="mt-6 grid gap-5 lg:grid-cols-3">
+      {
+        latest.map((event, index) => {
+          const vendor = getVendor(event.vendor);
+          const type = EVENT_TYPE_META[getEventType(event)];
+          return (
+            <li class={`nb-card nb-lift p-5 ${index === 0 ? 'lg:col-span-2' : ''}`}>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="nb-tag bg-surface font-mono text-ink">{formatDate(event.date)}</span>
+                <span class={`nb-tag ${type.className}`}>{type.label}</span>
+                {vendor && (
+                  <a href={`/vendors/${vendor.slug}.html`} class="nb-tag bg-surface text-ink">
+                    {vendor.name}
+                  </a>
+                )}
+              </div>
+              <h3 class={`mt-3 leading-snug ${index === 0 ? 'text-2xl sm:text-3xl' : 'text-lg'}`}>
+                {event.modelSlug ? (
+                  <a
+                    href={`/models/${event.modelSlug}.html`}
+                    class="transition hover:bg-nb-yellow hover:text-nb-on"
+                  >
+                    {event.name}
+                  </a>
+                ) : (
+                  event.name
+                )}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-muted">{event.summary}</p>
+              <a
+                href={event.sourceUrl}
+                target="_blank"
+                rel="noreferrer"
+                class="nb-link mt-3 inline-flex items-center gap-1 text-xs"
+              >
+                {event.sourceName}
+                <ExternalLinkIcon />
+              </a>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </section>
+
+  <section class="mt-14">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="nb-tag nb-mint">厂商入口</p>
+        <h2 class="mt-3 text-2xl sm:text-3xl">主流 AI 厂商</h2>
+        <p class="mt-2 text-sm text-ink-muted">厂商简介、旗下模型与发布记录</p>
+      </div>
+      <a href="/vendors.html" class="nb-btn bg-surface text-ink">
+        全部厂商
+        <ArrowRightIcon className="h-3.5 w-3.5" />
+      </a>
+    </div>
+    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        vendors.map((vendor) => (
+          <VendorCard vendor={vendor} modelCount={getModelsByVendor(vendor.slug).length} />
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mt-14">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="nb-tag nb-coral">综合榜</p>
+        <h2 class="mt-3 text-2xl sm:text-3xl">排行榜 Top 5</h2>
+        <p class="mt-2 text-sm text-ink-muted">
+          {overall ? overall.metric : '综合榜'}
+        </p>
+      </div>
+      <a href="/leaderboard.html" class="nb-btn bg-surface text-ink">
+        完整榜单
+        <ArrowRightIcon className="h-3.5 w-3.5" />
+      </a>
+    </div>
+    <ol class="mt-6 space-y-4">
+      {
+        top5.map((entry) => {
+          const rank = entry.rank ?? 0;
+          const style = rankStyles[rank - 1] ?? 'bg-surface text-ink';
+          const width = top5Max > 0 ? Math.min(100, ((entry.score ?? 0) / top5Max) * 100) : 0;
+          return (
+            <li class={`border-2 border-line p-4 shadow-[var(--shadow)] sm:p-5 ${style}`}>
+              <div class="flex flex-wrap items-center gap-4">
+                <span class="font-display text-4xl font-black leading-none sm:text-5xl">
+                  #{rank}
+                </span>
+                <div class="min-w-0 flex-1">
+                  <h3 class="text-lg leading-snug sm:text-xl">
+                    {entry.modelSlug ? (
+                      <a
+                        href={`/models/${entry.modelSlug}.html`}
+                        class="transition hover:bg-surface"
+                      >
+                        {entry.model}
+                      </a>
+                    ) : (
+                      entry.model
+                    )}
+                  </h3>
+                  <div class="mt-2 flex flex-wrap items-center gap-2">
+                    <span class="nb-tag bg-surface text-ink">{entry.vendor}</span>
+                    {entry.variant && <span class="nb-tag bg-surface text-ink">{entry.variant}</span>}
+                  </div>
+                </div>
+                <span class="font-mono text-2xl font-black sm:text-3xl">{entry.score}</span>
+              </div>
+              <div class="nb-bar mt-4 bg-surface">
+                <div class="nb-bar-fill bg-ink" style={`width: ${width}%`} />
+              </div>
+            </li>
+          );
+        })
+      }
+    </ol>
+    {
+      overall && (
+        <p class="nb-box mt-4 flex items-start gap-2 p-3 text-xs leading-relaxed text-ink-muted">
+          <InfoIcon className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
+          <span>
+            数据来源：
+            <a href={overall.sourceUrl} target="_blank" rel="noreferrer" class="nb-link">
+              {overall.sourceName}
+            </a>
+            ，快照日期 {overall.snapshotDate}。同一模型不同推理档位分别计入。
+          </span>
+        </p>
+      )
+    }
+  </section>
+
+  <section class="mt-14">
+    <p class="nb-tag nb-yellow">模型库</p>
+    <h2 class="mt-3 text-2xl sm:text-3xl">最新收录的模型</h2>
+    <p class="mt-2 text-sm text-ink-muted">含简介、主要特点与官方链接</p>
+    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {latestModels.map((model) => <ModelCard model={model} />)}
+    </div>
+  </section>
+</BaseLayout>
