@@ -62,7 +62,7 @@ export default function SiteHeader({ pathname, updatedAt }: Props) {
 
   return (
     <header className="sticky top-0 z-40 border-b-[1.5px] border-line bg-surface">
-      <div className="mx-auto flex w-full max-w-6xl items-center gap-3 px-4 py-3 sm:px-8">
+      <div className="mx-auto flex w-full max-w-[1400px] items-center gap-3 px-4 py-3 sm:px-8">
         <a href="/" className="flex items-center gap-2.5">
           <svg
             viewBox="0 0 24 24"

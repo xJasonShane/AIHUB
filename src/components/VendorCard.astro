@@ -13,16 +13,16 @@ interface Props {
 const { vendor, modelCount, leaderboardCount = 0, best = null } = Astro.props;
 ---
 
-<article class="nb-box nb-lift flex h-full flex-col p-5">
-  <div class="flex items-start gap-4">
+<article class="nb-box nb-lift flex h-full flex-col p-3.5">
+  <div class="flex items-start gap-2.5">
     <span
-      class="flex h-12 w-12 shrink-0 items-center justify-center border-[1.5px] border-line bg-surface font-display text-xl font-black"
+      class="flex h-9 w-9 shrink-0 items-center justify-center border-[1.5px] border-line bg-surface font-display text-base font-black"
       aria-hidden="true"
     >
       {vendorInitial(vendor.name)}
     </span>
     <div class="min-w-0">
-      <h3 class="text-lg leading-snug">
+      <h3 class="text-[15px] leading-snug">
         <a
           href={`/vendors/${vendor.slug}.html`}
           class="transition hover:bg-brand hover:text-on-brand"
@@ -30,26 +30,26 @@ const { vendor, modelCount, leaderboardCount = 0, best = null } = Astro.props;
           {vendor.name}
         </a>
       </h3>
-      <p class="mt-1 font-mono text-xs text-ink-muted">
-        {vendor.region} · 成立于 {vendor.founded}
+      <p class="mt-0.5 font-mono text-[11px] leading-snug text-ink-muted">
+        {vendor.region} · {vendor.founded}
       </p>
     </div>
   </div>
 
-  <p class="mt-4 flex-1 text-sm leading-relaxed text-ink-muted">{vendor.summary}</p>
+  <p class="mt-3 line-clamp-3 flex-1 text-xs leading-relaxed text-ink-muted">{vendor.summary}</p>
 
-  <dl class="mt-4 grid grid-cols-3 border-[1.5px] border-line">
-    <div class="p-2.5">
-      <dt class="text-[11px] text-ink-faint">模型</dt>
-      <dd class="mt-0.5 font-mono text-base font-bold">{modelCount}</dd>
+  <dl class="mt-3 grid grid-cols-3 border-[1.5px] border-line">
+    <div class="p-1.5">
+      <dt class="text-[10px] text-ink-faint">模型</dt>
+      <dd class="mt-0.5 font-mono text-sm font-bold">{modelCount}</dd>
     </div>
-    <div class="border-l-[1.5px] border-line p-2.5">
-      <dt class="text-[11px] text-ink-faint">榜单条目</dt>
-      <dd class="mt-0.5 font-mono text-base font-bold">{leaderboardCount}</dd>
+    <div class="border-l-[1.5px] border-line p-1.5">
+      <dt class="text-[10px] text-ink-faint">榜单条目</dt>
+      <dd class="mt-0.5 font-mono text-sm font-bold">{leaderboardCount}</dd>
     </div>
-    <div class="border-l-[1.5px] border-line p-2.5">
-      <dt class="text-[11px] text-ink-faint">综合榜</dt>
-      <dd class="mt-0.5 font-mono text-base font-bold">
+    <div class="border-l-[1.5px] border-line p-1.5">
+      <dt class="text-[10px] text-ink-faint">综合榜</dt>
+      <dd class="mt-0.5 font-mono text-sm font-bold">
         {
           best && best.rank !== null ? (
             <span class={best.rank <= 3 ? 'bg-brand px-1 text-on-brand' : ''}>
@@ -65,15 +65,15 @@ const { vendor, modelCount, leaderboardCount = 0, best = null } = Astro.props;
 
   {
     best && (
-      <p class="mt-3 text-xs leading-relaxed text-ink-muted">
+      <p class="mt-2 line-clamp-2 text-[11px] leading-relaxed text-ink-muted">
         综合榜最佳：{best.model}
         <span class="font-mono"> {best.score} 分</span>
       </p>
     )
   }
 
-  <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line-soft pt-4 text-xs">
-    <a href={`/vendors/${vendor.slug}.html`} class="nb-btn nb-btn-primary px-3 py-1.5">
+  <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line-soft pt-3">
+    <a href={`/vendors/${vendor.slug}.html`} class="nb-btn nb-btn-primary px-2.5 py-1 text-xs">
       查看 {modelCount} 个模型
       <ArrowRightIcon className="h-3.5 w-3.5" />
     </a>
@@ -81,7 +81,7 @@ const { vendor, modelCount, leaderboardCount = 0, best = null } = Astro.props;
       href={vendor.website}
       target="_blank"
       rel="noreferrer"
-      class="nb-link inline-flex items-center gap-1"
+      class="nb-link inline-flex items-center gap-1 text-[11px]"
     >
       官网
       <ExternalLinkIcon />
