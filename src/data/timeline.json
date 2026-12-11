@@ -711,5 +711,531 @@
     "sourceName": "Qwen 官方博客",
     "sourceUrl": "https://qwenlm.github.io/blog/qwen3/",
     "modelSlug": "qwen3"
+  },
+  {
+    "id": "microsoft-mai-voice-1-mai-1-preview",
+    "name": "Microsoft AI 发布 MAI Voice 1 并开启 MAI 1 preview 公开测试",
+    "vendor": "microsoft",
+    "date": "2025-08-28",
+    "summary": "官方称 MAI Voice 1 是其首个高表现力语音生成模型；MAI 1 preview 是 MAI 首个端到端训练的基础模型，已在 LMArena 开始公开测试。",
+    "sourceName": "Microsoft AI 官方新闻",
+    "sourceUrl": "https://microsoft.ai/news/two-new-in-house-models/",
+    "modelSlug": "mai-voice-1"
+  },
+  {
+    "id": "microsoft-phi-4-reasoning-vision",
+    "name": "微软研究院发布 Phi-4-reasoning-vision-15B 开放权重多模态推理模型",
+    "vendor": "microsoft",
+    "date": "2026-03-04",
+    "type": "开放权重",
+    "summary": "150 亿参数模型通过 Microsoft Foundry、Hugging Face 与 GitHub 提供，并公开权重、微调代码与评测日志。",
+    "sourceName": "Microsoft Research 官方博客",
+    "sourceUrl": "https://www.microsoft.com/en-us/research/blog/phi-4-reasoning-vision-and-the-lessons-of-training-a-multimodal-reasoning-model/",
+    "modelSlug": "phi-4-reasoning-vision-15b"
+  },
+  {
+    "id": "microsoft-mai-image-2",
+    "name": "Microsoft AI 发布 MAI Image 2 图像生成模型",
+    "vendor": "microsoft",
+    "date": "2026-03-19",
+    "summary": "官方称该模型面向自然光照、准确肤色与图内文字生成，并开始在 Copilot 与 Bing Image Creator 中推出。",
+    "sourceName": "Microsoft AI 官方新闻",
+    "sourceUrl": "https://microsoft.ai/news/introducing-mai-image-2/"
+  },
+  {
+    "id": "microsoft-mai-foundry-three-models",
+    "name": "MAI Transcribe 1、MAI Voice 1、MAI Image 2 在 Microsoft Foundry 上线",
+    "vendor": "microsoft",
+    "date": "2026-04-02",
+    "summary": "三款自研模型同时在 Microsoft Foundry 与 MAI Playground 开放，官方同步公布起步定价与模型卡。",
+    "sourceName": "Microsoft AI 官方新闻",
+    "sourceUrl": "https://microsoft.ai/news/today-were-announcing-3-new-world-class-mai-models-available-in-foundry/",
+    "modelSlug": "mai-transcribe-1"
+  },
+  {
+    "id": "microsoft-mai-thinking-1-build",
+    "name": "Build 2026：Microsoft AI 发布 MAI-Thinking-1 等七款自研模型",
+    "vendor": "microsoft",
+    "date": "2026-06-02",
+    "type": "预览版",
+    "summary": "官方称 MAI-Thinking-1 为微软首个推理模型，350 亿激活参数、256K 上下文，发布时在 Foundry 私有预览。",
+    "sourceName": "The Official Microsoft Blog",
+    "sourceUrl": "https://blogs.microsoft.com/blog/2026/06/02/microsoft-build-2026-be-yourself-at-work/",
+    "modelSlug": "mai-thinking-1"
+  },
+  {
+    "id": "microsoft-mai-code-2-ignite",
+    "name": "Ignite 2026：发布 MAI Code 2 与 MAI Code 2 Flash 编程模型",
+    "vendor": "microsoft",
+    "date": "2026-11-17",
+    "summary": "两款模型在 GitHub Copilot 上线，Code 2 Flash 在 Microsoft Foundry 为有限访问预览。",
+    "sourceName": "Microsoft AI 官方新闻",
+    "sourceUrl": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/",
+    "modelSlug": "mai-code-2"
+  },
+  {
+    "id": "nvidia-nemotron-3-5-lightning",
+    "name": "NVIDIA 发布 Nemotron 3.5 Lightning 与开源路由库 NeMo Switchyard",
+    "vendor": "nvidia",
+    "date": "2026-08-11",
+    "type": "开放权重",
+    "summary": "300 亿参数 MoE 开放模型，面向长时运行智能体中的高频专业化任务，可在 RTX PC、DGX Spark、Jetson 等本地系统运行。",
+    "sourceName": "NVIDIA Blog",
+    "sourceUrl": "https://blogs.nvidia.com/blog/nemotron-lightning-switchyard-rtx-dgx/",
+    "modelSlug": "nemotron-3-5-lightning"
+  },
+  {
+    "id": "nvidia-nemotron-3-5-super-vl",
+    "name": "NVIDIA 发布 1200 亿参数多模态模型 Nemotron 3.5 Super VL",
+    "vendor": "nvidia",
+    "date": "2026-10-15",
+    "type": "开放权重",
+    "summary": "120B MoE 架构每 token 激活 12B 参数，融合推理、指令遵循、工具调用与文本 / 图像 / 文档 / 视频理解，并同步公开数据集。",
+    "sourceName": "NVIDIA Technical Blog",
+    "sourceUrl": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-super-vl-powers-specialized-agents-with-multimodal-reasoning/",
+    "modelSlug": "nemotron-3-5-super-vl"
+  },
+  {
+    "id": "nvidia-nemotron-3-5-bolt",
+    "name": "NVIDIA 发布边缘模型 Nemotron 3.5 Bolt 74B-A9B 24GB 与 Bolt E4B 4GB",
+    "vendor": "nvidia",
+    "date": "2026-10-15",
+    "type": "开放权重",
+    "summary": "Bolt 74B-A9B 采用原生 2-bit 量化适配 24GB 内存，面向本地智能体负载；Bolt E4B 4GB 面向语音助手与嵌入式交互。",
+    "sourceName": "NVIDIA Blog",
+    "sourceUrl": "https://blogs.nvidia.com/blog/nemotron-3-5-super-vl/",
+    "modelSlug": "nemotron-3-5-bolt-74b-a9b"
+  },
+  {
+    "id": "nvidia-nemotron-3-5-transcribe",
+    "name": "NVIDIA 发布 Nemotron 3.5 Transcribe 语音增强语言模型",
+    "vendor": "nvidia",
+    "date": "2026-10-28",
+    "type": "开放权重",
+    "summary": "支持 40 种语言、最长约 1 小时录音，可用自然语言指令选择转录风格，并附技术报告与开放权重。",
+    "sourceName": "NVIDIA Research",
+    "sourceUrl": "https://research.nvidia.com/labs/nemotron/NVIDIA-Nemotron-3.5-Transcribe/",
+    "modelSlug": "nemotron-3-5-transcribe"
+  },
+  {
+    "id": "nvidia-nemotron-4-super-gtc-dc",
+    "name": "GTC 华盛顿：NVIDIA 宣布 Nemotron 4 开放模型家族与 Nemotron 3.5 Decision",
+    "vendor": "nvidia",
+    "date": "2026-12-01",
+    "type": "预览版",
+    "summary": "官方称 Nemotron 4 Super 为新家族首款模型，预计 2027 年初可用；80 亿参数的 Nemotron 3.5 Decision 计划于 12 月中旬发布。",
+    "sourceName": "NVIDIA 新闻稿",
+    "sourceUrl": "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries"
+  },
+  {
+    "id": "nvidia-gr00t-2-alpamayo-2-edge",
+    "name": "NVIDIA 发布 GR00T 2 机器人世界动作模型与 Alpamayo 2 Edge",
+    "vendor": "nvidia",
+    "date": "2026-12-01",
+    "type": "预览版",
+    "summary": "GR00T 2 基于 NVIDIA Cosmos，面向多步骤机器人操作，公告时为 early access；Alpamayo 2 Edge 面向工业车辆、人形与四足机器人导航。",
+    "sourceName": "NVIDIA 新闻稿",
+    "sourceUrl": "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries"
+  },
+  {
+    "id": "cohere-command-a",
+    "name": "Cohere 发布 Command A 生成模型",
+    "vendor": "cohere",
+    "date": "2025-03-13",
+    "summary": "官方称其面向高要求企业场景，256K 上下文、私有部署仅需两张 GPU，并在 Cohere 平台与 Hugging Face（研究用途）开放。",
+    "sourceName": "Cohere 官方博客",
+    "sourceUrl": "https://cohere.com/blog/command-a"
+  },
+  {
+    "id": "cohere-command-a-reasoning",
+    "name": "Cohere 发布 Command A Reasoning 混合推理模型",
+    "vendor": "cohere",
+    "date": "2025-08-21",
+    "summary": "1110 亿参数、256K 上下文，支持 23 种语言，通过 Chat API 提供并可开关思考能力。",
+    "sourceName": "Cohere 官方更新日志",
+    "sourceUrl": "https://docs.cohere.com/changelog/2025-08-21-command-a-reasoning",
+    "modelSlug": "command-a-reasoning"
+  },
+  {
+    "id": "cohere-command-a-plus",
+    "name": "Cohere 发布 Command A+（首个 MoE 模型）",
+    "vendor": "cohere",
+    "date": "2026-05-20",
+    "summary": "2180 亿总参数、250 亿激活参数，支持视觉输入、推理、翻译与智能体任务，覆盖 48 种语言，采用 Apache 2.0 许可。",
+    "sourceName": "Cohere 官方更新日志",
+    "sourceUrl": "https://docs.cohere.com/changelog/command-a-plus-05-2026",
+    "modelSlug": "command-a-plus"
+  },
+  {
+    "id": "cohere-north-mini-code",
+    "name": "Cohere 发布首个智能体编程模型 North Mini Code",
+    "vendor": "cohere",
+    "date": "2026-06-09",
+    "type": "开放权重",
+    "summary": "300 亿总参数、30 亿激活参数的 MoE 模型，输入 256K、输出 64K，通过 Chat V2 API 与 Hugging Face 开放权重提供。",
+    "sourceName": "Cohere 官方更新日志",
+    "sourceUrl": "https://docs.cohere.com/changelog/north-mini-code-1-0",
+    "modelSlug": "north-mini-code"
+  },
+  {
+    "id": "cohere-rerank-5",
+    "name": "Cohere 发布 Rerank 5（Pro / Fast）重排序模型",
+    "vendor": "cohere",
+    "date": "2026-10-21",
+    "summary": "新增 Context Focus 与校准相关性分数，支持 100 多种语言与 32K 上下文，可通过 Rerank API、Microsoft Foundry、Amazon SageMaker 与 Model Vault 获取。",
+    "sourceName": "Cohere 官方更新日志",
+    "sourceUrl": "https://docs.cohere.com/changelog/rerank-v5",
+    "modelSlug": "rerank-5"
+  },
+  {
+    "id": "cohere-transcribe-2",
+    "name": "Cohere 发布 Transcribe 2 与 Transcribe 2 Nano 开放权重语音识别模型",
+    "vendor": "cohere",
+    "date": "2026-12-07",
+    "type": "开放权重",
+    "summary": "2B 与 450M 两个规格，新增词级时间戳、自动语种检测与逐字 / 清洁转录模式，均以 Apache 2.0 发布并在 Hugging Face 提供权重。",
+    "sourceName": "Cohere 官方博客",
+    "sourceUrl": "https://cohere.com/blog/transcribe-2",
+    "modelSlug": "transcribe-2"
+  },
+  {
+    "id": "bytedance-seed2-0",
+    "name": "Seed2.0 正式发布",
+    "vendor": "bytedance",
+    "date": "2026-02-14",
+    "summary": "Seed 发布 Seed2.0 系列，围绕大规模生产环境需求优化多模态理解、复杂指令执行与推理选择，提供 Pro / Lite / Mini 与 Code 模型，API 同步上线火山引擎。",
+    "sourceName": "字节跳动 Seed 官方博客",
+    "sourceUrl": "https://seed.bytedance.com/zh/blog/seed2-0-%E6%AD%A3%E5%BC%8F%E5%8F%91%E5%B8%83",
+    "modelSlug": "seed2-0"
+  },
+  {
+    "id": "bytedance-seed2-1",
+    "name": "Seed2.1 正式发布",
+    "vendor": "bytedance",
+    "date": "2026-06-23",
+    "summary": "Seed 发布面向真实生产力场景的 Seed2.1 系列，通用 Agent、代码工程交付与多模态能力全面升级，并在豆包、TRAE 与火山引擎上线。",
+    "sourceName": "字节跳动 Seed 官方博客",
+    "sourceUrl": "https://seed.bytedance.com/zh/blog/seed2-1-officially-released-advancing-ai-productivity",
+    "modelSlug": "seed2-1"
+  },
+  {
+    "id": "bytedance-seedance-2-5",
+    "name": "Seedance 2.5 正式发布",
+    "vendor": "bytedance",
+    "date": "2026-07-31",
+    "summary": "新一代视频创作模型 Seedance 2.5 发布：单次生成 30 秒并支持多轮延长，多模态参考与时间戳编辑能力升级。",
+    "sourceName": "字节跳动 Seed 官方博客",
+    "sourceUrl": "https://seed.bytedance.com/zh/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5",
+    "modelSlug": "seedance-2-5"
+  },
+  {
+    "id": "bytedance-seedrealtime",
+    "name": "SeedRealtime 音视频全双工大模型发布",
+    "vendor": "bytedance",
+    "date": "2026-08-05",
+    "summary": "Seed 推出原生音视频全双工大模型 SeedRealtime，统一架构融合音频、视频与文本，实现边看、边听、边说，并在豆包 App 全量上线。",
+    "sourceName": "字节跳动 Seed 官方博客",
+    "sourceUrl": "https://seed.bytedance.com/zh/blog/seedrealtime-audio-visual-full-duplex-llm-released-toward-omni-modal-natural-interaction",
+    "modelSlug": "seedrealtime"
+  },
+  {
+    "id": "bytedance-seedream-5-5",
+    "name": "Seedream 5.5 发布",
+    "vendor": "bytedance",
+    "date": "2026-11-09",
+    "summary": "新一代图像创作模型 Seedream 5.5 发布：多轮编辑像素级保持、原生 RGBA 透明素材生成、质感与文字渲染能力提升。",
+    "sourceName": "字节跳动 Seed 官方博客",
+    "sourceUrl": "https://seed.bytedance.com/zh/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5",
+    "modelSlug": "seedream-5-5"
+  },
+  {
+    "id": "bytedance-seed-audio-1-5",
+    "name": "Seed Audio 1.5 正式发布",
+    "vendor": "bytedance",
+    "date": "2026-11-30",
+    "summary": "新一代音频创作模型 Seed Audio 1.5 发布：全模态参考、音频要素分轨输出、单次最长 6 分钟生成与全音频要素时间戳控制。",
+    "sourceName": "字节跳动 Seed 官方博客",
+    "sourceUrl": "https://seed.bytedance.com/zh/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
+    "modelSlug": "seed-audio-1-5"
+  },
+  {
+    "id": "huawei-pangu-open-source",
+    "name": "华为宣布开源盘古 7B 稠密和 72B 混合专家模型",
+    "vendor": "huawei",
+    "date": "2025-06-30",
+    "type": "开放权重",
+    "summary": "华为正式宣布开源盘古 70 亿参数稠密模型、盘古 Pro MoE 720 亿参数混合专家模型和基于昇腾的模型推理技术；Pro MoE 72B 权重与基础推理代码已上线开源平台。",
+    "sourceName": "华为官网新闻",
+    "sourceUrl": "https://www.huawei.com/cn/news/2025/7/pangu-opensource",
+    "modelSlug": "pangu-pro-moe-72b"
+  },
+  {
+    "id": "huawei-openpangu-2-0",
+    "name": "HDC 2026 发布开源盘古 openPangu 2.0",
+    "vendor": "huawei",
+    "date": "2026-06-12",
+    "summary": "在 2026 年华为开发者大会（HDC 2026）上，华为带来五大核心发布，其中之一为开源盘古 openPangu 2.0。",
+    "sourceName": "华为官网新闻",
+    "sourceUrl": "https://www.huawei.com/cn/news/2026/6/harmonyos7-hdc"
+  },
+  {
+    "id": "huawei-openpangu-2-0-flash",
+    "name": "openPangu-2.0-Flash 模型正式开源上线",
+    "vendor": "huawei",
+    "date": "2026-06-30",
+    "type": "开放权重",
+    "summary": "华为开源盘古 920 亿参数的 openPangu-2.0-Flash 模型，模型权重、基础推理代码与训推算子正式上线开源平台。",
+    "sourceName": "华为官网新闻",
+    "sourceUrl": "https://www.huawei.com/cn/news/2026/6/open-pangu-flash-model",
+    "modelSlug": "openpangu-2-0-flash"
+  },
+  {
+    "id": "huawei-openpangu-2-0-pro",
+    "name": "openPangu-2.0-Pro 模型及技术报告正式开源上线",
+    "vendor": "huawei",
+    "date": "2026-07-31",
+    "type": "开放权重",
+    "summary": "华为开源盘古 5050 亿参数的 openPangu-2.0-Pro 模型（模型权重、基础推理代码）及技术报告正式开源上线。",
+    "sourceName": "华为官网新闻",
+    "sourceUrl": "https://www.huawei.com/cn/news/2026/7/openpangu",
+    "modelSlug": "openpangu-2-0-pro"
+  },
+  {
+    "id": "huawei-openpangu-2-0-training",
+    "name": "openPangu-2.0 预训练、SFT 代码和后训练 RL 代码开源",
+    "vendor": "huawei",
+    "date": "2026-09-28",
+    "type": "重大更新",
+    "summary": "华为开源 openPangu-2.0 的预训练、SFT 代码（openPangu-2.0-Training）与后训练强化学习代码（openPangu-2.0-RL）。",
+    "sourceName": "华为官网新闻",
+    "sourceUrl": "https://www.huawei.com/cn/news/2026/9/open-pangu"
+  },
+  {
+    "id": "01-ai-yi-vl",
+    "name": "Yi-VL 多模态模型开源",
+    "vendor": "01-ai",
+    "date": "2024-01-23",
+    "type": "开放权重",
+    "summary": "零一万物开源 Yi-VL-34B 与 Yi-VL-6B 多模态模型。",
+    "sourceName": "01-ai 官方 GitHub 仓库",
+    "sourceUrl": "https://github.com/01-ai/Yi",
+    "modelSlug": "yi-vl"
+  },
+  {
+    "id": "01-ai-yi-1-5",
+    "name": "Yi-1.5 系列模型开源",
+    "vendor": "01-ai",
+    "date": "2024-05-13",
+    "type": "开放权重",
+    "summary": "零一万物开源 Yi-1.5 系列模型，进一步提升编程、数学、推理与指令遵循能力。",
+    "sourceName": "01-ai 官方 GitHub 仓库",
+    "sourceUrl": "https://github.com/01-ai/Yi",
+    "modelSlug": "yi-1-5"
+  },
+  {
+    "id": "01-ai-yi-coder",
+    "name": "Yi-Coder 系列模型开源",
+    "vendor": "01-ai",
+    "date": "2024-09-05",
+    "type": "开放权重",
+    "summary": "零一万物开源 Yi-Coder 系列编程模型，支持 52 种编程语言与 128K 上下文。",
+    "sourceName": "01-ai 官方 GitHub 仓库",
+    "sourceUrl": "https://github.com/01-ai/Yi-Coder",
+    "modelSlug": "yi-coder"
+  },
+  {
+    "id": "black-forest-labs-launch",
+    "name": "宣布成立 Black Forest Labs 并发布 FLUX.1",
+    "vendor": "black-forest-labs",
+    "date": "2024-08-01",
+    "summary": "官方博客宣布公司成立，同日发布 FLUX.1 [pro]、[dev]、[schnell] 三个文生图模型变体。",
+    "sourceName": "Black Forest Labs 官方博客",
+    "sourceUrl": "https://bfl.ai/blog/24-08-01-bfl"
+  },
+  {
+    "id": "black-forest-labs-flux-2",
+    "name": "发布 FLUX.2",
+    "vendor": "black-forest-labs",
+    "date": "2025-11-25",
+    "summary": "官方发布 FLUX.2 图像模型家族，包含 [pro]、[flex]、[dev]、[klein] 四个变体，支持多参考图与最高 4 MP 的图像编辑。",
+    "sourceName": "Black Forest Labs 官方博客",
+    "sourceUrl": "https://bfl.ai/blog/flux-2",
+    "modelSlug": "flux-2"
+  },
+  {
+    "id": "black-forest-labs-flux-3",
+    "name": "发布 FLUX 3 多模态基础模型",
+    "vendor": "black-forest-labs",
+    "date": "2026-07-23",
+    "type": "预览版",
+    "summary": "官方发布在图像、视频、音频上联合训练的 FLUX 3，并以 Early Access 形式开放。",
+    "sourceName": "Black Forest Labs 官方博客",
+    "sourceUrl": "https://bfl.ai/blog/flux-3",
+    "modelSlug": "flux-3"
+  },
+  {
+    "id": "black-forest-labs-flux-3-video",
+    "name": "FLUX 3 Video 生成能力全面开放",
+    "vendor": "black-forest-labs",
+    "date": "2026-08-04",
+    "summary": "FLUX 3 的视频生成能力首次通过 BFL API 与部分合作伙伴面向公众开放，可生成最长 20 秒、带原生音频的片段。",
+    "sourceName": "Black Forest Labs 官方博客",
+    "sourceUrl": "https://bfl.ai/blog/flux-3-video",
+    "modelSlug": "flux-3-video"
+  },
+  {
+    "id": "black-forest-labs-flux-3-image-klein",
+    "name": "发布 FLUX 3 Image Klein 开放权重模型",
+    "vendor": "black-forest-labs",
+    "date": "2026-10-15",
+    "type": "开放权重",
+    "summary": "官方发布 5.6B 参数的开放权重图像模型，支持文生图、图像编辑与最多 10 张参考图的多参考生成。",
+    "sourceName": "Black Forest Labs 官方博客",
+    "sourceUrl": "https://bfl.ai/blog/flux-3-image-klein",
+    "modelSlug": "flux-3-image-klein"
+  },
+  {
+    "id": "black-forest-labs-flux-3-1-image",
+    "name": "发布 FLUX 3.1 Image 图像生成与编辑模型",
+    "vendor": "black-forest-labs",
+    "date": "2026-12-03",
+    "summary": "官方发布 FLUX 3.1 Image，称其可在 3 秒内生成 1 MP 图像、15 秒内生成 16 MP 图像，并支持蒙版编辑与多参考一致性。",
+    "sourceName": "Black Forest Labs 官方博客",
+    "sourceUrl": "https://bfl.ai/blog/flux-3-1",
+    "modelSlug": "flux-3-1-image"
+  },
+  {
+    "id": "black-forest-labs-flux-3-1-video",
+    "name": "FLUX 3.1 Video 正式可用",
+    "vendor": "black-forest-labs",
+    "date": "2026-12-09",
+    "type": "正式发布",
+    "summary": "官方更新日志宣布 FLUX 3.1 Video 全面开放，支持多参考生成、视频编辑、首帧动画与带同步音频的文生视频。",
+    "sourceName": "BFL 官方文档更新日志",
+    "sourceUrl": "https://docs.bfl.ai/release-notes",
+    "modelSlug": "flux-3-1-video"
+  },
+  {
+    "id": "stability-ai-sd35",
+    "name": "在 API 上发布 Stable Diffusion 3.5 Large 与 Large Turbo",
+    "vendor": "stability-ai",
+    "date": "2024-10-22",
+    "type": "开放权重",
+    "summary": "官方 API 更新日志宣布发布 Stable Diffusion 3.5 Large 与 Large Turbo。",
+    "sourceName": "Stability AI 官方更新日志",
+    "sourceUrl": "https://docs.stability.ai/release-notes",
+    "modelSlug": "stable-diffusion-3-5"
+  },
+  {
+    "id": "stability-ai-virtual-camera",
+    "name": "发布 Stable Virtual Camera（研究预览）",
+    "vendor": "stability-ai",
+    "date": "2025-03-19",
+    "type": "预览版",
+    "summary": "官方发布多视角扩散模型 Stable Virtual Camera，可将 2D 图像转换为 3D 视频并支持相机轨迹控制。",
+    "sourceName": "Stability AI 官方新闻",
+    "sourceUrl": "https://stability.ai/news-updates/introducing-stable-virtual-camera-multi-view-video-generation-with-3d-camera-control",
+    "modelSlug": "stable-virtual-camera"
+  },
+  {
+    "id": "stability-ai-audio-open-small",
+    "name": "与 Arm 合作开源 Stable Audio Open Small",
+    "vendor": "stability-ai",
+    "date": "2025-05-14",
+    "type": "开放权重",
+    "summary": "官方开源 341M 参数的文本生音频模型，针对 Arm CPU 优化，可在智能手机上本地运行。",
+    "sourceName": "Stability AI 官方新闻",
+    "sourceUrl": "https://stability.ai/news-updates/stability-ai-and-arm-release-stable-audio-open-small-enabling-real-world-deployment-for-on-device-audio-control",
+    "modelSlug": "stable-audio-open-small"
+  },
+  {
+    "id": "stability-ai-sv4d-2",
+    "name": "发布 Stable Video 4D 2.0",
+    "vendor": "stability-ai",
+    "date": "2025-05-20",
+    "summary": "官方将 Stable Video Diffusion 4D 升级为 Stable Video 4D 2.0，可从单个视频生成高质量 4D 资产与新视角。",
+    "sourceName": "Stability AI 官方新闻",
+    "sourceUrl": "https://stability.ai/news-updates/stable-video-4d-20-new-upgrades-for-high-fidelity-novel-views-and-4d-generation-from-a-single-video",
+    "modelSlug": "stable-video-4d-2-0"
+  },
+  {
+    "id": "stability-ai-audio-25",
+    "name": "发布 Stable Audio 2.5",
+    "vendor": "stability-ai",
+    "date": "2025-09-10",
+    "summary": "官方发布面向企业级声音制作的音频生成模型 Stable Audio 2.5，支持最长 3 分钟曲目与音频补全。",
+    "sourceName": "Stability AI 官方新闻",
+    "sourceUrl": "https://stability.ai/news-updates/stability-ai-introduces-stable-audio-25-the-first-audio-model-built-for-enterprise-sound-production-at-scale",
+    "modelSlug": "stable-audio-2-5"
+  },
+  {
+    "id": "stability-ai-audio-3",
+    "name": "发布 Stable Audio 3.0 模型家族",
+    "vendor": "stability-ai",
+    "date": "2026-05-20",
+    "type": "开放权重",
+    "summary": "官方发布使用完全授权数据训练的 Stable Audio 3.0，包含 Small SFX、Small、Medium、Large 四个模型，其中三个提供开放权重。",
+    "sourceName": "Stability AI 官方新闻",
+    "sourceUrl": "https://stability.ai/news-updates/meet-stable-audio-3-the-model-family-built-for-artistic-experimentation-with-open-weight-models",
+    "modelSlug": "stable-audio-3-0"
+  },
+  {
+    "id": "runway-gen-4-turbo",
+    "name": "Gen-4 Turbo 上线 Runway API",
+    "vendor": "runway",
+    "date": "2025-04-04",
+    "summary": "Runway 官方 API 模型目录标注 Gen-4 Turbo 于 2025-04-04 发布，为其最快的图生视频模型。",
+    "sourceName": "Runway Dev 官方文档",
+    "sourceUrl": "https://docs.dev.runwayml.com/guides/models",
+    "modelSlug": "gen-4-turbo"
+  },
+  {
+    "id": "runway-aleph",
+    "name": "发布 Runway Aleph",
+    "vendor": "runway",
+    "date": "2025-07-25",
+    "summary": "官方发布上下文视频模型 Runway Aleph，可对输入视频执行多种编辑与生成任务，并向所有付费用户开放。",
+    "sourceName": "Runway Research",
+    "sourceUrl": "https://runwayml.com/research/introducing-runway-aleph",
+    "modelSlug": "runway-aleph"
+  },
+  {
+    "id": "runway-gen-4-5",
+    "name": "发布 Gen-4.5",
+    "vendor": "runway",
+    "date": "2025-12-01",
+    "summary": "官方发布新一代视频生成模型 Gen-4.5，称其在运动质量、提示词遵循与视觉保真度方面取得进展。",
+    "sourceName": "Runway Research",
+    "sourceUrl": "https://runwayml.com/research/introducing-runway-gen-4.5",
+    "modelSlug": "gen-4-5"
+  },
+  {
+    "id": "runway-gwm-1",
+    "name": "发布通用世界模型 GWM-1",
+    "vendor": "runway",
+    "date": "2025-12-11",
+    "summary": "官方发布首个通用世界模型家族 GWM-1，包含 GWM Worlds、GWM Avatars 与 GWM Robotics 三个变体。",
+    "sourceName": "Runway Research",
+    "sourceUrl": "https://runwayml.com/research/introducing-runway-gwm-1",
+    "modelSlug": "gwm-1"
+  },
+  {
+    "id": "runway-characters",
+    "name": "推出 Runway Characters",
+    "vendor": "runway",
+    "date": "2026-03-09",
+    "summary": "官方推出基于 GWM-1 的实时视频智能体 API，可从单张图像构建可自定义的对话角色。",
+    "sourceName": "Runway 官方新闻",
+    "sourceUrl": "https://runwayml.com/news/introducing-runway-characters"
+  },
+  {
+    "id": "runway-aleph-2",
+    "name": "发布 Aleph 2.0 与 Edit Studio",
+    "vendor": "runway",
+    "date": "2026-05-21",
+    "summary": "官方发布旗舰视频编辑模型的升级版 Aleph 2.0，并同步推出 Edit Studio 产品体验。",
+    "sourceName": "Runway 官方新闻",
+    "sourceUrl": "https://runway.com/news/introducing-aleph-2-and-edit-studio",
+    "modelSlug": "aleph-2-0"
   }
 ]

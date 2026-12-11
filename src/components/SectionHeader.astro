@@ -1,0 +1,33 @@
+---
+import { ArrowRightIcon } from './Icons';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  description?: string;
+  href?: string;
+  linkLabel?: string;
+}
+
+const { eyebrow, title, description, href, linkLabel } = Astro.props;
+---
+
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <p class="eyebrow">{eyebrow}</p>
+    <h2 class="mt-2 text-2xl leading-tight sm:text-3xl">{title}</h2>
+    {
+      description && (
+        <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">{description}</p>
+      )
+    }
+  </div>
+  {
+    href && linkLabel && (
+      <a href={href} class="nb-btn">
+        {linkLabel}
+        <ArrowRightIcon className="h-3.5 w-3.5" />
+      </a>
+    )
+  }
+</div>

@@ -270,5 +270,165 @@
     ],
     "sourceName": "Thinking Machines 官网",
     "sourceUrl": "https://thinkingmachines.ai"
+  },
+  {
+    "slug": "microsoft",
+    "name": "Microsoft",
+    "region": "美国",
+    "founded": "1975",
+    "website": "https://www.microsoft.com",
+    "modelsPage": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure",
+    "summary": "微软通过 Microsoft AI（MAI）自研模型家族与 Phi 小语言模型系列提供文本、推理、编程、图像、语音等多类模型，并在 Microsoft Foundry 中向开发者开放。",
+    "highlights": [
+      "2026 年 6 月 Build 大会发布 MAI-Thinking-1 等七款自研模型，MAI-Thinking-1 为微软首个推理模型",
+      "Phi 系列以开放权重形式发布，Phi-4-reasoning-vision-15B 为 150 亿参数多模态推理模型",
+      "2026 年 11 月 Ignite 大会发布 MAI Code 2 与 MAI Code 2 Flash 编程模型，已在 GitHub Copilot 中提供"
+    ],
+    "sourceName": "Microsoft Ignite 2026 官方新闻稿",
+    "sourceUrl": "https://news.microsoft.com/source/features/microsoft-ignite-2026/"
+  },
+  {
+    "slug": "nvidia",
+    "name": "NVIDIA",
+    "region": "美国",
+    "founded": "1993",
+    "website": "https://www.nvidia.com",
+    "modelsPage": "https://www.nvidia.com/en-us/ai-data-science/foundation-models/nemotron/",
+    "summary": "NVIDIA 以 Nemotron 开放模型家族为核心，提供面向长时运行智能体的推理、多模态、语音、检索与安全模型，官方页面说明其权重、训练数据集与训练技术均公开，并通过 NVIDIA NIM 微服务交付。",
+    "highlights": [
+      "2026 年 10 月发布 1200 亿参数 MoE 多模态模型 Nemotron 3.5 Super VL，并同步推出面向本地部署的 Nemotron 3.5 Bolt 边缘模型",
+      "Nemotron 覆盖推理、视觉理解、语音、智能体检索与安全等方向，权重与数据集在 Hugging Face 公开",
+      "2026 年 12 月宣布 Nemotron 4 开放模型家族与 Nemotron 3.5 Decision、GR00T 2 等模型"
+    ],
+    "sourceName": "NVIDIA Nemotron 官方产品页",
+    "sourceUrl": "https://www.nvidia.com/en-us/ai-data-science/foundation-models/nemotron/"
+  },
+  {
+    "slug": "cohere",
+    "name": "Cohere",
+    "region": "加拿大",
+    "founded": "2019",
+    "website": "https://cohere.com",
+    "modelsPage": "https://docs.cohere.com/docs/models",
+    "summary": "Cohere 官方模型总览显示其提供 Command、North、Embed、Rerank、Parse、Aya 与 Transcribe 等模型家族，覆盖文本生成、智能体、检索重排与语音转写，并支持 Model Vault 与私有化部署。",
+    "highlights": [
+      "2026 年 5 月发布首个 MoE 模型 Command A+（2180 亿总参数、250 亿激活参数），同一模型权重同时支持视觉输入、推理与翻译",
+      "2026 年 12 月发布开放权重语音识别模型 Transcribe 2 与 450M 参数的 Transcribe 2 Nano，均采用 Apache 2.0 许可",
+      "2026 年 10 月发布 Rerank 5（Pro / Fast），新增 Context Focus 段落级定位与校准相关性分数"
+    ],
+    "sourceName": "Cohere 官方模型总览文档",
+    "sourceUrl": "https://docs.cohere.com/docs/models"
+  },
+  {
+    "slug": "bytedance",
+    "name": "字节跳动（豆包 Doubao / Seed）",
+    "region": "中国",
+    "founded": "2012",
+    "website": "https://www.bytedance.com/zh/",
+    "modelsPage": "https://seed.bytedance.com/zh",
+    "summary": "字节跳动旗下 Seed 团队负责豆包（Doubao）大模型研发，官网称团队成立于 2023 年，研究覆盖大语言模型、语音、视觉、世界模型与 AI 基础设施，模型通过火山引擎火山方舟对外提供 API。",
+    "highlights": [
+      "Seed2.0 / Seed2.1 系列提供 Pro、Lite、Mini 等通用 Agent 模型与专门的 Code 编程模型",
+      "模型线覆盖文本与多模态（Seed）、视频（Seedance）、图像（Seedream）、音频（Seed Audio）与实时音视频（SeedRealtime）",
+      "官方技术博客逐篇标注发布日期，可直接核对模型发布记录"
+    ],
+    "sourceName": "字节跳动 Seed 官网",
+    "sourceUrl": "https://seed.bytedance.com/zh"
+  },
+  {
+    "slug": "huawei",
+    "name": "华为（盘古 Pangu / openPangu）",
+    "region": "中国",
+    "founded": "1987",
+    "website": "https://www.huawei.com/cn/",
+    "modelsPage": "https://gitcode.com/ascend-tribe",
+    "summary": "华为以「开源盘古 openPangu」品牌在 GitCode 的 Ascend Tribe 开源社区发布盘古模型，并配套昇腾原生的训练与推理代码。",
+    "highlights": [
+      "2025 年 6 月 30 日首次开源盘古 7B 稠密模型与盘古 Pro MoE 72B 混合专家模型",
+      "2026 年 6 月在 HDC 2026 发布开源盘古 openPangu 2.0",
+      "openPangu 系列的模型权重、推理代码、预训练 / SFT 与后训练 RL 代码陆续开源"
+    ],
+    "sourceName": "华为官网新闻",
+    "sourceUrl": "https://www.huawei.com/cn/news/2026/6/open-pangu-flash-model"
+  },
+  {
+    "slug": "01-ai",
+    "name": "零一万物（01.AI / Yi）",
+    "region": "中国",
+    "founded": "2023",
+    "website": "https://www.lingyiwanwu.com/",
+    "modelsPage": "https://github.com/01-ai",
+    "summary": "零一万物成立于 2023 年，总部位于北京，官网称公司深耕全栈企业级解决方案、行业智能体落地应用及轻量化产业大模型训练；Yi 系列开源模型在 GitHub 与 Hugging Face 的 01-ai 组织下发布。",
+    "highlights": [
+      "2024 年 5 月 13 日开源 Yi-1.5 系列（34B / 9B / 6B）",
+      "2024 年 9 月 5 日开源 Yi-Coder 编程模型系列",
+      "Yi-VL 多模态模型于 2024 年 1 月 23 日开源"
+    ],
+    "sourceName": "零一万物官网",
+    "sourceUrl": "https://lingyiwanwu.com/about.html"
+  },
+  {
+    "slug": "baichuan",
+    "name": "百川智能（Baichuan）",
+    "region": "中国",
+    "founded": "2023",
+    "website": "https://www.baichuan-ai.com/",
+    "modelsPage": "https://www.baichuan-ai.com/home",
+    "summary": "百川智能成立于 2023 年，模型覆盖医疗增强的 Baichuan-M 系列与通用的 Baichuan4 系列，模型权重在 GitHub 与 Hugging Face 的 baichuan-inc 组织下开源。",
+    "highlights": [
+      "开源医疗增强模型包括 Baichuan-M3、Baichuan-M2 与 Baichuan-M1",
+      "通用线提供 Baichuan4-Turbo、Baichuan4-Air、Baichuan4 等企业场景模型",
+      "官方模型页与开放平台文档提供模型列表与接口说明"
+    ],
+    "sourceName": "百川智能官网",
+    "sourceUrl": "https://www.baichuan-ai.com/home"
+  },
+  {
+    "slug": "black-forest-labs",
+    "name": "Black Forest Labs",
+    "region": "德国",
+    "founded": "2024",
+    "website": "https://bfl.ai",
+    "modelsPage": "https://bfl.ai/models",
+    "summary": "Black Forest Labs 于 2024 年 8 月 1 日通过官方博客宣布成立，官网称其使命是研发并推进面向图像、视频等媒体的最先进生成式深度学习模型，实验室设在弗赖堡与旧金山。",
+    "highlights": [
+      "FLUX 系列覆盖图像生成与编辑、带同步音频的视频生成，以及开放权重模型 FLUX 3 Image Klein",
+      "模型通过 BFL API、官方 FLUX MCP 服务器、FLUX Studio 与开放权重提供",
+      "官方文档更新日志按日期记录模型发布与 API 变更"
+    ],
+    "sourceName": "Black Forest Labs 官方博客（公司成立公告）",
+    "sourceUrl": "https://bfl.ai/blog/24-08-01-bfl"
+  },
+  {
+    "slug": "stability-ai",
+    "name": "Stability AI",
+    "region": "英国",
+    "founded": "2019",
+    "website": "https://stability.ai",
+    "modelsPage": "https://docs.stability.ai/",
+    "summary": "Stability AI 官网 About 页称其使命始于 2019 年，是一家开放权重生成式 AI 公司；官方服务条款显示其英国主体 Stability AI Ltd 注册于英格兰和威尔士。",
+    "highlights": [
+      "开放权重模型包括 Stable Diffusion 3.5 系列与 Stable Audio 3.0 系列，采用 Stability AI 社区许可",
+      "官方 API 平台提供图像、3D 与音频的生成和编辑服务",
+      "官方更新日志按日期记录模型发布与 API 变更"
+    ],
+    "sourceName": "Stability AI 官网 About 页",
+    "sourceUrl": "https://stability.ai/about"
+  },
+  {
+    "slug": "runway",
+    "name": "Runway",
+    "region": "美国",
+    "founded": "2018",
+    "website": "https://runwayml.com",
+    "modelsPage": "https://docs.dev.runwayml.com/guides/models",
+    "summary": "Runway 官方 Trust Center 称其自 2018 年起深耕 AI 媒体；官网 About 页表示其正在构建用于模拟世界的通用世界模型，并在纽约、旧金山、西雅图、伦敦、特拉维夫和东京设有办公室。",
+    "highlights": [
+      "视频生成模型 Gen-4.5 与上下文视频编辑模型 Aleph、Aleph 2.0",
+      "2025 年 12 月发布通用世界模型家族 GWM-1，含 Worlds、Avatars、Robotics 三个变体",
+      "Runway Dev 开发者平台通过一个 API 提供 Runway 自有模型与第三方模型"
+    ],
+    "sourceName": "Runway 官方 Trust Center",
+    "sourceUrl": "https://trust.runwayml.com/"
   }
 ]

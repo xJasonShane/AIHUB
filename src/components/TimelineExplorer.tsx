@@ -54,140 +54,182 @@ export default function TimelineExplorer({ events, vendors }: Props) {
 
   return (
     <div>
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="flex flex-wrap gap-2" role="group" aria-label="按厂商筛选">
+      <div className="nb-box p-4 sm:p-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="按厂商筛选">
+            <button
+              type="button"
+              onClick={() => setVendorFilter('all')}
+              aria-pressed={vendorFilter === 'all'}
+              className={`nb-btn px-3 py-1.5 ${vendorFilter === 'all' ? 'nb-btn-brand' : ''}`}
+            >
+              全部厂商
+              <span className="font-mono text-xs">{events.length}</span>
+            </button>
+            {vendors.map((vendor) => (
+              <button
+                key={vendor.slug}
+                type="button"
+                onClick={() => setVendorFilter(vendor.slug)}
+                aria-pressed={vendorFilter === vendor.slug}
+                className={`nb-btn px-3 py-1.5 ${
+                  vendorFilter === vendor.slug ? 'nb-btn-brand' : ''
+                }`}
+              >
+                {vendor.name}
+                <span className="font-mono text-xs">{counts.get(vendor.slug) ?? 0}</span>
+              </button>
+            ))}
+          </div>
+
           <button
             type="button"
-            onClick={() => setVendorFilter('all')}
-            aria-pressed={vendorFilter === 'all'}
-            className={`nb-btn px-3 py-1.5 ${
-              vendorFilter === 'all' ? 'nb-yellow' : 'bg-surface text-ink'
-            }`}
+            onClick={() => setOrder(order === 'desc' ? 'asc' : 'desc')}
+            className="nb-btn"
           >
-            全部厂商
-            <span className="font-mono text-xs">{events.length}</span>
+            {order === 'desc' ? (
+              <ArrowDownWideNarrow className="h-4 w-4" />
+            ) : (
+              <ArrowUpNarrowWide className="h-4 w-4" />
+            )}
+            {order === 'desc' ? '最新优先' : '最早优先'}
           </button>
-          {vendors.map((vendor) => (
-            <button
-              key={vendor.slug}
-              type="button"
-              onClick={() => setVendorFilter(vendor.slug)}
-              aria-pressed={vendorFilter === vendor.slug}
-              className={`nb-btn px-3 py-1.5 ${
-                vendorFilter === vendor.slug ? 'nb-yellow' : 'bg-surface text-ink'
-              }`}
-            >
-              {vendor.name}
-              <span className="font-mono text-xs">{counts.get(vendor.slug) ?? 0}</span>
-            </button>
-          ))}
         </div>
 
-        <button
-          type="button"
-          onClick={() => setOrder(order === 'desc' ? 'asc' : 'desc')}
-          className="nb-btn nb-blue"
-        >
-          {order === 'desc' ? (
-            <ArrowDownWideNarrow className="h-4 w-4" />
-          ) : (
-            <ArrowUpNarrowWide className="h-4 w-4" />
-          )}
-          {order === 'desc' ? '最新优先' : '最早优先'}
-        </button>
-      </div>
-
-      <div className="mt-5 flex flex-wrap items-center gap-2">
-        <span className="text-xs font-black uppercase tracking-widest text-ink-muted">
-          图例
-        </span>
-        <span className="nb-tag nb-mint">正式发布</span>
-        <span className="nb-tag nb-blue">预览版</span>
-        <span className="nb-tag nb-coral">重大更新</span>
-        <span className="ml-auto text-xs font-bold text-ink-muted">
-          共 {filtered.length} 条发布记录
-          {vendorFilter !== 'all' ? ` · ${vendorMap.get(vendorFilter)?.name ?? ''}` : ''}
-        </span>
+        <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-line-soft pt-3 text-xs">
+          <span className="font-mono text-ink-faint">图例</span>
+          {Object.values(EVENT_TYPE_META).map((meta) => (
+            <span key={meta.label} className={meta.className}>
+              {meta.label}
+            </span>
+          ))}
+          <span className="ml-auto font-mono text-ink-muted">
+            共 {filtered.length} 条记录
+            {vendorFilter !== 'all' ? ` · ${vendorMap.get(vendorFilter)?.name ?? ''}` : ''}
+          </span>
+        </div>
       </div>
 
       {groups.length === 0 ? (
-        <p className="nb-card mt-8 p-8 text-center text-sm font-bold text-ink-muted">
+        <p className="nb-box mt-8 p-8 text-center text-sm font-bold text-ink-muted">
           该筛选条件下暂无发布记录。
         </p>
       ) : (
-        <div className="mt-8 space-y-12">
-          {groups.map((group) => (
-            <section key={group.year}>
-              <h2 className="nb-invert inline-block border-2 border-line px-4 py-1 font-display text-2xl font-black shadow-[var(--shadow-sm)]">
+        <>
+          <nav className="mt-6 flex flex-wrap items-center gap-2" aria-label="年份跳转">
+            <span className="font-mono text-xs text-ink-faint">年份</span>
+            {groups.map((group) => (
+              <a
+                key={group.year}
+                href={`#year-${group.year}`}
+                className="nb-tag font-mono transition hover:bg-brand hover:text-on-brand"
+              >
                 {group.year}
-              </h2>
-              <ol className="mt-6 space-y-6 border-l-4 border-line pl-6 sm:pl-8">
-                {group.items.map((event) => {
-                  const vendor = vendorMap.get(event.vendor);
-                  const type = EVENT_TYPE_META[getEventType(event)];
-                  return (
-                    <li key={event.id} className="relative">
-                      <span
-                        className="absolute -left-[2.125rem] top-5 h-4 w-4 border-2 border-line bg-nb-yellow sm:-left-[2.625rem]"
-                        aria-hidden="true"
-                      />
-                      <article className="nb-card p-4 sm:p-5">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="nb-tag bg-surface font-mono text-ink">
-                            {formatDate(event.date)}
-                          </span>
-                          <span className={`nb-tag ${type.className}`}>{type.label}</span>
-                          {vendor && (
-                            <a
-                              href={`/vendors/${vendor.slug}.html`}
-                              className="nb-tag bg-surface text-ink transition hover:bg-nb-yellow hover:text-nb-on"
-                            >
-                              {vendor.name}
-                            </a>
-                          )}
-                        </div>
-                        <h3 className="mt-3 text-lg leading-snug sm:text-xl">
-                          {event.modelSlug ? (
-                            <a
-                              href={`/models/${event.modelSlug}.html`}
-                              className="transition hover:bg-nb-yellow hover:text-nb-on"
-                            >
-                              {event.name}
-                            </a>
-                          ) : (
-                            event.name
-                          )}
-                        </h3>
-                        <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                          {event.summary}
-                        </p>
-                        <div className="mt-4 flex flex-wrap items-center gap-3 text-xs">
-                          <a
-                            href={event.sourceUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="nb-link inline-flex items-center gap-1"
+                <span className="text-ink-faint">{group.items.length}</span>
+              </a>
+            ))}
+          </nav>
+
+          <div className="mt-8 space-y-10">
+            {groups.map((group) => (
+              <section key={group.year} id={`year-${group.year}`} className="scroll-mt-24">
+                <div className="flex items-baseline gap-3 border-b-[1.5px] border-line pb-2">
+                  <h2 className="font-display text-3xl font-black sm:text-4xl">{group.year}</h2>
+                  <span className="font-mono text-xs text-ink-muted">
+                    {group.items.length} 条记录
+                  </span>
+                </div>
+
+                <ol>
+                  {group.items.map((event) => {
+                    const vendor = vendorMap.get(event.vendor);
+                    const type = getEventType(event);
+                    return (
+                      <li
+                        key={event.id}
+                        className="grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-3 sm:grid-cols-[10rem_1.5rem_minmax(0,1fr)] sm:gap-x-0"
+                      >
+                        <div className="col-start-2 pt-4 sm:col-start-1 sm:pr-4 sm:text-right">
+                          <time
+                            dateTime={event.date}
+                            className="whitespace-nowrap font-mono text-xs font-bold text-ink-muted"
                           >
-                            {event.sourceName}
-                            <ExternalLink className="h-3.5 w-3.5" />
-                          </a>
-                          {event.modelSlug && (
-                            <a
-                              href={`/models/${event.modelSlug}.html`}
-                              className="nb-btn bg-surface px-3 py-1.5 text-ink"
-                            >
-                              模型详情
-                            </a>
-                          )}
+                            {formatDate(event.date)}
+                          </time>
                         </div>
-                      </article>
-                    </li>
-                  );
-                })}
-              </ol>
-            </section>
-          ))}
-        </div>
+
+                        <div className="relative col-start-1 row-span-2 row-start-1 sm:col-start-2 sm:row-span-1">
+                          <span
+                            className="absolute inset-y-0 left-1/2 w-[1.5px] -translate-x-1/2 bg-line"
+                            aria-hidden="true"
+                          />
+                          <span
+                            className={`absolute left-1/2 top-5 h-3 w-3 -translate-x-1/2 border-[1.5px] border-line ${
+                              type === 'release' ? 'bg-brand' : 'bg-surface'
+                            }`}
+                            aria-hidden="true"
+                          />
+                        </div>
+
+                        <article className="col-start-2 row-start-2 py-4 sm:col-start-3 sm:row-start-1 sm:px-5 sm:py-4">
+                          <div className="nb-box p-4 transition-shadow hover:shadow-[var(--shadow-sm)] sm:p-5">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className={EVENT_TYPE_META[type].className}>
+                                {EVENT_TYPE_META[type].label}
+                              </span>
+                              {vendor && (
+                                <a
+                                  href={`/vendors/${vendor.slug}.html`}
+                                  className="nb-tag transition hover:bg-brand hover:text-on-brand"
+                                >
+                                  {vendor.name}
+                                </a>
+                              )}
+                            </div>
+                            <h3 className="mt-3 text-lg font-bold leading-snug">
+                              {event.modelSlug ? (
+                                <a
+                                  href={`/models/${event.modelSlug}.html`}
+                                  className="transition hover:bg-brand hover:text-on-brand"
+                                >
+                                  {event.name}
+                                </a>
+                              ) : (
+                                event.name
+                              )}
+                            </h3>
+                            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-muted">
+                              {event.summary}
+                            </p>
+                            <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-line-soft pt-3 text-xs">
+                              <a
+                                href={event.sourceUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="nb-link inline-flex items-center gap-1"
+                              >
+                                {event.sourceName}
+                                <ExternalLink className="h-3.5 w-3.5" />
+                              </a>
+                              {event.modelSlug && (
+                                <a
+                                  href={`/models/${event.modelSlug}.html`}
+                                  className="nb-btn px-3 py-1"
+                                >
+                                  模型详情
+                                </a>
+                              )}
+                            </div>
+                          </div>
+                        </article>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </section>
+            ))}
+          </div>
+        </>
       )}
     </div>
   );

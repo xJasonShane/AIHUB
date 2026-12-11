@@ -8,7 +8,12 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "collector:run": "python -m collector run",
+    "collector:dry": "python -m collector run --dry-run",
+    "collector:status": "python -m collector status",
+    "collector:validate": "python -m collector validate-data",
+    "collector:test": "python -m unittest discover -s tests"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",

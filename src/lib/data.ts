@@ -1,10 +1,12 @@
 import vendorsData from '../data/vendors.json';
 import modelsData from '../data/models.json';
 import timelineData from '../data/timeline.json';
-import leaderboardData from '../data/leaderboard.json';
+import rankingsData from '../data/rankings.json';
+import benchmarksData from '../data/benchmarks.json';
 import type {
   Leaderboard,
   LeaderboardCategory,
+  LeaderboardEntry,
   Model,
   RankedEntry,
   TimelineEvent,
@@ -14,7 +16,23 @@ import type {
 export const vendors = vendorsData as Vendor[];
 export const models = modelsData as Model[];
 export const timeline = timelineData as TimelineEvent[];
-export const leaderboard = leaderboardData as Leaderboard;
+
+type RankingsFile = Omit<Leaderboard, 'categories'> & {
+  categories: Omit<LeaderboardCategory, 'entries'>[];
+};
+
+const rankings = rankingsData as RankingsFile;
+const benchmarks = benchmarksData as Record<string, LeaderboardEntry[]>;
+
+/** 榜单定义（rankings.json）与评分数据（benchmarks.json）合并为前端使用的结构。 */
+export const leaderboard: Leaderboard = {
+  updatedAt: rankings.updatedAt,
+  note: rankings.note,
+  categories: rankings.categories.map((category) => ({
+    ...category,
+    entries: benchmarks[category.id] ?? [],
+  })),
+};
 
 export function getVendor(slug: string): Vendor | undefined {
   return vendors.find((vendor) => vendor.slug === slug);

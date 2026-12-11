@@ -2,35 +2,41 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ---------- 设计令牌：黑白灰结构 + 亮黄强调 ---------- */
+
 :root {
-  --bg: #f5f2e9;
+  --bg: #f2f2ee;
   --surface: #ffffff;
-  --surface-muted: #ece7d8;
+  --surface-muted: #f6f6f3;
   --ink: #171717;
-  --ink-muted: #4a4740;
-  --line: #171717;
-  --nb-yellow: #ffe66d;
-  --nb-blue: #7dbbff;
-  --nb-mint: #b8f28b;
-  --nb-coral: #ff9278;
-  --nb-on: #171717;
-  --shadow-sm: 2px 2px 0 #171717;
-  --shadow: 4px 4px 0 #171717;
-  --shadow-lg: 6px 6px 0 #171717;
+  --ink-muted: #666666;
+  --ink-faint: #929292;
+  --line: #222222;
+  --line-soft: #d9d9d4;
+  --brand: #ffe14a;
+  --brand-hover: #f3cb28;
+  --on-brand: #171717;
+  --shadow-color: #171717;
+  --shadow-sm: 2px 2px 0 var(--shadow-color);
+  --shadow: 3px 3px 0 var(--shadow-color);
   color-scheme: light;
 }
 
 .dark {
-  --bg: #141414;
-  --surface: #1e1e1e;
-  --surface-muted: #2a2a2a;
-  --ink: #f5f2e9;
-  --ink-muted: #c4beb0;
-  --line: #f5f2e9;
-  --nb-on: #171717;
-  --shadow-sm: 2px 2px 0 #f5f2e9;
-  --shadow: 4px 4px 0 #f5f2e9;
-  --shadow-lg: 6px 6px 0 #f5f2e9;
+  --bg: #151515;
+  --surface: #202020;
+  --surface-muted: #262626;
+  --ink: #f4f4f0;
+  --ink-muted: #a5a5a5;
+  --ink-faint: #7d7d7d;
+  --line: #555555;
+  --line-soft: #373737;
+  --brand: #ffd83d;
+  --brand-hover: #efc92a;
+  --on-brand: #171717;
+  --shadow-color: #000000;
+  --shadow-sm: 2px 2px 0 var(--shadow-color);
+  --shadow: 3px 3px 0 var(--shadow-color);
   color-scheme: dark;
 }
 
@@ -38,19 +44,19 @@
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-muted: var(--surface-muted);
-  --color-line: var(--line);
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
-  --color-nb-yellow: var(--nb-yellow);
-  --color-nb-blue: var(--nb-blue);
-  --color-nb-mint: var(--nb-mint);
-  --color-nb-coral: var(--nb-coral);
-  --color-nb-on: var(--nb-on);
-  --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
-    "Noto Sans SC", "Source Han Sans SC", system-ui, -apple-system, "Segoe UI",
-    sans-serif;
-  --font-display: "Arial Black", "Inter", "PingFang SC", "Hiragino Sans GB",
-    "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --color-ink-faint: var(--ink-faint);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-on-brand: var(--on-brand);
+  --font-sans: "Inter", "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", system-ui,
+    -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Inter", "Helvetica Neue", Arial, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono",
     Menlo, monospace;
 }
@@ -72,13 +78,13 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 900;
-    letter-spacing: -0.01em;
+    font-weight: 800;
+    letter-spacing: -0.02em;
   }
 
   ::selection {
-    background-color: var(--nb-yellow);
-    color: var(--nb-on);
+    background-color: var(--brand);
+    color: var(--on-brand);
   }
 
   a {
@@ -86,22 +92,30 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--nb-blue);
+    outline: 2px solid var(--ink);
     outline-offset: 2px;
   }
 }
 
-/* ---------- Neo-Brutalism 基础模块 ---------- */
+/* ---------- 容器与卡片 ---------- */
 
 @utility nb-card {
   background-color: var(--surface);
-  border: 2px solid var(--line);
+  border: 1.5px solid var(--line);
+  border-radius: 2px;
   box-shadow: var(--shadow);
 }
 
 @utility nb-box {
-  border: 2px solid var(--line);
   background-color: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 2px;
+}
+
+@utility nb-panel {
+  background-color: var(--surface-muted);
+  border: 1.5px solid var(--line-soft);
+  border-radius: 2px;
 }
 
 @utility nb-lift {
@@ -110,19 +124,39 @@
     box-shadow 120ms ease;
   &:hover {
     transform: translate(-2px, -2px);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow);
   }
 }
 
+@utility nb-invert {
+  background-color: var(--ink);
+  color: var(--bg);
+}
+
+@utility nb-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--line-soft) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line-soft) 1px, transparent 1px);
+  background-size: 2rem 2rem;
+}
+
+/* ---------- 按钮 ---------- */
+
 @utility nb-btn {
+  --btn-bg: var(--surface);
+  --btn-fg: var(--ink);
+  --btn-bg-hover: var(--surface-muted);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.375rem;
-  border: 2px solid var(--line);
+  border: 1.5px solid var(--line);
+  border-radius: 2px;
+  background-color: var(--btn-bg);
+  color: var(--btn-fg);
   padding: 0.5rem 1rem;
   font-size: 0.875rem;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.25rem;
   box-shadow: var(--shadow-sm);
   cursor: pointer;
@@ -131,81 +165,117 @@
     box-shadow 120ms ease,
     background-color 120ms ease;
   &:hover {
-    transform: translate(-2px, -2px);
+    background-color: var(--btn-bg-hover);
+    transform: translate(-1px, -1px);
     box-shadow: var(--shadow);
   }
   &:active {
-    transform: translate(2px, 2px);
+    transform: translate(1px, 1px);
     box-shadow: none;
   }
 }
+
+@utility nb-btn-primary {
+  --btn-bg: var(--ink);
+  --btn-fg: var(--bg);
+  --btn-bg-hover: var(--ink);
+}
+
+@utility nb-btn-brand {
+  --btn-bg: var(--brand);
+  --btn-fg: var(--on-brand);
+  --btn-bg-hover: var(--brand-hover);
+}
+
+/* ---------- 标签：灰度分层，仅重要状态用黄色 ---------- */
 
 @utility nb-tag {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  border: 2px solid var(--line);
+  border: 1.5px solid var(--line);
+  border-radius: 2px;
+  background-color: var(--surface);
+  color: var(--ink);
   padding: 0.125rem 0.5rem;
   font-size: 0.75rem;
-  font-weight: 800;
-  line-height: 1.25rem;
+  font-weight: 700;
+  line-height: 1.125rem;
+  white-space: nowrap;
 }
 
-@utility nb-invert {
+@utility nb-tag-solid {
   background-color: var(--ink);
   color: var(--bg);
 }
 
-@utility nb-link {
-  font-weight: 800;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-  transition: background-color 120ms ease;
-  &:hover {
-    background-color: var(--nb-yellow);
-    color: var(--nb-on);
+@utility nb-tag-soft {
+  background-color: var(--surface-muted);
+  border-color: var(--line-soft);
+  color: var(--ink-muted);
+}
+
+@utility nb-tag-dashed {
+  border-style: dashed;
+}
+
+@utility nb-tag-brand {
+  background-color: var(--brand);
+  color: var(--on-brand);
+}
+
+/* ---------- 文字与链接 ---------- */
+
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    border: 1.5px solid var(--line);
+    background-color: var(--brand);
   }
 }
 
+@utility nb-link {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: background-color 120ms ease;
+  &:hover {
+    background-color: var(--brand);
+    color: var(--on-brand);
+  }
+}
+
+/* ---------- 表单与数据条 ---------- */
+
 @utility nb-input {
-  border: 2px solid var(--line);
+  border: 1.5px solid var(--line);
+  border-radius: 2px;
   background-color: var(--surface);
   color: var(--ink);
-  box-shadow: var(--shadow-sm);
   &:focus {
     outline: none;
-    box-shadow: var(--shadow);
+    box-shadow: var(--shadow-sm);
   }
 }
 
 @utility nb-bar {
-  height: 0.75rem;
-  border: 2px solid var(--line);
+  height: 0.625rem;
+  border: 1.5px solid var(--line);
+  background-color: var(--surface);
 }
 
 @utility nb-bar-fill {
   height: 100%;
-}
-
-/* ---------- 色块 ---------- */
-
-@utility nb-yellow {
-  background-color: var(--nb-yellow);
-  color: var(--nb-on);
-}
-
-@utility nb-blue {
-  background-color: var(--nb-blue);
-  color: var(--nb-on);
-}
-
-@utility nb-mint {
-  background-color: var(--nb-mint);
-  color: var(--nb-on);
-}
-
-@utility nb-coral {
-  background-color: var(--nb-coral);
-  color: var(--nb-on);
 }

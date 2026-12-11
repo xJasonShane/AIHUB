@@ -10,8 +10,6 @@ interface Props {
   categories: CategoryView[];
 }
 
-const PODIUM_STYLES = ['nb-yellow', 'nb-blue', 'nb-coral'];
-
 function formatScore(entry: RankedEntry, unit: string): string {
   if (entry.score === null) return '暂无可靠数据';
   return unit === '%' ? `${entry.score}%` : `${entry.score}`;
@@ -61,209 +59,235 @@ export default function Leaderboard({ categories }: Props) {
 
   return (
     <div>
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="排行榜分类">
-        {categories.map((category) => {
-          const isActive = category.id === active.id;
-          return (
-            <button
-              key={category.id}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              onClick={() => setActiveId(category.id)}
-              className={`nb-btn ${isActive ? 'nb-yellow' : 'bg-surface text-ink'}`}
-            >
-              {category.name}
-              {!category.available && <span className="text-xs">（暂无数据）</span>}
-            </button>
-          );
-        })}
-      </div>
-
-      <section className="nb-card mt-6 p-5 sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <h2 className="text-2xl leading-tight sm:text-3xl">{`${active.name}榜`}</h2>
-            <p className="mt-3 border-2 border-line bg-surface-muted px-3 py-2 text-sm font-bold">
-              指标：{active.metric}
-            </p>
-          </div>
-          {active.available && active.sourceUrl && (
-            <a
-              href={active.sourceUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="nb-link inline-flex items-center gap-1 text-xs"
-            >
-              数据来源：{active.sourceName}
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
-          )}
+      <div className="nb-box flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5">
+        <div className="flex flex-wrap gap-2" role="tablist" aria-label="排行榜分类">
+          {categories.map((category) => {
+            const isActive = category.id === active.id;
+            return (
+              <button
+                key={category.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveId(category.id)}
+                className={`nb-btn px-3 py-1.5 ${isActive ? 'nb-btn-brand' : ''}`}
+              >
+                {category.name}
+                {!category.available && <span className="text-xs">（暂无数据）</span>}
+              </button>
+            );
+          })}
         </div>
 
-        <p className="mt-4 flex items-start gap-2 border-2 border-line bg-nb-yellow p-3 text-xs leading-relaxed text-nb-on">
-          <Info className="mt-0.5 h-4 w-4 shrink-0" />
-          <span>
-            {active.note}
-            {active.available && `（数据快照：${active.snapshotDate}）`}
-          </span>
-        </p>
+        {active.available && (
+          <label className="relative w-full sm:w-64">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="搜索模型或厂商"
+              className="nb-input w-full py-2 pl-9 pr-3 text-sm font-bold placeholder:font-normal placeholder:text-ink-muted"
+            />
+          </label>
+        )}
+      </div>
 
-        {active.available ? (
-          <>
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-              <label className="relative w-full sm:max-w-xs">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
-                <input
-                  type="search"
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                  placeholder="搜索模型或厂商"
-                  className="nb-input w-full py-2 pl-9 pr-3 text-sm font-bold placeholder:font-normal placeholder:text-ink-muted"
-                />
-              </label>
-              <span className="nb-tag bg-surface text-ink">共 {entries.length} 个条目</span>
+      <section className="nb-card mt-6 overflow-hidden">
+        <header className="border-b-[1.5px] border-line p-5 sm:p-6">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <p className="eyebrow">评测分类</p>
+              <h2 className="mt-2 text-2xl leading-tight sm:text-3xl">{`${active.name}榜`}</h2>
+              <p className="mt-2 font-mono text-xs text-ink-muted">
+                指标：{active.metric}
+                {active.unit && ` · 单位：${active.unit}`}
+              </p>
             </div>
 
-            {entries.length === 0 ? (
-              <p className="mt-6 border-2 border-dashed border-line p-10 text-center text-sm font-bold text-ink-muted">
-                没有匹配的模型或厂商。
-              </p>
-            ) : (
-              <>
-                {podium.length > 0 && (
-                  <div className="mt-6 grid gap-4 md:grid-cols-3">
-                    {podium.map((entry) => (
-                      <article
-                        key={`${entry.model}-${entry.variant ?? ''}`}
-                        className={`border-2 border-line p-5 shadow-[var(--shadow)] ${
-                          PODIUM_STYLES[(entry.rank ?? 1) - 1] ?? 'nb-yellow'
-                        }`}
-                      >
-                        <div className="flex items-start justify-between gap-3">
-                          <span className="font-display text-5xl font-black leading-none">
-                            #{entry.rank}
-                          </span>
-                          <span className="nb-tag bg-surface font-mono text-ink">
-                            {formatScore(entry, active.unit)}
-                          </span>
-                        </div>
-                        <h3 className="mt-4 text-lg leading-snug">
-                          {entry.modelSlug ? (
-                            <a
-                              href={`/models/${entry.modelSlug}.html`}
-                              className="transition hover:bg-surface"
-                            >
-                              {entry.model}
-                            </a>
-                          ) : (
-                            entry.model
-                          )}
-                        </h3>
-                        <div className="mt-2 flex flex-wrap items-center gap-2">
-                          <span className="nb-tag bg-surface text-ink">{entry.vendor}</span>
-                          {entry.variant && (
-                            <span className="nb-tag bg-surface text-ink">{entry.variant}</span>
-                          )}
-                        </div>
-                        <div className="nb-bar mt-4 bg-surface">
-                          <div
-                            className="nb-bar-fill bg-ink"
-                            style={{ width: `${barWidth(entry, active.unit, maxScore)}%` }}
-                          />
-                        </div>
-                      </article>
-                    ))}
-                  </div>
-                )}
+            <dl className="flex flex-wrap gap-x-6 gap-y-2 text-xs">
+              <div>
+                <dt className="text-ink-faint">数据来源</dt>
+                <dd className="mt-0.5 font-bold">
+                  {active.available && active.sourceUrl ? (
+                    <a
+                      href={active.sourceUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="nb-link inline-flex items-center gap-1"
+                    >
+                      {active.sourceName}
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  ) : (
+                    '—'
+                  )}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-ink-faint">数据快照</dt>
+                <dd className="mt-0.5 font-mono font-bold">
+                  {active.available ? active.snapshotDate : '—'}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-ink-faint">条目</dt>
+                <dd className="mt-0.5 font-mono font-bold">{entries.length}</dd>
+              </div>
+            </dl>
+          </div>
 
-                {rows.length > 0 && (
-                  <div className="mt-6 overflow-x-auto">
-                    <table className="w-full min-w-[36rem] border-collapse text-sm">
-                      <thead>
-                        <tr className="nb-invert border-b-2 border-line text-left text-xs">
-                          <th className="w-20 px-3 py-2.5 font-black">排名</th>
-                          <th className="px-3 py-2.5 font-black">模型</th>
-                          <th className="px-3 py-2.5 font-black">厂商</th>
-                          <th className="w-48 px-3 py-2.5 text-right font-black">评分</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {rows.map((entry, index) => (
-                          <tr
-                            key={`${entry.model}-${entry.variant ?? ''}-${index}`}
-                            className="border-b-2 border-line last:border-b-0"
+          <p className="nb-panel mt-4 flex items-start gap-2 p-3 text-xs leading-relaxed text-ink-muted">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
+            <span>
+              {active.note}
+              {active.available && `（数据快照：${active.snapshotDate}）`}
+            </span>
+          </p>
+        </header>
+
+        {active.available ? (
+          entries.length === 0 ? (
+            <p className="p-10 text-center text-sm font-bold text-ink-muted">
+              没有匹配的模型或厂商。
+            </p>
+          ) : (
+            <>
+              {podium.length > 0 && (
+                <div className="grid border-b-[1.5px] border-line md:grid-cols-3">
+                  {podium.map((entry, index) => (
+                    <article
+                      key={`${entry.model}-${entry.variant ?? ''}`}
+                      className={`p-5 ${
+                        index > 0
+                          ? 'border-t-[1.5px] border-line md:border-l-[1.5px] md:border-t-0'
+                          : ''
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-3">
+                        <span
+                          className={`inline-flex items-center border-[1.5px] border-line px-2 py-0.5 font-mono text-lg font-black ${
+                            entry.rank === 1 ? 'bg-brand text-on-brand' : 'bg-surface text-ink'
+                          }`}
+                        >
+                          #{entry.rank}
+                        </span>
+                        <span className="font-mono text-2xl font-black tabular-nums">
+                          {formatScore(entry, active.unit)}
+                        </span>
+                      </div>
+                      <h3 className="mt-3 text-base font-bold leading-snug">
+                        {entry.modelSlug ? (
+                          <a
+                            href={`/models/${entry.modelSlug}.html`}
+                            className="transition hover:bg-brand hover:text-on-brand"
                           >
-                            <td className="px-3 py-3">
-                              {entry.rank === null ? (
-                                <span className="font-mono text-ink-muted">—</span>
+                            {entry.model}
+                          </a>
+                        ) : (
+                          entry.model
+                        )}
+                      </h3>
+                      <p className="mt-1 text-xs text-ink-muted">
+                        {entry.vendor}
+                        {entry.variant && ` · ${entry.variant}`}
+                      </p>
+                      <div className="nb-bar mt-4">
+                        <div
+                          className={`nb-bar-fill ${entry.rank === 1 ? 'bg-brand' : 'bg-ink'}`}
+                          style={{ width: `${barWidth(entry, active.unit, maxScore)}%` }}
+                        />
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )}
+
+              {rows.length > 0 && (
+                <div className="overflow-x-auto">
+                  <table className="w-full border-collapse text-sm sm:min-w-[34rem]">
+                    <thead>
+                      <tr className="nb-invert text-left text-xs">
+                        <th className="w-14 px-3 py-3 font-bold sm:w-20 sm:px-4">排名</th>
+                        <th className="px-3 py-3 font-bold sm:px-4">模型</th>
+                        <th className="hidden w-40 px-4 py-3 font-bold sm:table-cell">厂商</th>
+                        <th className="w-28 px-3 py-3 text-right font-bold sm:w-56 sm:px-4">评分</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {rows.map((entry, index) => (
+                        <tr
+                          key={`${entry.model}-${entry.variant ?? ''}-${index}`}
+                          className={`border-b border-line-soft last:border-b-0 hover:bg-surface-muted ${
+                            index % 2 === 1 ? 'bg-surface-muted/50' : ''
+                          }`}
+                        >
+                          <td className="px-3 py-3 font-mono font-bold text-ink-muted sm:px-4">
+                            {entry.rank === null ? '—' : `#${entry.rank}`}
+                          </td>
+                          <td className="px-3 py-3 sm:px-4">
+                            <div className="flex flex-wrap items-center gap-2">
+                              {entry.modelSlug ? (
+                                <a
+                                  href={`/models/${entry.modelSlug}.html`}
+                                  className="font-bold transition hover:bg-brand hover:text-on-brand"
+                                >
+                                  {entry.model}
+                                </a>
                               ) : (
-                                <span className="inline-flex h-7 w-7 items-center justify-center border-2 border-line bg-surface font-mono text-xs font-black">
-                                  {entry.rank}
+                                <span className="font-bold">{entry.model}</span>
+                              )}
+                              {entry.variant && (
+                                <span className="nb-tag nb-tag-soft font-mono">
+                                  {entry.variant}
                                 </span>
                               )}
-                            </td>
-                            <td className="px-3 py-3">
-                              <div className="flex flex-wrap items-center gap-2">
-                                {entry.modelSlug ? (
-                                  <a
-                                    href={`/models/${entry.modelSlug}.html`}
-                                    className="font-bold transition hover:bg-nb-yellow hover:text-nb-on"
-                                  >
-                                    {entry.model}
-                                  </a>
-                                ) : (
-                                  <span className="font-bold">{entry.model}</span>
-                                )}
-                                {entry.variant && (
-                                  <span className="nb-tag bg-surface text-ink">{entry.variant}</span>
-                                )}
-                                {entry.openWeights && (
-                                  <span className="nb-tag nb-mint">开放权重</span>
-                                )}
+                              {entry.openWeights && <span className="nb-tag">开放权重</span>}
+                            </div>
+                            <p className="mt-1 text-xs text-ink-muted sm:hidden">{entry.vendor}</p>
+                            {entry.note && (
+                              <p className="mt-1 text-xs text-ink-muted">{entry.note}</p>
+                            )}
+                          </td>
+                          <td className="hidden px-4 py-3 text-ink-muted sm:table-cell">
+                            {entry.vendor}
+                          </td>
+                          <td className="px-3 py-3 sm:px-4">
+                            {entry.score === null ? (
+                              <div className="flex justify-end">
+                                <span className="nb-tag nb-tag-soft">暂无可靠数据</span>
                               </div>
-                              {entry.note && (
-                                <p className="mt-1 text-xs text-ink-muted">{entry.note}</p>
-                              )}
-                            </td>
-                            <td className="px-3 py-3 font-bold text-ink-muted">{entry.vendor}</td>
-                            <td className="px-3 py-3">
-                              {entry.score === null ? (
-                                <div className="flex justify-end">
-                                  <span className="nb-tag bg-surface text-ink">暂无可靠数据</span>
+                            ) : (
+                              <div className="flex items-center justify-end gap-3">
+                                <div className="nb-bar hidden w-24 sm:block">
+                                  <div
+                                    className="nb-bar-fill bg-ink"
+                                    style={{
+                                      width: `${barWidth(entry, active.unit, maxScore)}%`,
+                                    }}
+                                  />
                                 </div>
-                              ) : (
-                                <div className="flex flex-col items-end gap-1.5">
-                                  <span className="font-mono text-base font-black">
-                                    {formatScore(entry, active.unit)}
-                                    {entry.ci && (
-                                      <span className="ml-1.5 text-xs font-bold text-ink-muted">
-                                        {entry.ci}
-                                      </span>
-                                    )}
-                                  </span>
-                                  <div className="nb-bar w-32 bg-surface">
-                                    <div
-                                      className="nb-bar-fill bg-nb-yellow"
-                                      style={{
-                                        width: `${barWidth(entry, active.unit, maxScore)}%`,
-                                      }}
-                                    />
-                                  </div>
-                                </div>
-                              )}
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                )}
-              </>
-            )}
-          </>
+                                <span className="whitespace-nowrap font-mono text-base font-black tabular-nums">
+                                  {formatScore(entry, active.unit)}
+                                  {entry.ci && (
+                                    <span className="ml-1.5 text-xs font-bold text-ink-muted">
+                                      {entry.ci}
+                                    </span>
+                                  )}
+                                </span>
+                              </div>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </>
+          )
         ) : (
-          <div className="mt-6 border-2 border-dashed border-line bg-surface p-10 text-center">
+          <div className="p-10 text-center">
             <p className="font-display text-2xl font-black">暂无可靠数据</p>
             <p className="mt-3 text-sm text-ink-muted">
               该分类暂无可靠评分数据，AIHUB 不收录任何未经核实的分数。

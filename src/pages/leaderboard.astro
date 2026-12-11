@@ -20,7 +20,7 @@ const categories = leaderboard.categories.map((category) => ({
     description="汇总公开榜单的评分，支持分类切换与搜索。不同来源、不同推理档位的分数不可直接比较；暂无可靠数据时明确标注，不做估算。"
   />
   <Leaderboard client:load categories={categories} />
-  <p class="nb-box mt-6 p-4 text-xs leading-relaxed text-ink-muted">
+  <p class="nb-panel mt-6 p-4 text-xs leading-relaxed text-ink-muted">
     说明：{leaderboard.note}（数据更新日期：{leaderboard.updatedAt}）
   </p>
 </BaseLayout>

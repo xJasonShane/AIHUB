@@ -1,0 +1,153 @@
+name: AIHUB 自动采集与部署
+
+# 定时：每 6 小时执行一次（UTC 0/6/12/18 点），保证官方更新在 24 小时内被发现并上线。
+# 手动：可指定单个厂商，或只做校验不写入。
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      vendor:
+        description: "只采集指定厂商 slug（留空表示全部厂商）"
+        required: false
+        type: string
+      dry_run:
+        description: "只做校验与规划，不写入 JSON"
+        required: false
+        default: false
+        type: boolean
+
+# 同一时间只允许一个采集任务，避免并发写 JSON 造成覆盖
+concurrency:
+  group: aihub-collect
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 安装 Node.js 依赖
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 恢复采集状态（最近成功采集时间、待重试队列）
+        uses: actions/cache/restore@v4
+        with:
+          path: collector/state
+          key: aihub-collector-state-${{ github.run_id }}
+          restore-keys: |
+            aihub-collector-state-
+
+      - name: 执行采集（失败自动重试）
+        id: collect
+        env:
+          INPUT_VENDOR: ${{ inputs.vendor }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          AI_API_BASE: ${{ secrets.AI_API_BASE }}
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          AI_MODEL: ${{ secrets.AI_MODEL }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          args=(--report collector/state/last_report.json --summary "$GITHUB_STEP_SUMMARY")
+          if [ -n "${INPUT_VENDOR:-}" ]; then args+=(--vendor "$INPUT_VENDOR"); fi
+          if [ "${INPUT_DRY_RUN:-false}" = "true" ]; then args+=(--dry-run); fi
+
+          for attempt in 1 2 3; do
+            echo "采集尝试 ${attempt}/3"
+            if python -m collector run "${args[@]}"; then
+              echo "collect_ok=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "第 ${attempt} 次采集失败"
+            if [ "$attempt" != "3" ]; then sleep 60; fi
+          done
+          echo "collect_ok=false" >> "$GITHUB_OUTPUT"
+          exit 1
+
+      - name: 校验数据完整性
+        run: python -m collector validate-data
+
+      - name: 构建站点（确认数据与前端兼容）
+        run: npm run build
+
+      - name: 检测数据变更
+        id: changes
+        run: |
+          if [ -n "$(git status --porcelain src/data collector/changelog)" ]; then
+            echo "has_changes=true" >> "$GITHUB_OUTPUT"
+            git status --porcelain src/data collector/changelog
+          else
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
+            echo "数据没有变化，跳过提交与部署"
+          fi
+
+      - name: 提交并推送数据更新
+        if: steps.changes.outputs.has_changes == 'true'
+        run: |
+          set -euo pipefail
+          git config user.name "aihub-collector[bot]"
+          git config user.email "aihub-collector[bot]@users.noreply.github.com"
+          git add src/data collector/changelog
+          git commit -m "chore(data): 自动采集更新 $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "推送成功"
+              exit 0
+            fi
+            echo "推送失败，10 秒后重试（${attempt}/3）"
+            sleep 10
+          done
+          exit 1
+
+      - name: 触发 Cloudflare Pages 构建部署
+        if: steps.changes.outputs.has_changes == 'true'
+        env:
+          DEPLOY_HOOK: ${{ secrets.CF_PAGES_DEPLOY_HOOK }}
+        run: |
+          if [ -n "${DEPLOY_HOOK:-}" ]; then
+            curl -fsS -X POST "$DEPLOY_HOOK"
+            echo "已触发 Cloudflare Pages 部署"
+          else
+            echo "未配置 CF_PAGES_DEPLOY_HOOK；如果已启用 Cloudflare Pages 的 Git 集成，推送后会自动构建"
+          fi
+
+      - name: 保存采集状态
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: collector/state
+          key: aihub-collector-state-${{ github.run_id }}
+
+      - name: 上传采集报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: collector-report-${{ github.run_id }}
+          path: |
+            collector/state/last_report.json
+            collector/state/source_state.json
+            collector/state/pending.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: 输出信息源健康状态
+        if: always()
+        run: python -m collector status

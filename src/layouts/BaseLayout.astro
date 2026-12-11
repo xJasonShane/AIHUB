@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
-import Sidebar from '../components/Sidebar';
+import SiteHeader from '../components/SiteHeader';
+import { ArrowRightIcon } from '../components/Icons';
 import { leaderboard } from '../lib/data';
 
 interface Props {
@@ -14,6 +15,27 @@ const {
 } = Astro.props;
 
 const pathname = Astro.url.pathname;
+
+const footerLinks = [
+  {
+    href: '/timeline.html',
+    index: '01',
+    label: '模型时间线',
+    desc: '按年份归档的模型发布记录',
+  },
+  {
+    href: '/vendors.html',
+    index: '02',
+    label: '厂商目录',
+    desc: '厂商资料、旗下模型与榜单成绩',
+  },
+  {
+    href: '/leaderboard.html',
+    index: '03',
+    label: '模型排行榜',
+    desc: '公开榜单评分、来源与快照日期',
+  },
+];
 ---
 
 <!doctype html>
@@ -34,17 +56,36 @@ const pathname = Astro.url.pathname;
       })();
     </script>
   </head>
-  <body class="min-h-screen bg-bg text-ink">
-    <div class="lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">
-      <Sidebar client:load pathname={pathname} updatedAt={leaderboard.updatedAt} />
-      <div class="flex min-w-0 flex-col">
-        <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-8 lg:px-12 lg:py-12">
-          <slot />
-        </main>
-        <footer class="border-t-2 border-line px-4 py-6 text-xs leading-relaxed text-ink-muted sm:px-8 lg:px-12">
-          AIHUB 第一阶段 MVP · 数据保存在本地 JSON 文件中，页面与数据分离，便于后续扩展。
-        </footer>
+  <body class="flex min-h-screen flex-col bg-bg text-ink">
+    <SiteHeader client:load pathname={pathname} updatedAt={leaderboard.updatedAt} />
+
+    <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-8 sm:py-10">
+      <slot />
+    </main>
+
+    <footer class="mt-16 border-t-[1.5px] border-line bg-surface">
+      <div class="mx-auto w-full max-w-6xl px-4 py-8 sm:px-8">
+        <div class="grid gap-4 sm:grid-cols-3">
+          {
+            footerLinks.map((link) => (
+              <a href={link.href} class="nb-box nb-lift group flex flex-col gap-1.5 p-4">
+                <span class="font-mono text-xs text-ink-faint">{link.index}</span>
+                <span class="text-base font-bold">{link.label}</span>
+                <span class="text-xs leading-relaxed text-ink-muted">{link.desc}</span>
+                <span class="mt-2 inline-flex items-center gap-1 text-xs font-bold group-hover:underline">
+                  进入
+                  <ArrowRightIcon className="h-3.5 w-3.5" />
+                </span>
+              </a>
+            ))
+          }
+        </div>
+        <p class="mt-6 text-xs leading-relaxed text-ink-faint">
+          AIHUB 第一阶段 MVP · 数据保存在本地 JSON 文件中，页面与数据分离，便于后续扩展。数据快照：{
+            leaderboard.updatedAt
+          }。
+        </p>
       </div>
-    </div>
+    </footer>
   </body>
 </html>

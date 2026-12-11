@@ -1,3 +1,15 @@
+export type ModelCategory =
+  | '文本'
+  | '推理'
+  | '编程'
+  | '图像'
+  | '视频'
+  | '语音'
+  | '音频'
+  | '多模态';
+
+export type ReleaseType = '正式发布' | '预览版' | '重大更新' | '开放权重' | 'API 上线';
+
 export interface Vendor {
   slug: string;
   name: string;
@@ -22,6 +34,10 @@ export interface Model {
   specsSource?: string;
   officialUrl: string;
   sourceName: string;
+  series?: string;
+  category?: ModelCategory;
+  releaseType?: ReleaseType;
+  openWeights?: boolean;
 }
 
 export interface TimelineEvent {
@@ -33,6 +49,7 @@ export interface TimelineEvent {
   sourceName: string;
   sourceUrl: string;
   modelSlug?: string;
+  type?: ReleaseType;
 }
 
 export interface LeaderboardEntry {
