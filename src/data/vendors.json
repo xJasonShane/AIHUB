@@ -22,11 +22,11 @@
     "founded": "2021",
     "website": "https://www.anthropic.com",
     "modelsPage": "https://platform.claude.com/docs/en/about-claude/models/overview",
-    "summary": "Claude 系列模型的研发方，2021 年成立。Claude 家族按能力分为 Fable（最高能力）、Opus、Sonnet、Haiku 四档：Fable 面向最复杂的工作，Opus 面向复杂智能体编程与企业场景，Sonnet 兼顾速度与智能，Haiku 面向高吞吐与成本敏感任务。",
+    "summary": "Claude 系列模型的研发方，2021 年成立。2024 年发布 Claude 3.5 Sonnet，2025 年推出混合推理的 Claude 3.7 Sonnet 与 Claude Opus 4.1；Claude 家族按 Fable（最高能力）、Opus、Sonnet、Haiku 四档划分。",
     "highlights": [
+      "2024–2025 年迭代 Claude 3.5 / 3.7 与 Opus 4.1",
       "Fable / Opus / Sonnet / Haiku 四档分层",
-      "2026 年 6 月推出 Claude Fable 5，11 月发布 Fable 5.2",
-      "Claude 5.5 家族于 2026 年 9 月起陆续发布"
+      "2026 年 11 月发布 Claude Fable 5.2"
     ],
     "sourceName": "Anthropic 模型文档",
     "sourceUrl": "https://platform.claude.com/docs/en/about-claude/models/overview"
@@ -35,14 +35,14 @@
     "slug": "google",
     "name": "Google（Google DeepMind）",
     "region": "美国",
-    "founded": "2010",
+    "founded": "1998",
     "website": "https://deepmind.google",
     "modelsPage": "https://ai.google.dev/gemini-api/docs/models",
-    "summary": "Gemini 系列由 Google DeepMind 研发。2025 年 3 月推出思考模型 Gemini 2.5，2026 年进入 Gemini 4 时代：9 月发布 Gemini 4 Argon，10 月推出 Carbon，11 月陆续发布 Hydrogen 与 Neon；3.x 系列则以 Flash / Pro 分层覆盖不同成本与速度需求。",
+    "summary": "Gemini 系列由 Google DeepMind 研发。2024 年发布 Gemini 1.5 Pro 与 Gemini 2.0 Flash，2025 年 3 月推出思考模型 Gemini 2.5；2026 年进入 Gemini 4 时代：9 月 Gemini 4 Argon、10 月 Carbon、11 月 Hydrogen 与 Neon。",
     "highlights": [
+      "Gemini 1.5 / 2.0 / 2.5 奠定长上下文与多模态基础",
       "Gemini 4 系列采用元素命名（Argon / Carbon / Hydrogen / Neon）",
-      "3.x 系列以 Flash 档覆盖高吞吐场景",
-      "Gemini API 文档公开模型目录与更新日志"
+      "3.x 系列以 Flash 档覆盖高吞吐场景"
     ],
     "sourceName": "Gemini API 更新日志",
     "sourceUrl": "https://ai.google.dev/gemini-api/docs/changelog"
@@ -54,7 +54,7 @@
     "founded": "2023",
     "website": "https://www.deepseek.com",
     "modelsPage": "https://api-docs.deepseek.com/quick_start/pricing",
-    "summary": "DeepSeek（深度求索）2023 年成立，2024 年 12 月发布 DeepSeek-V3，2025 年 1 月发布推理模型 DeepSeek-R1。2026 年进入 V4 时代：4 月 API 上线 V4-Pro 与 V4-Flash，9 月发布 V4.1-Flash，10 月更新为 V4.1-Flash-1017。",
+    "summary": "DeepSeek（深度求索）2023 年成立，2024 年 5 月发布 V2、12 月发布 V3，2025 年 1 月发布推理模型 R1。2026 年进入 V4 时代：4 月 API 上线 V4-Pro 与 V4-Flash，9 月发布 V4.1-Flash，10 月更新为 V4.1-Flash-1017。",
     "highlights": [
       "V3 / R1 之后进入 V4 架构家族",
       "单一模型同时支持思考与非思考模式",
@@ -70,7 +70,7 @@
     "founded": "1999",
     "website": "https://qwen.ai",
     "modelsPage": "https://qwen.ai/blog",
-    "summary": "通义千问（Qwen）系列由阿里巴巴研发。2025 年 4 月发布 Qwen3 并开放多个尺寸的模型权重；2026 年 11 月 16 日发布 Qwen4 世代首个模型 Qwen4-Max，总参数达 2.4 万亿，具备原生视觉能力并支持 100 万 token 上下文。",
+    "summary": "通义千问（Qwen）系列由阿里巴巴研发。2024 年 9 月发布 Qwen2.5 并开放多个尺寸权重，2025 年 4 月发布 Qwen3；2026 年 11 月发布 Qwen4 世代首个模型 Qwen4-Max，总参数 2.4 万亿，具备原生视觉能力并支持 100 万 token 上下文。",
     "highlights": [
       "Qwen3 起持续开放模型权重",
       "Qwen4-Max 为 Qwen4 世代首个模型",
@@ -85,12 +85,12 @@
     "region": "美国",
     "founded": "2004",
     "website": "https://ai.meta.com",
-    "modelsPage": "https://ai.meta.com",
-    "summary": "Meta 的 Muse 系列按 Wonder、Ember、Spark 分档，覆盖旗舰、均衡与开放权重场景。Muse Wonder Full 综合榜排名第 11（50 分），Muse Spark 1.3 在编程榜得分 84.4，Muse Ember 1.1 在推理榜得分 90.6。",
+    "modelsPage": "https://ai.meta.com/llama/",
+    "summary": "Meta 的模型覆盖两条线：Llama 系列以开放权重推动社区生态，2023 年发布 Llama 2，2024 年推出 Llama 3 / 3.1，2025 年发布 Llama 4；2026 年推出 Muse 系列，按 Wonder、Ember、Spark 分档覆盖旗舰、均衡与开放权重场景，Muse Wonder Full 综合榜排名第 11（50 分）。",
     "highlights": [
+      "Llama 2 / 3.1 / 4 持续开放权重",
       "Muse 家族含 Wonder / Ember / Spark 等档位",
-      "Muse Wonder Full 综合榜第 11 名（50 分）",
-      "Muse Ember 1.1 推理榜 90.6 分"
+      "Muse Wonder Full 综合榜第 11 名（50 分）"
     ],
     "sourceName": "Meta AI 官网",
     "sourceUrl": "https://ai.meta.com"
@@ -102,11 +102,11 @@
     "founded": "2023",
     "website": "https://x.ai",
     "modelsPage": "https://docs.x.ai/docs/models",
-    "summary": "Grok 系列模型的研发方，2023 年成立。Grok 4.6 在推理榜得分 91.2，Grok 4.7 综合榜得分 35，两张榜单均有收录，编程榜得分在 73–77 区间。",
+    "summary": "Grok 系列模型的研发方，2023 年成立。2024 年开源 Grok-1，随后迭代 Grok 3 与 Grok 4；2026 年 Grok 4.6 推理榜得分 91.2，Grok 4.7 综合榜得分 35。",
     "highlights": [
+      "Grok-1 以开放权重发布",
       "Grok 4.6 推理榜 91.2 分",
-      "Grok 4.7 综合榜 35 分",
-      "编程、推理与综合榜均有收录"
+      "Grok 4.7 综合榜 35 分"
     ],
     "sourceName": "xAI 模型文档",
     "sourceUrl": "https://docs.x.ai/docs/models"
@@ -118,11 +118,11 @@
     "founded": "2023",
     "website": "https://www.moonshot.cn",
     "modelsPage": "https://platform.moonshot.cn/docs",
-    "summary": "Kimi 系列模型的研发方（月之暗面），2023 年成立。Kimi K3.1 Pro 综合榜得分 47，推理榜 91.1、数学榜 54.3；Kimi K3 在推理榜得分 90.7。",
+    "summary": "Kimi 系列模型的研发方（月之暗面），2023 年成立。2025 年发布多模态推理模型 Kimi K1.5 与开放权重模型 Kimi K2；2026 年 Kimi K3.1 Pro 综合榜 47、推理榜 91.1、数学榜 54.3。",
     "highlights": [
-      "Kimi K3.1 Pro 综合榜 47 分",
-      "Kimi K3.1 Pro 推理榜 91.1 分",
-      "Kimi K3.1 Pro 数学榜 54.3 分"
+      "Kimi K1.5 强化长上下文推理",
+      "Kimi K2 开放权重发布",
+      "Kimi K3.1 Pro 综合榜 47 分"
     ],
     "sourceName": "月之暗面开放平台文档",
     "sourceUrl": "https://platform.moonshot.cn/docs"
@@ -134,11 +134,11 @@
     "founded": "2021",
     "website": "https://www.minimax.io",
     "modelsPage": "https://www.minimax.io/platform",
-    "summary": "MiniMax 系列模型的研发方，2021 年成立。MiniMax-M4 综合榜得分 47，编程榜 79.3（开放权重）、推理榜 85.8；MiniMax-M3.1-Flash 定位高效场景。",
+    "summary": "MiniMax 系列模型的研发方，2021 年成立。2025 年发布 MiniMax-01 与开源推理模型 MiniMax-M1；2026 年 MiniMax-M4 综合榜 47，编程榜 79.3、推理榜 85.8。",
     "highlights": [
-      "MiniMax-M4 综合榜 47 分",
-      "MiniMax-M4 编程榜 79.3 分（开放权重）",
-      "M3.1-Flash 面向高吞吐场景"
+      "MiniMax-01 支持超长上下文",
+      "MiniMax-M1 开源推理模型",
+      "MiniMax-M4 综合榜 47 分"
     ],
     "sourceName": "MiniMax 官网",
     "sourceUrl": "https://www.minimax.io"
@@ -150,11 +150,11 @@
     "founded": "2023",
     "website": "https://mistral.ai",
     "modelsPage": "https://docs.mistral.ai/getting-started/models/models_overview",
-    "summary": "Mistral Large 系列研发方，2023 年成立，部分模型开放权重。Mistral Large 4 综合榜得分 26，编程榜 79.4（开放权重）、推理榜 85.2。",
+    "summary": "Mistral AI 2023 年成立，以开放权重模型起家：2023 年发布 Mistral 7B 与 Mixtral 8x7B，2024 年推出 Mistral Large 2；2026 年 Mistral Large 4 综合榜 26，编程榜 79.4、推理榜 85.2。",
     "highlights": [
-      "Mistral Large 4 编程榜 79.4 分",
-      "编程榜标注为开放权重",
-      "Mistral Large 4 推理榜 85.2 分"
+      "Mistral 7B / Mixtral 8x7B 开放权重",
+      "Mistral Large 2 强化编码与多语言",
+      "Mistral Large 4 综合榜 26 分"
     ],
     "sourceName": "Mistral AI 模型文档",
     "sourceUrl": "https://docs.mistral.ai/getting-started/models/models_overview"
@@ -166,10 +166,10 @@
     "founded": "2019",
     "website": "https://z.ai",
     "modelsPage": "https://docs.z.ai/guides/llm/glm-5",
-    "summary": "GLM 系列模型的研发方（智谱），2019 年成立。GLM-5.4 综合榜得分 42、推理榜 85.2；GLM-5.3-Flash 面向低成本高吞吐场景。",
+    "summary": "GLM 系列模型的研发方（智谱），2019 年成立。2025 年发布开放权重模型 GLM-4.5 与 GLM-4.6；2026 年 GLM-5.4 综合榜 42、推理榜 85.2，GLM-5.3-Flash 面向低成本高吞吐场景。",
     "highlights": [
+      "GLM-4.5 / 4.6 开放权重",
       "GLM-5.4 综合榜 42 分",
-      "GLM-5.4 推理榜 85.2 分",
       "GLM-5.3-Flash 面向低成本场景"
     ],
     "sourceName": "Z.ai 开发者文档",
@@ -182,10 +182,10 @@
     "founded": "1994",
     "website": "https://aws.amazon.com/ai",
     "modelsPage": "https://docs.aws.amazon.com/bedrock",
-    "summary": "Ergo 系列模型的研发方。Ergo 1.0 综合榜得分 38，编程榜 84.4（开放权重）、推理榜 87.7。",
+    "summary": "Amazon（AWS）的模型包括 2024 年发布的 Nova 系列与 2026 年进入榜单的 Ergo；Ergo 1.0 综合榜 38，编程榜 84.4（开放权重）、推理榜 87.7。",
     "highlights": [
+      "Nova 系列覆盖多模态与企业任务",
       "Ergo 1.0 编程榜 84.4 分",
-      "Ergo 1.0 编程榜标注开放权重",
       "Ergo 1.0 推理榜 87.7 分"
     ],
     "sourceName": "AWS AI 官网",
@@ -198,11 +198,11 @@
     "founded": "2000",
     "website": "https://ernie.baidu.com",
     "modelsPage": "https://cloud.baidu.com/product/wenxinworkshop",
-    "summary": "ERNIE 5.5 Flash Preview 以预览版形式进入综合榜，得分 31；模型详情页已收录，发布记录待补充。",
+    "summary": "文心（ERNIE）系列研发方，2000 年成立。2023 年发布 ERNIE 4.0，2025 年推出 ERNIE 4.5 与推理模型 X1；2026 年 ERNIE 5.5 Flash Preview 以预览版进入综合榜，得分 31。",
     "highlights": [
-      "ERNIE 5.5 Flash Preview 综合榜 31 分",
-      "以 Preview 预览版形式进入榜单",
-      "暂无已整理的发布记录"
+      "ERNIE 4.0 于 2023 年发布",
+      "ERNIE 4.5 与 X1 于 2025 年发布",
+      "ERNIE 5.5 Flash Preview 综合榜 31 分"
     ],
     "sourceName": "文心大模型官网",
     "sourceUrl": "https://ernie.baidu.com"
@@ -214,11 +214,11 @@
     "founded": "1998",
     "website": "https://hunyuan.tencent.com",
     "modelsPage": "https://cloud.tencent.com/product/hunyuan",
-    "summary": "Tencent Hy4 综合榜得分 35；模型详情页已收录，发布记录待补充。",
+    "summary": "腾讯混元（Hunyuan）系列研发方，1998 年成立。2024 年开源 389B 参数的 Hunyuan-Large；2026 年 Tencent Hy4 综合榜得分 35。",
     "highlights": [
+      "Hunyuan-Large 389B 开放权重",
       "Tencent Hy4 综合榜 35 分",
-      "综合榜收录 1 个模型",
-      "暂无已整理的发布记录"
+      "混元系列持续迭代"
     ],
     "sourceName": "腾讯混元官网",
     "sourceUrl": "https://hunyuan.tencent.com"
@@ -230,10 +230,10 @@
     "founded": "2010",
     "website": "https://github.com/XiaomiMiMo",
     "modelsPage": "https://github.com/XiaomiMiMo",
-    "summary": "MiMo 系列模型的研发方，2010 年成立。MiMo-V2.6-Pro 综合榜得分 30、推理榜 79.6；MiMo-V2.6-Flash 综合榜 27。",
+    "summary": "小米 MiMo 系列模型的研发方，2010 年成立。2025 年开源 MiMo-7B 推理模型；2026 年 MiMo-V2.6-Pro 综合榜 30、推理榜 79.6，MiMo-V2.6-Flash 综合榜 27。",
     "highlights": [
+      "MiMo-7B 开放权重",
       "MiMo-V2.6-Pro 综合榜 30 分",
-      "MiMo-V2.6-Pro 推理榜 79.6 分",
       "MiMo-V2.6-Flash 覆盖高效场景"
     ],
     "sourceName": "小米 MiMo 开源仓库",
@@ -246,11 +246,11 @@
     "founded": "2023",
     "website": "https://www.stepfun.com",
     "modelsPage": "https://platform.stepfun.com/docs",
-    "summary": "Step 5 综合榜得分 40；模型详情页已收录，发布记录待补充。",
+    "summary": "阶跃星辰（StepFun）2023 年成立，Step 系列模型研发方。2025 年开源多模态推理模型 Step-3；2026 年 Step 5 综合榜得分 40。",
     "highlights": [
+      "Step-3 开放权重多模态模型",
       "Step 5 综合榜 40 分",
-      "综合榜收录 1 个模型",
-      "暂无已整理的发布记录"
+      "持续迭代 Step 系列"
     ],
     "sourceName": "阶跃星辰官网",
     "sourceUrl": "https://www.stepfun.com"
@@ -262,7 +262,7 @@
     "founded": "2025",
     "website": "https://thinkingmachines.ai",
     "modelsPage": "https://thinkingmachines.ai",
-    "summary": "Thinking Machines Lab 2025 年成立，Inkling 系列研发方。Inkling 2 Small 综合榜得分 31，编程榜 78.9（开放权重）、推理榜 87.1。",
+    "summary": "Thinking Machines Lab 2025 年成立，Inkling 系列研发方。2026 年 10 月发布 Inkling 2 Small：综合榜得分 31，编程榜 78.9（开放权重）、推理榜 87.1。",
     "highlights": [
       "Inkling 2 Small 综合榜 31 分",
       "Inkling 2 Small 编程榜 78.9 分",
@@ -374,11 +374,11 @@
     "founded": "2023",
     "website": "https://www.baichuan-ai.com/",
     "modelsPage": "https://www.baichuan-ai.com/home",
-    "summary": "百川智能成立于 2023 年，模型覆盖医疗增强的 Baichuan-M 系列与通用的 Baichuan4 系列，模型权重在 GitHub 与 Hugging Face 的 baichuan-inc 组织下开源。",
+    "summary": "百川智能成立于 2023 年，模型覆盖医疗增强的 Baichuan-M 系列与通用的 Baichuan4 系列；2023 年开源 Baichuan2-13B，2025 年发布 Baichuan4 与 Baichuan-M2。",
     "highlights": [
-      "开源医疗增强模型包括 Baichuan-M3、Baichuan-M2 与 Baichuan-M1",
-      "通用线提供 Baichuan4-Turbo、Baichuan4-Air、Baichuan4 等企业场景模型",
-      "官方模型页与开放平台文档提供模型列表与接口说明"
+      "Baichuan2-13B 开放权重",
+      "Baichuan4 / Baichuan4-Turbo 面向企业",
+      "Baichuan-M2 医疗增强开源"
     ],
     "sourceName": "百川智能官网",
     "sourceUrl": "https://www.baichuan-ai.com/home"

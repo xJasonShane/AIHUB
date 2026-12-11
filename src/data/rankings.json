@@ -100,17 +100,6 @@
       "sourceUrl": "https://artificialanalysis.ai/text-to-video/arena",
       "snapshotDate": "2026-12-11",
       "note": "由匿名两两对比投票生成的 Elo 排名，覆盖文本或图像生成视频。生成时长、分辨率与音频支持不同，分数不可完全横向比较。"
-    },
-    {
-      "id": "chinese",
-      "name": "中文能力",
-      "metric": "暂无可靠数据",
-      "unit": "",
-      "available": false,
-      "sourceName": "",
-      "sourceUrl": "",
-      "snapshotDate": "2026-12-11",
-      "note": "目前没有找到可核验、口径统一的跨厂商中文能力公开榜单。为避免误导，AIHUB 暂不收录该分类的评分；如后续出现可靠来源，将在此补充。"
     }
   ]
 }

@@ -18,7 +18,9 @@
     },
     "specsSource": "https://developers.openai.com/api/docs/models",
     "officialUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
-    "sourceName": "OpenAI 官方发布文章"
+    "sourceName": "OpenAI 官方发布文章",
+    "category": "文本",
+    "series": "GPT-6.2"
   },
   {
     "slug": "gpt-6-2-sol",
@@ -39,7 +41,9 @@
     },
     "specsSource": "https://developers.openai.com/api/docs/models",
     "officialUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
-    "sourceName": "OpenAI 官方发布文章"
+    "sourceName": "OpenAI 官方发布文章",
+    "category": "文本",
+    "series": "GPT-6.2"
   },
   {
     "slug": "gpt-6-1-terra",
@@ -60,7 +64,9 @@
     },
     "specsSource": "https://developers.openai.com/api/docs/models",
     "officialUrl": "https://openai.com/index/introducing-gpt-6-1-terra/",
-    "sourceName": "OpenAI 官方发布文章"
+    "sourceName": "OpenAI 官方发布文章",
+    "category": "文本",
+    "series": "GPT-6.1"
   },
   {
     "slug": "gpt-6-1-sol",
@@ -74,7 +80,9 @@
       "发布于 GPT-6 Sol 与 Luna 之后一周"
     ],
     "officialUrl": "https://openai.com/index/introducing-gpt-6-1-sol/",
-    "sourceName": "OpenAI 官方发布文章"
+    "sourceName": "OpenAI 官方发布文章",
+    "category": "文本",
+    "series": "GPT-6.1"
   },
   {
     "slug": "gpt-6-astra",
@@ -88,7 +96,9 @@
       "后续被 GPT-6.2 Astra 取代旗舰位置"
     ],
     "officialUrl": "https://openai.com/index/gpt-6-astra/",
-    "sourceName": "OpenAI 官方发布文章"
+    "sourceName": "OpenAI 官方发布文章",
+    "category": "文本",
+    "series": "GPT-6"
   },
   {
     "slug": "gpt-6-sol",
@@ -102,7 +112,9 @@
       "2026 年 10 月 7 日起随 GPT-6 在 ChatGPT 全球推出"
     ],
     "officialUrl": "https://openai.com/index/introducing-gpt-6-sol-and-luna/",
-    "sourceName": "OpenAI 官方发布文章"
+    "sourceName": "OpenAI 官方发布文章",
+    "category": "文本",
+    "series": "GPT-6"
   },
   {
     "slug": "gpt-6-luna",
@@ -123,7 +135,9 @@
     },
     "specsSource": "https://developers.openai.com/api/docs/models",
     "officialUrl": "https://openai.com/index/introducing-gpt-6-sol-and-luna/",
-    "sourceName": "OpenAI 官方发布文章"
+    "sourceName": "OpenAI 官方发布文章",
+    "category": "文本",
+    "series": "GPT-6"
   },
   {
     "slug": "gpt-5-6",
@@ -137,7 +151,9 @@
       "面向复杂编码、研究、科学与计算机使用任务"
     ],
     "officialUrl": "https://openai.com/index/gpt-5-6/",
-    "sourceName": "OpenAI 官方发布文章"
+    "sourceName": "OpenAI 官方发布文章",
+    "category": "文本",
+    "series": "GPT-5.6"
   },
   {
     "slug": "gpt-5-5",
@@ -151,7 +167,9 @@
       "2026 年 10 月 14 日从 ChatGPT、Work 与 Codex 中退役"
     ],
     "officialUrl": "https://openai.com/index/introducing-gpt-5-5/",
-    "sourceName": "OpenAI 官方发布文章"
+    "sourceName": "OpenAI 官方发布文章",
+    "category": "文本",
+    "series": "GPT-5.5"
   },
   {
     "slug": "gpt-5-4",
@@ -165,7 +183,9 @@
       "改进深度网页研究与长上下文管理"
     ],
     "officialUrl": "https://openai.com/index/introducing-gpt-5-4/",
-    "sourceName": "OpenAI 官方发布文章"
+    "sourceName": "OpenAI 官方发布文章",
+    "category": "文本",
+    "series": "GPT-5.4"
   },
   {
     "slug": "gpt-5-3-codex",
@@ -179,7 +199,9 @@
       "编码能力被后续 GPT-5.4 吸收"
     ],
     "officialUrl": "https://openai.com/index/introducing-gpt-5-3-codex/",
-    "sourceName": "OpenAI 模型发布说明"
+    "sourceName": "OpenAI 模型发布说明",
+    "category": "编程",
+    "series": "GPT-5.3"
   },
   {
     "slug": "gpt-5-2",
@@ -193,7 +215,9 @@
       "在 GPQA Diamond 等科学基准上取得当时的高分"
     ],
     "officialUrl": "https://openai.com/index/introducing-gpt-5-2/",
-    "sourceName": "OpenAI 官方发布文章"
+    "sourceName": "OpenAI 官方发布文章",
+    "category": "文本",
+    "series": "GPT-5.2"
   },
   {
     "slug": "gpt-5-1",
@@ -207,7 +231,9 @@
       "新增更直观的对话风格控制"
     ],
     "officialUrl": "https://openai.com/index/gpt-5-1/",
-    "sourceName": "OpenAI 官方发布文章"
+    "sourceName": "OpenAI 官方发布文章",
+    "category": "文本",
+    "series": "GPT-5.1"
   },
   {
     "slug": "gpt-5",
@@ -221,7 +247,9 @@
       "后续衍生出 5.1 至 5.6 等多个迭代版本"
     ],
     "officialUrl": "https://openai.com/index/introducing-gpt-5/",
-    "sourceName": "OpenAI 官方发布文章"
+    "sourceName": "OpenAI 官方发布文章",
+    "category": "文本",
+    "series": "GPT-5"
   },
   {
     "slug": "o3",
@@ -235,7 +263,9 @@
       "2026 年 8 月 26 日从 ChatGPT 中退役"
     ],
     "officialUrl": "https://openai.com/index/introducing-o3-and-o4-mini/",
-    "sourceName": "OpenAI 官方发布文章"
+    "sourceName": "OpenAI 官方发布文章",
+    "category": "推理",
+    "series": "o3"
   },
   {
     "slug": "o4-mini",
@@ -249,7 +279,9 @@
       "2026 年 2 月 13 日从 ChatGPT 中退役"
     ],
     "officialUrl": "https://openai.com/index/introducing-o3-and-o4-mini/",
-    "sourceName": "OpenAI 官方发布文章"
+    "sourceName": "OpenAI 官方发布文章",
+    "category": "推理",
+    "series": "o4"
   },
   {
     "slug": "gpt-4-1",
@@ -263,7 +295,9 @@
       "2026 年 2 月 13 日从 ChatGPT 中退役"
     ],
     "officialUrl": "https://openai.com/index/gpt-4-1/",
-    "sourceName": "OpenAI 官方发布文章"
+    "sourceName": "OpenAI 官方发布文章",
+    "category": "多模态",
+    "series": "GPT-4"
   },
   {
     "slug": "o3-mini",
@@ -277,7 +311,9 @@
       "2024 年 12 月先行预览，2025 年 1 月正式发布"
     ],
     "officialUrl": "https://openai.com/index/openai-o3-mini/",
-    "sourceName": "OpenAI 官方发布文章"
+    "sourceName": "OpenAI 官方发布文章",
+    "category": "推理",
+    "series": "o3"
   },
   {
     "slug": "gpt-4-5",
@@ -291,7 +327,9 @@
       "2026 年 6 月 27 日从 ChatGPT 中退役"
     ],
     "officialUrl": "https://openai.com/index/introducing-gpt-4-5/",
-    "sourceName": "OpenAI 官方发布文章"
+    "sourceName": "OpenAI 官方发布文章",
+    "category": "多模态",
+    "series": "GPT-4"
   },
   {
     "slug": "o1",
@@ -305,7 +343,9 @@
       "后续以 o1-2024-12-17 快照进入 API"
     ],
     "officialUrl": "https://openai.com/index/introducing-chatgpt-pro/",
-    "sourceName": "OpenAI 官方发布文章"
+    "sourceName": "OpenAI 官方发布文章",
+    "category": "推理",
+    "series": "o1"
   },
   {
     "slug": "o1-preview",
@@ -319,7 +359,9 @@
       "开启 OpenAI 的推理模型系列"
     ],
     "officialUrl": "https://openai.com/index/introducing-openai-o1-preview/",
-    "sourceName": "OpenAI 官方发布文章"
+    "sourceName": "OpenAI 官方发布文章",
+    "category": "推理",
+    "series": "o1"
   },
   {
     "slug": "gpt-4o",
@@ -333,7 +375,9 @@
       "2026 年 2 月 13 日从 ChatGPT 中退役"
     ],
     "officialUrl": "https://openai.com/index/hello-gpt-4o/",
-    "sourceName": "OpenAI 官方发布文章"
+    "sourceName": "OpenAI 官方发布文章",
+    "category": "多模态",
+    "series": "GPT-4o"
   },
   {
     "slug": "gpt-4o-mini",
@@ -353,7 +397,9 @@
     },
     "specsSource": "https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/",
     "officialUrl": "https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/",
-    "sourceName": "OpenAI 官方发布文章"
+    "sourceName": "OpenAI 官方发布文章",
+    "category": "多模态",
+    "series": "GPT-4o"
   },
   {
     "slug": "gpt-4-turbo",
@@ -367,7 +413,9 @@
       "同期推出 Assistants API 与 GPT-4 Turbo with Vision"
     ],
     "officialUrl": "https://openai.com/index/new-models-and-developer-products-announced-at-devday/",
-    "sourceName": "OpenAI 官方发布文章"
+    "sourceName": "OpenAI 官方发布文章",
+    "category": "多模态",
+    "series": "GPT-4"
   },
   {
     "slug": "gpt-4",
@@ -381,7 +429,9 @@
       "推动 ChatGPT Plus 与 API 能力升级"
     ],
     "officialUrl": "https://openai.com/index/gpt-4-research/",
-    "sourceName": "OpenAI 官方发布文章"
+    "sourceName": "OpenAI 官方发布文章",
+    "category": "多模态",
+    "series": "GPT-4"
   },
   {
     "slug": "gpt-3-5-turbo",
@@ -395,7 +445,9 @@
       "为后续 Chat Completions 接口奠定基础"
     ],
     "officialUrl": "https://openai.com/index/introducing-chatgpt-and-whisper-apis/",
-    "sourceName": "OpenAI 官方发布文章"
+    "sourceName": "OpenAI 官方发布文章",
+    "category": "文本",
+    "series": "GPT-3.5"
   },
   {
     "slug": "chatgpt",
@@ -409,7 +461,9 @@
       "开启了后续 GPT-3.5 / GPT-4 API 的商业化路径"
     ],
     "officialUrl": "https://openai.com/index/chatgpt/",
-    "sourceName": "OpenAI 官方发布文章"
+    "sourceName": "OpenAI 官方发布文章",
+    "category": "文本",
+    "series": "GPT-3.5"
   },
   {
     "slug": "gpt-3",
@@ -423,7 +477,9 @@
       "奠定了 GPT 系列扩展路线的基础"
     ],
     "officialUrl": "https://openai.com/index/language-models-are-few-shot-learners/",
-    "sourceName": "OpenAI 官方研究文章"
+    "sourceName": "OpenAI 官方研究文章",
+    "category": "文本",
+    "series": "GPT-3"
   },
   {
     "slug": "gpt-2",
@@ -437,7 +493,9 @@
       "首次展示大规模无监督多任务学习潜力"
     ],
     "officialUrl": "https://openai.com/index/better-language-models/",
-    "sourceName": "OpenAI 官方研究文章"
+    "sourceName": "OpenAI 官方研究文章",
+    "category": "文本",
+    "series": "GPT-2"
   },
   {
     "slug": "gpt-1",
@@ -451,7 +509,9 @@
       "奠定了后续 GPT 系列的技术路线"
     ],
     "officialUrl": "https://openai.com/index/language-unsupervised/",
-    "sourceName": "OpenAI 官方研究文章"
+    "sourceName": "OpenAI 官方研究文章",
+    "category": "文本",
+    "series": "GPT"
   },
   {
     "slug": "claude-fable-5-2",
@@ -465,7 +525,9 @@
       "面向最复杂、最具挑战性的技术工作"
     ],
     "officialUrl": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
-    "sourceName": "Anthropic 官方发布文章"
+    "sourceName": "Anthropic 官方发布文章",
+    "category": "推理",
+    "series": "Claude Fable"
   },
   {
     "slug": "claude-opus-5-5",
@@ -479,7 +541,9 @@
       "在自动化行为审计中取得 Anthropic 当时最好成绩"
     ],
     "officialUrl": "https://www.anthropic.com/claude-opus-5-5",
-    "sourceName": "Anthropic 官方发布文章"
+    "sourceName": "Anthropic 官方发布文章",
+    "category": "推理",
+    "series": "Claude Opus"
   },
   {
     "slug": "claude-sonnet-5-5",
@@ -493,7 +557,9 @@
       "擅长修复缺陷与制作文档、幻灯片和电子表格"
     ],
     "officialUrl": "https://www.anthropic.com/claude-sonnet-5-5",
-    "sourceName": "Anthropic 官方发布文章"
+    "sourceName": "Anthropic 官方发布文章",
+    "category": "文本",
+    "series": "Claude Sonnet"
   },
   {
     "slug": "claude-haiku-5-5",
@@ -507,7 +573,9 @@
       "可作为 Opus 5.5 与 Sonnet 5.5 的子智能体"
     ],
     "officialUrl": "https://www.anthropic.com/claude-haiku-5-5",
-    "sourceName": "Anthropic 官方发布文章"
+    "sourceName": "Anthropic 官方发布文章",
+    "category": "文本",
+    "series": "Claude Haiku"
   },
   {
     "slug": "claude-opus-5",
@@ -528,7 +596,9 @@
     },
     "specsSource": "https://platform.claude.com/docs/en/about-claude/models/overview",
     "officialUrl": "https://www.anthropic.com/news/claude-opus-5",
-    "sourceName": "Anthropic 模型文档"
+    "sourceName": "Anthropic 模型文档",
+    "category": "推理",
+    "series": "Claude Opus"
   },
   {
     "slug": "claude-sonnet-5",
@@ -549,7 +619,9 @@
     },
     "specsSource": "https://platform.claude.com/docs/en/about-claude/models/overview",
     "officialUrl": "https://www.anthropic.com/news/claude-sonnet-5",
-    "sourceName": "Anthropic 模型文档"
+    "sourceName": "Anthropic 模型文档",
+    "category": "文本",
+    "series": "Claude Sonnet"
   },
   {
     "slug": "claude-fable-5",
@@ -570,7 +642,9 @@
     },
     "specsSource": "https://platform.claude.com/docs/en/about-claude/models/overview",
     "officialUrl": "https://www.anthropic.com/news/claude-fable-5-mythos-5",
-    "sourceName": "Anthropic 模型文档"
+    "sourceName": "Anthropic 模型文档",
+    "category": "推理",
+    "series": "Claude Fable"
   },
   {
     "slug": "claude-opus-4-7",
@@ -584,7 +658,9 @@
       "使用新的分词器"
     ],
     "officialUrl": "https://docs.claude.com/en/release-notes/overview",
-    "sourceName": "Anthropic 平台发布说明"
+    "sourceName": "Anthropic 平台发布说明",
+    "category": "推理",
+    "series": "Claude Opus"
   },
   {
     "slug": "claude-sonnet-4-6",
@@ -598,7 +674,9 @@
       "3 月起 100 万 token 上下文正式可用"
     ],
     "officialUrl": "https://docs.claude.com/en/release-notes/overview",
-    "sourceName": "Anthropic 平台发布说明"
+    "sourceName": "Anthropic 平台发布说明",
+    "category": "文本",
+    "series": "Claude Sonnet"
   },
   {
     "slug": "claude-opus-4-6",
@@ -612,7 +690,9 @@
       "不再支持预填充助手消息"
     ],
     "officialUrl": "https://docs.claude.com/en/release-notes/overview",
-    "sourceName": "Anthropic 平台发布说明"
+    "sourceName": "Anthropic 平台发布说明",
+    "category": "推理",
+    "series": "Claude Opus"
   },
   {
     "slug": "claude-opus-4-5",
@@ -626,7 +706,9 @@
       "引入 effort 参数（公测）"
     ],
     "officialUrl": "https://docs.claude.com/en/release-notes/overview",
-    "sourceName": "Anthropic 平台发布说明"
+    "sourceName": "Anthropic 平台发布说明",
+    "category": "推理",
+    "series": "Claude Opus"
   },
   {
     "slug": "claude-haiku-4-5",
@@ -646,7 +728,9 @@
     },
     "specsSource": "https://platform.claude.com/docs/en/about-claude/models/overview",
     "officialUrl": "https://docs.claude.com/en/release-notes/overview",
-    "sourceName": "Anthropic 平台发布说明"
+    "sourceName": "Anthropic 平台发布说明",
+    "category": "文本",
+    "series": "Claude Haiku"
   },
   {
     "slug": "claude-sonnet-4-5",
@@ -660,7 +744,9 @@
       "2026 年 4 月 30 日起不再支持 100 万 token 上下文 beta"
     ],
     "officialUrl": "https://docs.claude.com/en/release-notes/overview",
-    "sourceName": "Anthropic 平台发布说明"
+    "sourceName": "Anthropic 平台发布说明",
+    "category": "文本",
+    "series": "Claude Sonnet"
   },
   {
     "slug": "claude-4",
@@ -674,7 +760,9 @@
       "支持带工具使用的扩展思考（beta）"
     ],
     "officialUrl": "https://www.anthropic.com/news/claude-4",
-    "sourceName": "Anthropic 官方发布文章"
+    "sourceName": "Anthropic 官方发布文章",
+    "category": "文本",
+    "series": "Claude 4"
   },
   {
     "slug": "claude-3",
@@ -688,7 +776,9 @@
       "Claude API 在 159 个国家正式可用"
     ],
     "officialUrl": "https://www.anthropic.com/news/claude-3-family",
-    "sourceName": "Anthropic 官方发布文章"
+    "sourceName": "Anthropic 官方发布文章",
+    "category": "文本",
+    "series": "Claude 3"
   },
   {
     "slug": "gemini-4-neon",
@@ -702,7 +792,9 @@
       "面向复杂软件工程、知识工作与科学工作流"
     ],
     "officialUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
-    "sourceName": "Google 官方博客"
+    "sourceName": "Google 官方博客",
+    "category": "多模态",
+    "series": "Gemini 4"
   },
   {
     "slug": "gemini-4-hydrogen",
@@ -716,7 +808,9 @@
       "发布当日即面向所有用户开放"
     ],
     "officialUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
-    "sourceName": "Google 官方博客"
+    "sourceName": "Google 官方博客",
+    "category": "多模态",
+    "series": "Gemini 4"
   },
   {
     "slug": "gemini-4-carbon",
@@ -730,7 +824,9 @@
       "采取分阶段发布并接受发布前测试"
     ],
     "officialUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
-    "sourceName": "Google 官方博客"
+    "sourceName": "Google 官方博客",
+    "category": "多模态",
+    "series": "Gemini 4"
   },
   {
     "slug": "gemini-4-argon",
@@ -748,7 +844,9 @@
     },
     "specsSource": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/",
     "officialUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/",
-    "sourceName": "Google 官方博客"
+    "sourceName": "Google 官方博客",
+    "category": "多模态",
+    "series": "Gemini 4"
   },
   {
     "slug": "gemini-3-8-flash",
@@ -762,7 +860,9 @@
       "面向高吞吐的智能体与企业场景"
     ],
     "officialUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
-    "sourceName": "Gemini API 更新日志"
+    "sourceName": "Gemini API 更新日志",
+    "category": "多模态",
+    "series": "Gemini 3.8"
   },
   {
     "slug": "gemini-3-7-flash",
@@ -776,7 +876,9 @@
       "曾支持智能体式视频理解"
     ],
     "officialUrl": "https://ai.google.dev/gemini-api/docs/changelog",
-    "sourceName": "Gemini API 更新日志"
+    "sourceName": "Gemini API 更新日志",
+    "category": "多模态",
+    "series": "Gemini 3.7"
   },
   {
     "slug": "gemini-3-6-flash",
@@ -790,7 +892,9 @@
       "同期弃用 temperature、top_p、top_k 等采样参数"
     ],
     "officialUrl": "https://ai.google.dev/gemini-api/docs/changelog",
-    "sourceName": "Gemini API 更新日志"
+    "sourceName": "Gemini API 更新日志",
+    "category": "多模态",
+    "series": "Gemini 3.6"
   },
   {
     "slug": "gemini-3-1-pro",
@@ -804,7 +908,9 @@
       "后续被 Gemini 4 系列取代"
     ],
     "officialUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/",
-    "sourceName": "Google 官方博客"
+    "sourceName": "Google 官方博客",
+    "category": "多模态",
+    "series": "Gemini 3.1"
   },
   {
     "slug": "gemini-2-5-pro",
@@ -818,7 +924,9 @@
       "在 SWE-Bench Verified 上取得 63.8% 的成绩"
     ],
     "officialUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-model-thinking-updates-march-2025/",
-    "sourceName": "Google 官方博客"
+    "sourceName": "Google 官方博客",
+    "category": "多模态",
+    "series": "Gemini 2.5"
   },
   {
     "slug": "deepseek-v4-1-flash-1017",
@@ -832,7 +940,11 @@
       "API 调用方式与价格不变，模型名仍为 deepseek-flash"
     ],
     "officialUrl": "https://api-docs.deepseek.com/updates",
-    "sourceName": "DeepSeek API 更新日志"
+    "sourceName": "DeepSeek API 更新日志",
+    "category": "多模态",
+    "series": "DeepSeek V4.1",
+    "openWeights": true,
+    "releaseType": "开放权重"
   },
   {
     "slug": "deepseek-v4-1-flash",
@@ -852,7 +964,9 @@
     },
     "specsSource": "https://api-docs.deepseek.com/quick_start/pricing",
     "officialUrl": "https://api-docs.deepseek.com/news/news260910",
-    "sourceName": "DeepSeek 官方发布文档"
+    "sourceName": "DeepSeek 官方发布文档",
+    "category": "多模态",
+    "series": "DeepSeek V4.1"
   },
   {
     "slug": "deepseek-v4-pro",
@@ -872,7 +986,9 @@
     },
     "specsSource": "https://api-docs.deepseek.com/quick_start/pricing",
     "officialUrl": "https://api-docs.deepseek.com/news/news260813",
-    "sourceName": "DeepSeek 官方发布文档"
+    "sourceName": "DeepSeek 官方发布文档",
+    "category": "文本",
+    "series": "DeepSeek V4"
   },
   {
     "slug": "deepseek-v4-flash",
@@ -886,7 +1002,9 @@
       "原生支持 Responses API 并适配 Codex"
     ],
     "officialUrl": "https://api-docs.deepseek.com/updates",
-    "sourceName": "DeepSeek API 更新日志"
+    "sourceName": "DeepSeek API 更新日志",
+    "category": "文本",
+    "series": "DeepSeek V4"
   },
   {
     "slug": "deepseek-v4",
@@ -900,7 +1018,9 @@
       "后续分别发布 V4-Pro 正式版与 V4-Flash 正式版"
     ],
     "officialUrl": "https://api-docs.deepseek.com/news/news260424",
-    "sourceName": "DeepSeek 官方发布文档"
+    "sourceName": "DeepSeek 官方发布文档",
+    "category": "文本",
+    "series": "DeepSeek V4"
   },
   {
     "slug": "deepseek-v3-2",
@@ -914,7 +1034,9 @@
       "为 V4 世代前的最后一个 V3 系列版本"
     ],
     "officialUrl": "https://api-docs.deepseek.com/news/news251201",
-    "sourceName": "DeepSeek 官方发布文档"
+    "sourceName": "DeepSeek 官方发布文档",
+    "category": "文本",
+    "series": "DeepSeek V3.2"
   },
   {
     "slug": "deepseek-v3-1",
@@ -928,7 +1050,9 @@
       "工具使用与智能体任务显著改进"
     ],
     "officialUrl": "https://api-docs.deepseek.com/updates",
-    "sourceName": "DeepSeek API 更新日志"
+    "sourceName": "DeepSeek API 更新日志",
+    "category": "文本",
+    "series": "DeepSeek V3.1"
   },
   {
     "slug": "deepseek-r1-0528",
@@ -942,7 +1066,9 @@
       "新增 JSON 输出与函数调用支持"
     ],
     "officialUrl": "https://api-docs.deepseek.com/updates",
-    "sourceName": "DeepSeek API 更新日志"
+    "sourceName": "DeepSeek API 更新日志",
+    "category": "推理",
+    "series": "DeepSeek R1"
   },
   {
     "slug": "deepseek-r1",
@@ -956,7 +1082,9 @@
       "推动开源推理模型的普及"
     ],
     "officialUrl": "https://api-docs.deepseek.com/news/news250120",
-    "sourceName": "DeepSeek 官方发布文档"
+    "sourceName": "DeepSeek 官方发布文档",
+    "category": "推理",
+    "series": "DeepSeek R1"
   },
   {
     "slug": "deepseek-v3",
@@ -970,7 +1098,9 @@
       "为 R1 推理模型奠定基础"
     ],
     "officialUrl": "https://api-docs.deepseek.com/news/news1226",
-    "sourceName": "DeepSeek 官方发布文档"
+    "sourceName": "DeepSeek 官方发布文档",
+    "category": "文本",
+    "series": "DeepSeek V3"
   },
   {
     "slug": "qwen4-max",
@@ -989,7 +1119,9 @@
     },
     "specsSource": "https://www.alibabagroup.com/document-2060139246777270272",
     "officialUrl": "https://qwen.ai/blog?id=qwen4-max",
-    "sourceName": "Qwen 官方博客"
+    "sourceName": "Qwen 官方博客",
+    "category": "多模态",
+    "series": "Qwen4"
   },
   {
     "slug": "qwen3",
@@ -1003,7 +1135,9 @@
       "小模型 Qwen3-4B 可媲美 Qwen2.5-72B-Instruct"
     ],
     "officialUrl": "https://qwenlm.github.io/blog/qwen3/",
-    "sourceName": "Qwen 官方博客"
+    "sourceName": "Qwen 官方博客",
+    "category": "文本",
+    "series": "Qwen3"
   },
   {
     "slug": "phi-4-reasoning-vision-15b",
@@ -1011,7 +1145,7 @@
     "vendor": "microsoft",
     "series": "Phi",
     "category": "多模态",
-    "releaseDate": "2026-03-04",
+    "releaseDate": "2025-02-26",
     "openWeights": true,
     "summary": "微软研究院发布的 150 亿参数开放权重多模态推理模型，可用于图像描述、文档与票据读取、界面元素理解等视觉语言任务。",
     "highlights": [
@@ -2355,5 +2489,685 @@
     "openWeights": true,
     "officialUrl": "https://qwen.ai",
     "sourceName": "Qwen 官方站点"
+  },
+  {
+    "slug": "claude-3-5-sonnet",
+    "name": "Claude 3.5 Sonnet",
+    "vendor": "anthropic",
+    "series": "Claude 3.5",
+    "category": "文本",
+    "releaseDate": "2024-06-20",
+    "summary": "Claude 3.5 系列首个模型，在编码、推理与视觉理解上相较 Claude 3 明显提升，同步推出 Artifacts。",
+    "highlights": [
+      "编码与推理能力显著提升",
+      "Artifacts 同步上线"
+    ],
+    "officialUrl": "https://www.anthropic.com/news/claude-3-5-sonnet",
+    "sourceName": "Anthropic 官方公告"
+  },
+  {
+    "slug": "claude-3-7-sonnet",
+    "name": "Claude 3.7 Sonnet",
+    "vendor": "anthropic",
+    "series": "Claude 3.7",
+    "category": "推理",
+    "releaseDate": "2025-02-24",
+    "summary": "Anthropic 首个混合推理模型，可在标准回答与扩展思考模式之间切换。",
+    "highlights": [
+      "混合推理：标准与扩展思考可切换",
+      "面向编码与智能体任务优化"
+    ],
+    "officialUrl": "https://www.anthropic.com/news/claude-3-7-sonnet",
+    "sourceName": "Anthropic 官方公告"
+  },
+  {
+    "slug": "claude-opus-4-1",
+    "name": "Claude Opus 4.1",
+    "vendor": "anthropic",
+    "series": "Claude Opus 4",
+    "category": "推理",
+    "releaseDate": "2025-08-05",
+    "summary": "Claude Opus 4 的升级版本，在编程、推理与智能体任务上进一步提升。",
+    "highlights": [
+      "编程与推理能力提升",
+      "面向复杂智能体任务"
+    ],
+    "officialUrl": "https://www.anthropic.com/news/claude-opus-4-1",
+    "sourceName": "Anthropic 官方公告"
+  },
+  {
+    "slug": "gemini-1-5-pro",
+    "name": "Gemini 1.5 Pro",
+    "vendor": "google",
+    "series": "Gemini 1.5",
+    "category": "多模态",
+    "releaseDate": "2024-02-15",
+    "summary": "首个支持 100 万 token 上下文的 Gemini 模型，采用 MoE 架构并强化多模态理解。",
+    "highlights": [
+      "100 万 token 长上下文",
+      "MoE 架构与多模态输入"
+    ],
+    "officialUrl": "https://blog.google/technology/ai/google-gemini-next-generation-model-february-2024/",
+    "sourceName": "Google 官方博客"
+  },
+  {
+    "slug": "gemini-2-0-flash",
+    "name": "Gemini 2.0 Flash",
+    "vendor": "google",
+    "series": "Gemini 2.0",
+    "category": "多模态",
+    "releaseDate": "2024-12-11",
+    "summary": "Gemini 2.0 世代首个模型，面向智能体与多模态应用，支持原生工具调用。",
+    "highlights": [
+      "原生工具调用与智能体能力",
+      "低延迟多模态推理"
+    ],
+    "officialUrl": "https://blog.google/technology/google-deepmind/google-gemini-ai-update-december-2024/",
+    "sourceName": "Google 官方博客"
+  },
+  {
+    "slug": "deepseek-v2",
+    "name": "DeepSeek-V2",
+    "vendor": "deepseek",
+    "series": "DeepSeek V2",
+    "category": "文本",
+    "releaseDate": "2024-05-06",
+    "summary": "DeepSeek 采用 MoE 架构与 MLA 注意力的模型，API 价格显著降低。",
+    "highlights": [
+      "MoE 架构与 MLA 注意力",
+      "API 定价大幅降低"
+    ],
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://api-docs.deepseek.com/news/news0506",
+    "sourceName": "DeepSeek 官方公告"
+  },
+  {
+    "slug": "qwen2-5",
+    "name": "Qwen2.5",
+    "vendor": "alibaba",
+    "series": "Qwen2.5",
+    "category": "文本",
+    "releaseDate": "2024-09-19",
+    "summary": "Qwen2.5 系列发布，覆盖 0.5B 到 72B 多个尺寸并开放权重。",
+    "highlights": [
+      "0.5B–72B 多尺寸",
+      "开放模型权重"
+    ],
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://qwenlm.github.io/blog/qwen2.5/",
+    "sourceName": "Qwen 官方博客"
+  },
+  {
+    "slug": "llama-2",
+    "name": "Llama 2",
+    "vendor": "meta",
+    "series": "Llama 2",
+    "category": "文本",
+    "releaseDate": "2023-07-18",
+    "summary": "Meta 与微软合作发布 Llama 2，提供 7B / 13B / 70B 版本，可免费用于研究与商业用途。",
+    "highlights": [
+      "7B / 13B / 70B 三种规模",
+      "开放权重，允许商业使用"
+    ],
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://ai.meta.com/blog/",
+    "sourceName": "Meta AI 官方博客"
+  },
+  {
+    "slug": "llama-3",
+    "name": "Llama 3",
+    "vendor": "meta",
+    "series": "Llama 3",
+    "category": "文本",
+    "releaseDate": "2024-04-18",
+    "summary": "Llama 3 首批 8B 与 70B 模型发布，使用约 15T token 训练。",
+    "highlights": [
+      "8B 与 70B 两种规模",
+      "训练数据约 15T token"
+    ],
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://ai.meta.com/blog/",
+    "sourceName": "Meta AI 官方博客"
+  },
+  {
+    "slug": "llama-3-1-405b",
+    "name": "Llama 3.1 405B",
+    "vendor": "meta",
+    "series": "Llama 3.1",
+    "category": "文本",
+    "releaseDate": "2024-07-23",
+    "summary": "首个 405B 参数开放权重模型，支持 128K 上下文与多语言。",
+    "highlights": [
+      "405B 参数开放权重",
+      "128K 上下文与多语言支持"
+    ],
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://ai.meta.com/blog/",
+    "sourceName": "Meta AI 官方博客"
+  },
+  {
+    "slug": "llama-4-maverick",
+    "name": "Llama 4 Maverick",
+    "vendor": "meta",
+    "series": "Llama 4",
+    "category": "多模态",
+    "releaseDate": "2025-04-05",
+    "summary": "Llama 4 采用 MoE 架构，Maverick 为 17B 激活参数的开放权重多模态模型。",
+    "highlights": [
+      "MoE 架构，17B 激活参数",
+      "原生多模态输入"
+    ],
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://ai.meta.com/blog/",
+    "sourceName": "Meta AI 官方博客"
+  },
+  {
+    "slug": "grok-1",
+    "name": "Grok-1",
+    "vendor": "xai",
+    "series": "Grok",
+    "category": "文本",
+    "releaseDate": "2024-03-17",
+    "summary": "xAI 首个大模型，314B 参数 MoE 架构，权重以 Apache 2.0 开放。",
+    "highlights": [
+      "314B MoE 架构",
+      "权重以 Apache 2.0 开放"
+    ],
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://x.ai/news",
+    "sourceName": "xAI 官方发布"
+  },
+  {
+    "slug": "grok-3",
+    "name": "Grok 3",
+    "vendor": "xai",
+    "series": "Grok 3",
+    "category": "推理",
+    "releaseDate": "2025-02-17",
+    "summary": "Grok 3 发布，推理与数学能力大幅提升，同步推出 Grok 3 mini。",
+    "highlights": [
+      "推理与数学能力提升",
+      "同步推出 Grok 3 mini"
+    ],
+    "officialUrl": "https://x.ai/news",
+    "sourceName": "xAI 官方发布"
+  },
+  {
+    "slug": "grok-4",
+    "name": "Grok 4",
+    "vendor": "xai",
+    "series": "Grok 4",
+    "category": "推理",
+    "releaseDate": "2025-07-09",
+    "summary": "Grok 4 面向复杂推理与智能体任务，提供多智能体协作模式。",
+    "highlights": [
+      "面向复杂推理与智能体",
+      "多智能体协作模式"
+    ],
+    "officialUrl": "https://x.ai/news",
+    "sourceName": "xAI 官方发布"
+  },
+  {
+    "slug": "mistral-7b",
+    "name": "Mistral 7B",
+    "vendor": "mistral",
+    "series": "Mistral",
+    "category": "文本",
+    "releaseDate": "2023-09-27",
+    "summary": "Mistral 7B 开源，采用分组查询注意力与滑动窗口注意力。",
+    "highlights": [
+      "7B 开放权重",
+      "GQA 与滑动窗口注意力"
+    ],
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://mistral.ai/news",
+    "sourceName": "Mistral AI 官方公告"
+  },
+  {
+    "slug": "mixtral-8x7b",
+    "name": "Mixtral 8x7B",
+    "vendor": "mistral",
+    "series": "Mixtral",
+    "category": "文本",
+    "releaseDate": "2023-12-11",
+    "summary": "稀疏 MoE 模型，8 个专家、每个 token 激活 2 个，开放权重。",
+    "highlights": [
+      "8 专家稀疏 MoE",
+      "开放权重发布"
+    ],
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://mistral.ai/news",
+    "sourceName": "Mistral AI 官方公告"
+  },
+  {
+    "slug": "mistral-large-2",
+    "name": "Mistral Large 2",
+    "vendor": "mistral",
+    "series": "Mistral Large",
+    "category": "文本",
+    "releaseDate": "2024-07-24",
+    "summary": "Mistral Large 2 发布，123B 参数，强化编码、数学与多语言能力。",
+    "highlights": [
+      "123B 参数",
+      "强化编码、数学与多语言"
+    ],
+    "officialUrl": "https://mistral.ai/news",
+    "sourceName": "Mistral AI 官方公告"
+  },
+  {
+    "slug": "kimi-k1-5",
+    "name": "Kimi K1.5",
+    "vendor": "moonshot",
+    "series": "Kimi",
+    "category": "推理",
+    "releaseDate": "2025-01-20",
+    "summary": "Kimi K1.5 多模态推理模型发布，强化学习规模与长上下文推理。",
+    "highlights": [
+      "多模态推理模型",
+      "强化学习与长上下文"
+    ],
+    "officialUrl": "https://platform.moonshot.cn/docs",
+    "sourceName": "月之暗面开放平台文档"
+  },
+  {
+    "slug": "kimi-k2",
+    "name": "Kimi K2",
+    "vendor": "moonshot",
+    "series": "Kimi",
+    "category": "文本",
+    "releaseDate": "2025-07-11",
+    "summary": "Kimi K2 万亿参数 MoE 模型，开放权重并面向智能体任务优化。",
+    "highlights": [
+      "万亿参数 MoE",
+      "开放权重发布"
+    ],
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://platform.moonshot.cn/docs",
+    "sourceName": "月之暗面开放平台文档"
+  },
+  {
+    "slug": "minimax-01",
+    "name": "MiniMax-01",
+    "vendor": "minimax",
+    "series": "MiniMax-01",
+    "category": "文本",
+    "releaseDate": "2025-01-15",
+    "summary": "MiniMax-01 系列发布，采用 Lightning Attention 混合架构，支持 400 万 token 上下文。",
+    "highlights": [
+      "Lightning Attention 混合架构",
+      "400 万 token 上下文"
+    ],
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://www.minimax.io/news",
+    "sourceName": "MiniMax 官方公告"
+  },
+  {
+    "slug": "minimax-m1",
+    "name": "MiniMax-M1",
+    "vendor": "minimax",
+    "series": "MiniMax",
+    "category": "推理",
+    "releaseDate": "2025-06-16",
+    "summary": "开源推理模型 MiniMax-M1，采用混合注意力与 CISPO 强化学习。",
+    "highlights": [
+      "混合注意力架构",
+      "开放权重推理模型"
+    ],
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://www.minimax.io/news",
+    "sourceName": "MiniMax 官方公告"
+  },
+  {
+    "slug": "glm-4-5",
+    "name": "GLM-4.5",
+    "vendor": "zai",
+    "series": "GLM-4.5",
+    "category": "文本",
+    "releaseDate": "2025-07-28",
+    "summary": "GLM-4.5 发布，面向智能体、推理与编码任务，权重开放。",
+    "highlights": [
+      "面向智能体与编码",
+      "开放模型权重"
+    ],
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://z.ai/blog",
+    "sourceName": "Z.ai 官方博客"
+  },
+  {
+    "slug": "glm-4-6",
+    "name": "GLM-4.6",
+    "vendor": "zai",
+    "series": "GLM-4.6",
+    "category": "文本",
+    "releaseDate": "2025-09-30",
+    "summary": "GLM-4.6 在编码与长上下文能力上提升，权重开放。",
+    "highlights": [
+      "编码能力提升",
+      "开放模型权重"
+    ],
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://z.ai/blog",
+    "sourceName": "Z.ai 官方博客"
+  },
+  {
+    "slug": "amazon-nova-pro",
+    "name": "Amazon Nova Pro",
+    "vendor": "amazon",
+    "series": "Nova",
+    "category": "多模态",
+    "releaseDate": "2024-12-03",
+    "summary": "Amazon Nova 系列发布，Nova Pro 面向多模态与企业任务。",
+    "highlights": [
+      "多模态输入",
+      "面向企业工作负载"
+    ],
+    "officialUrl": "https://aws.amazon.com/blogs/aws/",
+    "sourceName": "AWS 官方博客"
+  },
+  {
+    "slug": "ernie-4-0",
+    "name": "ERNIE 4.0",
+    "vendor": "baidu",
+    "series": "ERNIE 4",
+    "category": "文本",
+    "releaseDate": "2023-10-17",
+    "summary": "文心大模型 4.0 发布，综合能力对标 GPT-4。",
+    "highlights": [
+      "综合能力对标 GPT-4",
+      "面向中文场景优化"
+    ],
+    "officialUrl": "https://ernie.baidu.com",
+    "sourceName": "文心大模型官网"
+  },
+  {
+    "slug": "ernie-4-5",
+    "name": "ERNIE 4.5",
+    "vendor": "baidu",
+    "series": "ERNIE 4.5",
+    "category": "多模态",
+    "releaseDate": "2025-03-16",
+    "summary": "文心 4.5 与推理模型 X1 同期发布，强化多模态与深度思考。",
+    "highlights": [
+      "多模态能力增强",
+      "与 X1 同期发布"
+    ],
+    "officialUrl": "https://ernie.baidu.com",
+    "sourceName": "文心大模型官网"
+  },
+  {
+    "slug": "ernie-x1",
+    "name": "ERNIE X1",
+    "vendor": "baidu",
+    "series": "ERNIE X",
+    "category": "推理",
+    "releaseDate": "2025-03-16",
+    "summary": "百度首个深度思考推理模型，主打复杂推理与工具调用。",
+    "highlights": [
+      "深度思考推理",
+      "支持工具调用"
+    ],
+    "officialUrl": "https://ernie.baidu.com",
+    "sourceName": "文心大模型官网"
+  },
+  {
+    "slug": "hunyuan-large",
+    "name": "Hunyuan-Large",
+    "vendor": "tencent",
+    "series": "Hunyuan",
+    "category": "文本",
+    "releaseDate": "2024-11-05",
+    "summary": "腾讯混元 Large 开源，389B 参数 MoE 模型。",
+    "highlights": [
+      "389B 参数 MoE",
+      "开放模型权重"
+    ],
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://hunyuan.tencent.com",
+    "sourceName": "腾讯混元官网"
+  },
+  {
+    "slug": "mimo-7b",
+    "name": "MiMo-7B",
+    "vendor": "xiaomi",
+    "series": "MiMo",
+    "category": "推理",
+    "releaseDate": "2025-04-30",
+    "summary": "小米开源 MiMo-7B 推理模型，强化数学与代码推理。",
+    "highlights": [
+      "7B 开放权重",
+      "强化数学与代码推理"
+    ],
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://github.com/XiaomiMiMo",
+    "sourceName": "小米 MiMo 开源仓库"
+  },
+  {
+    "slug": "step-3",
+    "name": "Step-3",
+    "vendor": "stepfun",
+    "series": "Step",
+    "category": "多模态",
+    "releaseDate": "2025-07-25",
+    "summary": "阶跃星辰开源 Step-3 多模态推理模型，采用 321B 参数 MoE 架构。",
+    "highlights": [
+      "321B 参数 MoE",
+      "开放权重多模态推理"
+    ],
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://github.com/stepfun-ai/Step3",
+    "sourceName": "StepFun 官方仓库"
+  },
+  {
+    "slug": "baichuan2-13b",
+    "name": "Baichuan2-13B",
+    "vendor": "baichuan",
+    "series": "Baichuan2",
+    "category": "文本",
+    "releaseDate": "2023-09-25",
+    "summary": "百川智能开源 Baichuan2-13B，中文与英文基准表现提升。",
+    "highlights": [
+      "13B 开放权重",
+      "中英文能力提升"
+    ],
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://github.com/baichuan-inc",
+    "sourceName": "百川智能开源组织"
+  },
+  {
+    "slug": "flux-1",
+    "name": "FLUX.1",
+    "vendor": "black-forest-labs",
+    "series": "FLUX.1",
+    "category": "图像",
+    "releaseDate": "2024-08-01",
+    "summary": "Black Forest Labs 成立同日发布 FLUX.1 图像生成模型，含 pro / dev / schnell 三个版本。",
+    "highlights": [
+      "pro / dev / schnell 三个版本",
+      "dev 与 schnell 开放权重"
+    ],
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://bfl.ai/blog",
+    "sourceName": "Black Forest Labs 官方博客"
+  },
+  {
+    "slug": "flux-1-1-pro",
+    "name": "FLUX1.1 Pro",
+    "vendor": "black-forest-labs",
+    "series": "FLUX.1",
+    "category": "图像",
+    "releaseDate": "2024-10-02",
+    "summary": "FLUX1.1 Pro 发布，生成速度与图像质量提升。",
+    "highlights": [
+      "生成速度提升",
+      "图像质量改进"
+    ],
+    "officialUrl": "https://bfl.ai/blog",
+    "sourceName": "Black Forest Labs 官方博客"
+  },
+  {
+    "slug": "sdxl",
+    "name": "Stable Diffusion XL",
+    "vendor": "stability-ai",
+    "series": "Stable Diffusion",
+    "category": "图像",
+    "releaseDate": "2023-07-26",
+    "summary": "SDXL 1.0 发布，采用双文本编码器与更大的 UNet。",
+    "highlights": [
+      "双文本编码器",
+      "开放模型权重"
+    ],
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://stability.ai/news",
+    "sourceName": "Stability AI 官方公告"
+  },
+  {
+    "slug": "stable-diffusion-3",
+    "name": "Stable Diffusion 3",
+    "vendor": "stability-ai",
+    "series": "Stable Diffusion 3",
+    "category": "图像",
+    "releaseDate": "2024-06-12",
+    "summary": "Stable Diffusion 3 Medium 开放权重发布，采用 MMDiT 架构。",
+    "highlights": [
+      "MMDiT 架构",
+      "Medium 版本开放权重"
+    ],
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://stability.ai/news",
+    "sourceName": "Stability AI 官方公告"
+  },
+  {
+    "slug": "gen-3-alpha",
+    "name": "Gen-3 Alpha",
+    "vendor": "runway",
+    "series": "Gen-3",
+    "category": "视频",
+    "releaseDate": "2024-06-17",
+    "summary": "Runway 发布 Gen-3 Alpha 视频生成模型，提升保真度与运动一致性。",
+    "highlights": [
+      "更高视频保真度",
+      "更好的运动一致性"
+    ],
+    "officialUrl": "https://runwayml.com/blog",
+    "sourceName": "Runway 官方博客"
+  },
+  {
+    "slug": "gen-4",
+    "name": "Gen-4",
+    "vendor": "runway",
+    "series": "Gen-4",
+    "category": "视频",
+    "releaseDate": "2025-03-31",
+    "summary": "Gen-4 发布，提升世界一致性与角色/场景参考能力。",
+    "highlights": [
+      "世界一致性提升",
+      "角色与场景参考"
+    ],
+    "officialUrl": "https://runwayml.com/blog",
+    "sourceName": "Runway 官方博客"
+  },
+  {
+    "slug": "phi-4",
+    "name": "Phi-4",
+    "vendor": "microsoft",
+    "series": "Phi",
+    "category": "文本",
+    "releaseDate": "2024-12-12",
+    "summary": "Phi-4 14B 发布，以合成数据训练强化数学与推理能力。",
+    "highlights": [
+      "14B 参数开放权重",
+      "强化数学与推理"
+    ],
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://techcommunity.microsoft.com/blog/aiplatformblog/phi-4/",
+    "sourceName": "Microsoft 官方博客"
+  },
+  {
+    "slug": "command-r-plus",
+    "name": "Command R+",
+    "vendor": "cohere",
+    "series": "Command R",
+    "category": "文本",
+    "releaseDate": "2024-04-04",
+    "summary": "Command R+ 面向企业 RAG 与多语言场景，开放模型权重。",
+    "highlights": [
+      "面向企业 RAG",
+      "开放模型权重"
+    ],
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://cohere.com/blog",
+    "sourceName": "Cohere 官方博客"
+  },
+  {
+    "slug": "nemotron-4-340b",
+    "name": "Nemotron-4 340B",
+    "vendor": "nvidia",
+    "series": "Nemotron",
+    "category": "文本",
+    "releaseDate": "2024-06-14",
+    "summary": "NVIDIA 开放 Nemotron-4 340B 模型家族，用于合成数据生成。",
+    "highlights": [
+      "340B 参数开放权重",
+      "面向合成数据生成"
+    ],
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://research.nvidia.com/publication/2024-06_nemotron-4-340b",
+    "sourceName": "NVIDIA Research"
+  },
+  {
+    "slug": "pangu-5-0",
+    "name": "盘古 5.0",
+    "vendor": "huawei",
+    "series": "Pangu",
+    "category": "文本",
+    "releaseDate": "2023-07-07",
+    "summary": "华为发布盘古大模型 5.0，覆盖自然语言、视觉、多模态与科学计算。",
+    "highlights": [
+      "覆盖多模态与科学计算",
+      "面向行业场景"
+    ],
+    "officialUrl": "https://www.huawei.com/cn/news/2023/7/pangu-5",
+    "sourceName": "华为官方新闻"
+  },
+  {
+    "slug": "yi-34b",
+    "name": "Yi-34B",
+    "vendor": "01-ai",
+    "series": "Yi",
+    "category": "文本",
+    "releaseDate": "2023-11-02",
+    "summary": "零一万物开源 Yi-34B，中英文能力在开源模型中领先。",
+    "highlights": [
+      "34B 开放权重",
+      "中英文能力突出"
+    ],
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "officialUrl": "https://github.com/01-ai/Yi",
+    "sourceName": "01.AI 官方仓库"
   }
 ]
