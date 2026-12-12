@@ -43,7 +43,8 @@ interface SiteDataPayload {
   categories?: LeaderboardCategory[];
 }
 
-const DATA_REFRESH_MS = 30_000;
+const DATA_REFRESH_MS = 15_000;
+const DATA_API_FALLBACK = 'https://aihub-app.traesite.cn';
 let lastDataRefreshAt = 0;
 
 function replaceArray<T>(target: T[], next: T[]): void {
@@ -62,37 +63,41 @@ export async function refreshSiteData(force = false): Promise<void> {
   if (!force && Date.now() - lastDataRefreshAt < DATA_REFRESH_MS) {
     return;
   }
-  const base = (env.AIHUB_DATA_API || 'https://37p7ulilestvgpplkne.traesite.cn').replace(/\/+$/, '');
-  try {
-    const response = await fetch(`${base}/api/site-data`, {
-      headers: { Accept: 'application/json' },
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!response.ok) {
+  const base = (env.AIHUB_DATA_API || DATA_API_FALLBACK).replace(/\/+$/, '');
+  for (let attempt = 1; attempt <= 2; attempt += 1) {
+    try {
+      const response = await fetch(`${base}/api/site-data`, {
+        headers: { Accept: 'application/json' },
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!response.ok) {
+        continue;
+      }
+      const data = (await response.json()) as SiteDataPayload;
+      if (Array.isArray(data.vendors)) {
+        replaceArray(vendors, data.vendors);
+      }
+      if (Array.isArray(data.models)) {
+        replaceArray(models, data.models);
+      }
+      if (Array.isArray(data.timeline)) {
+        replaceArray(timeline, data.timeline);
+      }
+      if (Array.isArray(data.categories)) {
+        replaceArray(leaderboard.categories, data.categories);
+      }
+      if (typeof data.updatedAt === 'string') {
+        leaderboard.updatedAt = data.updatedAt;
+      }
+      if (typeof data.note === 'string') {
+        leaderboard.note = data.note;
+      }
+      lastDataRefreshAt = Date.now();
       return;
+    } catch {
+      // 单次失败后短暂等待再试，仍失败则保留上一份数据继续渲染
+      await new Promise((resolve) => setTimeout(resolve, 600));
     }
-    const data = (await response.json()) as SiteDataPayload;
-    if (Array.isArray(data.vendors)) {
-      replaceArray(vendors, data.vendors);
-    }
-    if (Array.isArray(data.models)) {
-      replaceArray(models, data.models);
-    }
-    if (Array.isArray(data.timeline)) {
-      replaceArray(timeline, data.timeline);
-    }
-    if (Array.isArray(data.categories)) {
-      replaceArray(leaderboard.categories, data.categories);
-    }
-    if (typeof data.updatedAt === 'string') {
-      leaderboard.updatedAt = data.updatedAt;
-    }
-    if (typeof data.note === 'string') {
-      leaderboard.note = data.note;
-    }
-    lastDataRefreshAt = Date.now();
-  } catch {
-    // 数据接口暂不可用时保留上一份数据，页面继续可用
   }
 }
 

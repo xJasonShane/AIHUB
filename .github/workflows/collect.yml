@@ -41,7 +41,7 @@ jobs:
             echo "未配置 AIHUB_SYNC_KEY，跳过 TRAE App 自动采集"
             exit 0
           fi
-          BASE="${AIHUB_APP_URL:-https://37p7ulilestvgpplkne.traesite.cn}"
+          BASE="${AIHUB_APP_URL:-https://aihub-app.traesite.cn}"
           code=$(curl -sS -o /tmp/collect.json -w '%{http_code}' -X POST \
             -H "x-aihub-key: ${AIHUB_SYNC_KEY}" "${BASE}/api/cron/collect")
           echo "触发结果 HTTP ${code}"
