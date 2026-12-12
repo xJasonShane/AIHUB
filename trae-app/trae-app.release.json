@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "hosting_mode": "hosted",
+  "enable_one_click_login": false,
+  "profile": {
+    "name": "AIHUB 模型情报台",
+    "summary": "AI 厂商、模型、发布时间线与评测榜单，官方来源自动采集更新。",
+    "description": "AIHUB 是一个面向中文用户的 AI 模型信息平台：整理主流厂商的模型发布历史、关键参数与公开榜单评分，每条记录都标注官方或榜单来源；应用内采集器会从厂商官方公告、GitHub、Hugging Face 与榜单来源自动采集并更新数据。",
+    "usage_guide": "打开应用后可从概览进入厂商、模型、时间线与榜单页面；在「自动采集」页点击「立即采集」，或在对话中让模型刷新数据，即可从官方信息源拉取最新发布。",
+    "category_ids": ["education_learning"],
+    "icon_ref": "appimg:app-images:6118301f4925a6cefdf8da35aba5106e80ef5d39ace93a7b7965dd86b6bc5a4a:3a61bc3a30b4e95bab127a0a.png",
+    "tags": ["AI 模型", "行业情报", "榜单"]
+  },
+  "package": {
+    "descriptor_url": "/package/index.json"
+  },
+  "has_global_ui": true
+}

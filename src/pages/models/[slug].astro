@@ -20,10 +20,17 @@ export function getStaticPaths() {
 }
 
 interface Props {
-  model: Model;
+  model?: Model;
 }
 
-const { model } = Astro.props;
+const staticModel = Astro.props.model as Model | undefined;
+const model = staticModel ?? models.find((item) => item.slug === Astro.params.slug);
+if (!model) {
+  return new Response('未找到该模型', {
+    status: 404,
+    headers: { 'Content-Type': 'text/html; charset=utf-8' },
+  });
+}
 const vendor = getVendor(model.vendor);
 const events = getTimelineByModel(model.slug);
 const scores = getModelScores(model.slug).map(({ category, entry }) => {

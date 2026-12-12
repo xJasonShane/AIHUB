@@ -13,9 +13,9 @@ import type {
   Vendor,
 } from '../types';
 
-export const vendors = vendorsData as Vendor[];
-export const models = modelsData as Model[];
-export const timeline = timelineData as TimelineEvent[];
+export const vendors: Vendor[] = [...vendorsData];
+export const models: Model[] = [...modelsData];
+export const timeline: TimelineEvent[] = [...timelineData];
 
 type RankingsFile = Omit<Leaderboard, 'categories'> & {
   categories: Omit<LeaderboardCategory, 'entries'>[];
@@ -33,6 +33,68 @@ export const leaderboard: Leaderboard = {
     entries: benchmarks[category.id] ?? [],
   })),
 };
+
+interface SiteDataPayload {
+  updatedAt?: string;
+  note?: string;
+  vendors?: Vendor[];
+  models?: Model[];
+  timeline?: TimelineEvent[];
+  categories?: LeaderboardCategory[];
+}
+
+const DATA_REFRESH_MS = 30_000;
+let lastDataRefreshAt = 0;
+
+function replaceArray<T>(target: T[], next: T[]): void {
+  target.splice(0, target.length, ...next);
+}
+
+/**
+ * SSR 部署时从 TRAE App 读取最新采集数据并原地更新，页面、组件与函数签名保持不变。
+ * 静态构建模式下不会执行，继续使用 src/data 的构建期快照。
+ */
+export async function refreshSiteData(force = false): Promise<void> {
+  const env = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env ?? {};
+  if (env.AIHUB_RUNTIME_DATA !== '1') {
+    return;
+  }
+  if (!force && Date.now() - lastDataRefreshAt < DATA_REFRESH_MS) {
+    return;
+  }
+  const base = (env.AIHUB_DATA_API || 'https://37p7ulilestvgpplkne.traesite.cn').replace(/\/+$/, '');
+  try {
+    const response = await fetch(`${base}/api/site-data`, {
+      headers: { Accept: 'application/json' },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!response.ok) {
+      return;
+    }
+    const data = (await response.json()) as SiteDataPayload;
+    if (Array.isArray(data.vendors)) {
+      replaceArray(vendors, data.vendors);
+    }
+    if (Array.isArray(data.models)) {
+      replaceArray(models, data.models);
+    }
+    if (Array.isArray(data.timeline)) {
+      replaceArray(timeline, data.timeline);
+    }
+    if (Array.isArray(data.categories)) {
+      replaceArray(leaderboard.categories, data.categories);
+    }
+    if (typeof data.updatedAt === 'string') {
+      leaderboard.updatedAt = data.updatedAt;
+    }
+    if (typeof data.note === 'string') {
+      leaderboard.note = data.note;
+    }
+    lastDataRefreshAt = Date.now();
+  } catch {
+    // 数据接口暂不可用时保留上一份数据，页面继续可用
+  }
+}
 
 export function getVendor(slug: string): Vendor | undefined {
   return vendors.find((vendor) => vendor.slug === slug);

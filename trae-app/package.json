@@ -1,0 +1,38 @@
+{
+  "name": "aihub",
+  "license": "Apache-2.0",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "lint": "eslint . --ext .js,.mjs,.cjs,.ts,.tsx,.mts,.cts --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run lint && npm run typecheck && trae-app check --project-dir .",
+    "build": "npm run lint && npm run typecheck && trae-app build",
+    "start": "node dist/server.mjs",
+    "prepare:site": "trae-app prepare-site",
+    "prepare:release": "trae-app prepare-release"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "@modelcontextprotocol/node": "2.1.2",
+    "@modelcontextprotocol/ext-apps": "2.0.3",
+    "zod": "4.2.0",
+    "@byted-trae/trae-app-kit": "0.1.0"
+  },
+  "devDependencies": {
+    "@typescript-eslint/parser": "7.18.0",
+    "eslint": "8.57.1",
+    "@types/node": "20.19.43",
+    "typescript": "7.0.2",
+    "@byted-trae/trae-app-tools": "0.1.1"
+  },
+  "overrides": {
+    "@typescript-eslint/parser": {
+      "typescript": "5.9.3"
+    }
+  }
+}

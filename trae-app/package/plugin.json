@@ -1,0 +1,21 @@
+{
+  "name": "aihub",
+  "version": "0.1.0",
+  "skills": "./skills/",
+  "description": "AI 模型信息平台：厂商、模型、发布时间线与评测榜单，支持从官方信息源自动采集更新。",
+  "author": {
+    "name": "AIHUB"
+  },
+  "i18n": {
+    "display_name": {
+      "en": "AIHUB",
+      "zh-cn": "AIHUB 模型情报台",
+      "ja": "AIHUB"
+    },
+    "description": {
+      "en": "AI model catalog with vendors, releases, timelines and public leaderboards, refreshed from official sources.",
+      "zh-cn": "收录 AI 厂商、模型、发布时间线与公开榜单，并支持从官方信息源自动采集更新。",
+      "ja": "AI モデルのベンダー、リリース、タイムライン、公開リーダーボードを収録し、公式情報源から自動収集します。"
+    }
+  }
+}

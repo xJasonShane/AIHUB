@@ -1,0 +1,18 @@
+{
+  "app_id": "app_da66ce8a-3564-40ab-aa67-195a09bc28b2",
+  "channel": "local",
+  "package_path": "./package",
+  "display": {
+    "name": "AIHUB 模型情报台",
+    "summary": "AI 厂商、模型、发布时间线与评测榜单，官方来源自动采集更新。",
+    "description": "AIHUB 收录主流 AI 厂商与模型的发布时间线、关键参数和公开榜单评分，所有记录标注官方或榜单来源，并支持从官方信息源自动采集更新。",
+    "tags": [
+      "AI 模型",
+      "行业情报",
+      "榜单"
+    ]
+  },
+  "entry": {
+    "has_global_ui": true
+  }
+}

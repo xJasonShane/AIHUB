@@ -26,6 +26,9 @@ collector/state/
 __pycache__/
 *.pyc
 
+# TRAE App 私有请求回执、部署凭据与运行环境变量
+.trae-app-private/
+
 # 编辑器与系统文件
 .DS_Store
 Thumbs.db

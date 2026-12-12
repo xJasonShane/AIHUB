@@ -25,10 +25,17 @@ export function getStaticPaths() {
 }
 
 interface Props {
-  vendor: Vendor;
+  vendor?: Vendor;
 }
 
-const { vendor } = Astro.props;
+const staticVendor = Astro.props.vendor as Vendor | undefined;
+const vendor = staticVendor ?? vendors.find((item) => item.slug === Astro.params.slug);
+if (!vendor) {
+  return new Response('未找到该厂商', {
+    status: 404,
+    headers: { 'Content-Type': 'text/html; charset=utf-8' },
+  });
+}
 const vendorModels = getModelsByVendor(vendor.slug);
 const vendorTimeline = getTimelineByVendor(vendor.slug);
 const leaderboardModels = getVendorLeaderboardModels(vendor.slug);

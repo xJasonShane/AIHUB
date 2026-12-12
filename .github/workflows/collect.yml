@@ -26,6 +26,30 @@ permissions:
   contents: write
 
 jobs:
+  sync-trae-app:
+    # 触发 TRAE 托管应用内的采集器：数据写入托管数据库后，应用页面与 MCP 工具立即读到新数据。
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 触发 TRAE App 采集
+        env:
+          AIHUB_SYNC_KEY: ${{ secrets.AIHUB_SYNC_KEY }}
+          AIHUB_APP_URL: ${{ vars.AIHUB_APP_URL }}
+        run: |
+          set -euo pipefail
+          if [ -z "${AIHUB_SYNC_KEY:-}" ]; then
+            echo "未配置 AIHUB_SYNC_KEY，跳过 TRAE App 自动采集"
+            exit 0
+          fi
+          BASE="${AIHUB_APP_URL:-https://37p7ulilestvgpplkne.traesite.cn}"
+          code=$(curl -sS -o /tmp/collect.json -w '%{http_code}' -X POST \
+            -H "x-aihub-key: ${AIHUB_SYNC_KEY}" "${BASE}/api/cron/collect")
+          echo "触发结果 HTTP ${code}"
+          cat /tmp/collect.json
+          if [ "${code}" != "202" ] && [ "${code}" != "200" ]; then
+            exit 1
+          fi
+
   collect:
     runs-on: ubuntu-latest
     timeout-minutes: 45
