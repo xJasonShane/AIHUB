@@ -1,0 +1,2361 @@
+{
+  "runId": "20261212T135800Z-81a929",
+  "startedAt": "2026-12-12T13:58:00Z",
+  "finishedAt": "2026-12-12T14:05:32Z",
+  "stats": {
+    "sources": 55,
+    "failedSources": 0,
+    "skippedSources": 0,
+    "discovered": 332,
+    "candidates": 65,
+    "added": 122,
+    "updated": 3,
+    "duplicates": 32,
+    "rejected": 234,
+    "pending": 0,
+    "changes": 125
+  },
+  "changes": [
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "chatgpt-images-2-5",
+      "before": null,
+      "after": {
+        "slug": "chatgpt-images-2-5",
+        "name": "ChatGPT Images 2.5",
+        "vendor": "openai",
+        "series": "ChatGPT Images",
+        "category": "图像",
+        "releaseDate": "2026-09-08",
+        "releaseType": "正式发布",
+        "summary": "OpenAI 于 2026-09-08 发布 ChatGPT Images 2.5，官方公告标题为《Introducing ChatGPT Images 2.5》。",
+        "highlights": [],
+        "officialUrl": "https://openai.com/index/introducing-chatgpt-images-2-5",
+        "sourceName": "OpenAI 官方新闻"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "openai-introducing-chatgpt-images-2-5",
+      "before": null,
+      "after": {
+        "id": "openai-introducing-chatgpt-images-2-5",
+        "name": "Introducing ChatGPT Images 2.5",
+        "vendor": "openai",
+        "date": "2026-09-08",
+        "type": "正式发布",
+        "summary": "OpenAI 于 2026-09-08 发布 ChatGPT Images 2.5，官方公告标题为《Introducing ChatGPT Images 2.5》。",
+        "sourceName": "OpenAI 官方新闻",
+        "sourceUrl": "https://openai.com/index/introducing-chatgpt-images-2-5",
+        "modelSlug": "chatgpt-images-2-5"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "deepseek-v3-2-exp",
+      "before": null,
+      "after": {
+        "slug": "deepseek-v3-2-exp",
+        "name": "DeepSeek-V3.2-Exp",
+        "vendor": "deepseek",
+        "series": "DeepSeek",
+        "releaseDate": "2026-11-13",
+        "releaseType": "正式发布",
+        "summary": "DeepSeek（深度求索） 于 2026-11-13 发布 DeepSeek-V3.2-Exp，官方公告标题为《Introducing DeepSeek-V3.2-Exp | DeepSeek API Docs》。",
+        "highlights": [],
+        "officialUrl": "https://api-docs.deepseek.com/news/news250929/",
+        "sourceName": "DeepSeek 官方更新日志"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "deepseek-introducing-deepseek-v3-2-exp-deepseek-api-docs",
+      "before": null,
+      "after": {
+        "id": "deepseek-introducing-deepseek-v3-2-exp-deepseek-api-docs",
+        "name": "Introducing DeepSeek-V3.2-Exp | DeepSeek API Docs",
+        "vendor": "deepseek",
+        "date": "2026-11-13",
+        "type": "正式发布",
+        "summary": "DeepSeek（深度求索） 于 2026-11-13 发布 DeepSeek-V3.2-Exp，官方公告标题为《Introducing DeepSeek-V3.2-Exp | DeepSeek API Docs》。",
+        "sourceName": "DeepSeek 官方更新日志",
+        "sourceUrl": "https://api-docs.deepseek.com/news/news250929/",
+        "modelSlug": "deepseek-v3-2-exp"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "updated",
+      "key": "deepseek-v4-1-flash",
+      "before": {
+        "slug": "deepseek-v4-1-flash",
+        "name": "DeepSeek-V4.1-Flash",
+        "vendor": "deepseek",
+        "releaseDate": "2026-09-10",
+        "summary": "V4.1 架构家族中最小的模型，具备原生多模态视觉理解能力，面向更高能力上限与更快推理。",
+        "highlights": [
+          "GPQA Diamond 90.9 分",
+          "新架构支持更高能力上限与更大规模扩展",
+          "上线后 API 价格相应下调"
+        ],
+        "specs": {
+          "上下文窗口": "1M tokens",
+          "最大输出": "384K tokens",
+          "API 定价": "非高峰：输入 $0.15 / 输出 $0.6（每百万 token，缓存未命中）"
+        },
+        "specsSource": "https://api-docs.deepseek.com/quick_start/pricing",
+        "officialUrl": "https://api-docs.deepseek.com/news/news260910",
+        "sourceName": "DeepSeek 官方发布文档",
+        "category": "多模态",
+        "series": "DeepSeek V4.1"
+      },
+      "after": {
+        "slug": "deepseek-v4-1-flash",
+        "name": "DeepSeek-V4.1-Flash",
+        "vendor": "deepseek",
+        "releaseDate": "2026-09-10",
+        "summary": "V4.1 架构家族中最小的模型，具备原生多模态视觉理解能力，面向更高能力上限与更快推理。",
+        "highlights": [
+          "GPQA Diamond 90.9 分",
+          "新架构支持更高能力上限与更大规模扩展",
+          "上线后 API 价格相应下调"
+        ],
+        "specs": {
+          "上下文窗口": "1M tokens",
+          "最大输出": "384K tokens",
+          "API 定价": "非高峰：输入 $0.15 / 输出 $0.6（每百万 token，缓存未命中）"
+        },
+        "specsSource": "https://api-docs.deepseek.com/quick_start/pricing",
+        "officialUrl": "https://api-docs.deepseek.com/news/news260910",
+        "sourceName": "DeepSeek 官方发布文档",
+        "category": "多模态",
+        "series": "DeepSeek V4.1",
+        "releaseType": "开放权重",
+        "openWeights": true
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "deepseek-v4-flash-vision-exp",
+      "before": null,
+      "after": {
+        "slug": "deepseek-v4-flash-vision-exp",
+        "name": "DeepSeek-V4-Flash-Vision-Exp",
+        "vendor": "deepseek",
+        "series": "DeepSeek",
+        "category": "多模态",
+        "releaseDate": "2026-08-31",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "DeepSeek（深度求索） 于 2026-08-31 在官方 Hugging Face 组织发布 DeepSeek-V4-Flash-Vision-Exp。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+        "sourceName": "DeepSeek 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "deepseek-deepseek-v4-flash-vision-exp",
+      "before": null,
+      "after": {
+        "id": "deepseek-deepseek-v4-flash-vision-exp",
+        "name": "DeepSeek-V4-Flash-Vision-Exp",
+        "vendor": "deepseek",
+        "date": "2026-08-31",
+        "type": "开放权重",
+        "summary": "DeepSeek（深度求索） 于 2026-08-31 在官方 Hugging Face 组织发布 DeepSeek-V4-Flash-Vision-Exp。",
+        "sourceName": "DeepSeek 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+        "modelSlug": "deepseek-v4-flash-vision-exp"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "deepseek-v4-pro-0813",
+      "before": null,
+      "after": {
+        "slug": "deepseek-v4-pro-0813",
+        "name": "DeepSeek-V4-Pro-0813",
+        "vendor": "deepseek",
+        "series": "DeepSeek",
+        "releaseDate": "2026-08-13",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "DeepSeek（深度求索） 于 2026-08-13 在官方 Hugging Face 组织发布 DeepSeek-V4-Pro-0813。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813",
+        "sourceName": "DeepSeek 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "deepseek-deepseek-v4-pro-0813",
+      "before": null,
+      "after": {
+        "id": "deepseek-deepseek-v4-pro-0813",
+        "name": "DeepSeek-V4-Pro-0813",
+        "vendor": "deepseek",
+        "date": "2026-08-13",
+        "type": "开放权重",
+        "summary": "DeepSeek（深度求索） 于 2026-08-13 在官方 Hugging Face 组织发布 DeepSeek-V4-Pro-0813。",
+        "sourceName": "DeepSeek 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813",
+        "modelSlug": "deepseek-v4-pro-0813"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "deepseek-v4-flash-0731",
+      "before": null,
+      "after": {
+        "slug": "deepseek-v4-flash-0731",
+        "name": "DeepSeek-V4-Flash-0731",
+        "vendor": "deepseek",
+        "series": "DeepSeek",
+        "releaseDate": "2026-07-31",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "DeepSeek（深度求索） 于 2026-07-31 在官方 Hugging Face 组织发布 DeepSeek-V4-Flash-0731。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731",
+        "sourceName": "DeepSeek 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "deepseek-deepseek-v4-flash-0731",
+      "before": null,
+      "after": {
+        "id": "deepseek-deepseek-v4-flash-0731",
+        "name": "DeepSeek-V4-Flash-0731",
+        "vendor": "deepseek",
+        "date": "2026-07-31",
+        "type": "开放权重",
+        "summary": "DeepSeek（深度求索） 于 2026-07-31 在官方 Hugging Face 组织发布 DeepSeek-V4-Flash-0731。",
+        "sourceName": "DeepSeek 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731",
+        "modelSlug": "deepseek-v4-flash-0731"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "eagle3-gemma4-12b-ttt7",
+      "before": null,
+      "after": {
+        "slug": "eagle3-gemma4-12b-ttt7",
+        "name": "eagle3_gemma4_12b_ttt7",
+        "vendor": "deepseek",
+        "series": "eagle",
+        "releaseDate": "2026-06-28",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "DeepSeek（深度求索） 于 2026-06-28 在官方 Hugging Face 组织发布 eagle3_gemma4_12b_ttt7。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/deepseek-ai/eagle3_gemma4_12b_ttt7",
+        "sourceName": "DeepSeek 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "deepseek-eagle3-gemma4-12b-ttt7",
+      "before": null,
+      "after": {
+        "id": "deepseek-eagle3-gemma4-12b-ttt7",
+        "name": "eagle3_gemma4_12b_ttt7",
+        "vendor": "deepseek",
+        "date": "2026-06-28",
+        "type": "开放权重",
+        "summary": "DeepSeek（深度求索） 于 2026-06-28 在官方 Hugging Face 组织发布 eagle3_gemma4_12b_ttt7。",
+        "sourceName": "DeepSeek 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/deepseek-ai/eagle3_gemma4_12b_ttt7",
+        "modelSlug": "eagle3-gemma4-12b-ttt7"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "eagle3-qwen3-14b-ttt7",
+      "before": null,
+      "after": {
+        "slug": "eagle3-qwen3-14b-ttt7",
+        "name": "eagle3_qwen3_14b_ttt7",
+        "vendor": "deepseek",
+        "series": "eagle",
+        "releaseDate": "2026-06-28",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "DeepSeek（深度求索） 于 2026-06-28 在官方 Hugging Face 组织发布 eagle3_qwen3_14b_ttt7。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/deepseek-ai/eagle3_qwen3_14b_ttt7",
+        "sourceName": "DeepSeek 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "deepseek-eagle3-qwen3-14b-ttt7",
+      "before": null,
+      "after": {
+        "id": "deepseek-eagle3-qwen3-14b-ttt7",
+        "name": "eagle3_qwen3_14b_ttt7",
+        "vendor": "deepseek",
+        "date": "2026-06-28",
+        "type": "开放权重",
+        "summary": "DeepSeek（深度求索） 于 2026-06-28 在官方 Hugging Face 组织发布 eagle3_qwen3_14b_ttt7。",
+        "sourceName": "DeepSeek 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/deepseek-ai/eagle3_qwen3_14b_ttt7",
+        "modelSlug": "eagle3-qwen3-14b-ttt7"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "eagle3-qwen3-8b-ttt7",
+      "before": null,
+      "after": {
+        "slug": "eagle3-qwen3-8b-ttt7",
+        "name": "eagle3_qwen3_8b_ttt7",
+        "vendor": "deepseek",
+        "series": "eagle",
+        "releaseDate": "2026-06-28",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "DeepSeek（深度求索） 于 2026-06-28 在官方 Hugging Face 组织发布 eagle3_qwen3_8b_ttt7。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/deepseek-ai/eagle3_qwen3_8b_ttt7",
+        "sourceName": "DeepSeek 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "deepseek-eagle3-qwen3-8b-ttt7",
+      "before": null,
+      "after": {
+        "id": "deepseek-eagle3-qwen3-8b-ttt7",
+        "name": "eagle3_qwen3_8b_ttt7",
+        "vendor": "deepseek",
+        "date": "2026-06-28",
+        "type": "开放权重",
+        "summary": "DeepSeek（深度求索） 于 2026-06-28 在官方 Hugging Face 组织发布 eagle3_qwen3_8b_ttt7。",
+        "sourceName": "DeepSeek 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/deepseek-ai/eagle3_qwen3_8b_ttt7",
+        "modelSlug": "eagle3-qwen3-8b-ttt7"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "eagle3-qwen3-4b-ttt7",
+      "before": null,
+      "after": {
+        "slug": "eagle3-qwen3-4b-ttt7",
+        "name": "eagle3_qwen3_4b_ttt7",
+        "vendor": "deepseek",
+        "series": "eagle",
+        "releaseDate": "2026-06-28",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "DeepSeek（深度求索） 于 2026-06-28 在官方 Hugging Face 组织发布 eagle3_qwen3_4b_ttt7。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/deepseek-ai/eagle3_qwen3_4b_ttt7",
+        "sourceName": "DeepSeek 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "deepseek-eagle3-qwen3-4b-ttt7",
+      "before": null,
+      "after": {
+        "id": "deepseek-eagle3-qwen3-4b-ttt7",
+        "name": "eagle3_qwen3_4b_ttt7",
+        "vendor": "deepseek",
+        "date": "2026-06-28",
+        "type": "开放权重",
+        "summary": "DeepSeek（深度求索） 于 2026-06-28 在官方 Hugging Face 组织发布 eagle3_qwen3_4b_ttt7。",
+        "sourceName": "DeepSeek 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/deepseek-ai/eagle3_qwen3_4b_ttt7",
+        "modelSlug": "eagle3-qwen3-4b-ttt7"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "dflash-gemma4-12b-block7",
+      "before": null,
+      "after": {
+        "slug": "dflash-gemma4-12b-block7",
+        "name": "dflash_gemma4_12b_block7",
+        "vendor": "deepseek",
+        "series": "dflash",
+        "releaseDate": "2026-06-28",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "DeepSeek（深度求索） 于 2026-06-28 在官方 Hugging Face 组织发布 dflash_gemma4_12b_block7。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/deepseek-ai/dflash_gemma4_12b_block7",
+        "sourceName": "DeepSeek 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "deepseek-dflash-gemma4-12b-block7",
+      "before": null,
+      "after": {
+        "id": "deepseek-dflash-gemma4-12b-block7",
+        "name": "dflash_gemma4_12b_block7",
+        "vendor": "deepseek",
+        "date": "2026-06-28",
+        "type": "开放权重",
+        "summary": "DeepSeek（深度求索） 于 2026-06-28 在官方 Hugging Face 组织发布 dflash_gemma4_12b_block7。",
+        "sourceName": "DeepSeek 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/deepseek-ai/dflash_gemma4_12b_block7",
+        "modelSlug": "dflash-gemma4-12b-block7"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "dflash-qwen3-14b-block7",
+      "before": null,
+      "after": {
+        "slug": "dflash-qwen3-14b-block7",
+        "name": "dflash_qwen3_14b_block7",
+        "vendor": "deepseek",
+        "series": "dflash",
+        "releaseDate": "2026-06-28",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "DeepSeek（深度求索） 于 2026-06-28 在官方 Hugging Face 组织发布 dflash_qwen3_14b_block7。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/deepseek-ai/dflash_qwen3_14b_block7",
+        "sourceName": "DeepSeek 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "deepseek-dflash-qwen3-14b-block7",
+      "before": null,
+      "after": {
+        "id": "deepseek-dflash-qwen3-14b-block7",
+        "name": "dflash_qwen3_14b_block7",
+        "vendor": "deepseek",
+        "date": "2026-06-28",
+        "type": "开放权重",
+        "summary": "DeepSeek（深度求索） 于 2026-06-28 在官方 Hugging Face 组织发布 dflash_qwen3_14b_block7。",
+        "sourceName": "DeepSeek 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/deepseek-ai/dflash_qwen3_14b_block7",
+        "modelSlug": "dflash-qwen3-14b-block7"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "dflash-qwen3-8b-block7",
+      "before": null,
+      "after": {
+        "slug": "dflash-qwen3-8b-block7",
+        "name": "dflash_qwen3_8b_block7",
+        "vendor": "deepseek",
+        "series": "dflash",
+        "releaseDate": "2026-06-28",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "DeepSeek（深度求索） 于 2026-06-28 在官方 Hugging Face 组织发布 dflash_qwen3_8b_block7。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/deepseek-ai/dflash_qwen3_8b_block7",
+        "sourceName": "DeepSeek 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "deepseek-dflash-qwen3-8b-block7",
+      "before": null,
+      "after": {
+        "id": "deepseek-dflash-qwen3-8b-block7",
+        "name": "dflash_qwen3_8b_block7",
+        "vendor": "deepseek",
+        "date": "2026-06-28",
+        "type": "开放权重",
+        "summary": "DeepSeek（深度求索） 于 2026-06-28 在官方 Hugging Face 组织发布 dflash_qwen3_8b_block7。",
+        "sourceName": "DeepSeek 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/deepseek-ai/dflash_qwen3_8b_block7",
+        "modelSlug": "dflash-qwen3-8b-block7"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "dflash-qwen3-4b-block7",
+      "before": null,
+      "after": {
+        "slug": "dflash-qwen3-4b-block7",
+        "name": "dflash_qwen3_4b_block7",
+        "vendor": "deepseek",
+        "series": "dflash",
+        "releaseDate": "2026-06-28",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "DeepSeek（深度求索） 于 2026-06-28 在官方 Hugging Face 组织发布 dflash_qwen3_4b_block7。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/deepseek-ai/dflash_qwen3_4b_block7",
+        "sourceName": "DeepSeek 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "deepseek-dflash-qwen3-4b-block7",
+      "before": null,
+      "after": {
+        "id": "deepseek-dflash-qwen3-4b-block7",
+        "name": "dflash_qwen3_4b_block7",
+        "vendor": "deepseek",
+        "date": "2026-06-28",
+        "type": "开放权重",
+        "summary": "DeepSeek（深度求索） 于 2026-06-28 在官方 Hugging Face 组织发布 dflash_qwen3_4b_block7。",
+        "sourceName": "DeepSeek 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/deepseek-ai/dflash_qwen3_4b_block7",
+        "modelSlug": "dflash-qwen3-4b-block7"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "dspark-gemma4-12b-block7",
+      "before": null,
+      "after": {
+        "slug": "dspark-gemma4-12b-block7",
+        "name": "dspark_gemma4_12b_block7",
+        "vendor": "deepseek",
+        "series": "dspark",
+        "releaseDate": "2026-06-28",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "DeepSeek（深度求索） 于 2026-06-28 在官方 Hugging Face 组织发布 dspark_gemma4_12b_block7。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/deepseek-ai/dspark_gemma4_12b_block7",
+        "sourceName": "DeepSeek 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "deepseek-dspark-gemma4-12b-block7",
+      "before": null,
+      "after": {
+        "id": "deepseek-dspark-gemma4-12b-block7",
+        "name": "dspark_gemma4_12b_block7",
+        "vendor": "deepseek",
+        "date": "2026-06-28",
+        "type": "开放权重",
+        "summary": "DeepSeek（深度求索） 于 2026-06-28 在官方 Hugging Face 组织发布 dspark_gemma4_12b_block7。",
+        "sourceName": "DeepSeek 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/deepseek-ai/dspark_gemma4_12b_block7",
+        "modelSlug": "dspark-gemma4-12b-block7"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "dspark-qwen3-14b-block7",
+      "before": null,
+      "after": {
+        "slug": "dspark-qwen3-14b-block7",
+        "name": "dspark_qwen3_14b_block7",
+        "vendor": "deepseek",
+        "series": "dspark",
+        "releaseDate": "2026-06-28",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "DeepSeek（深度求索） 于 2026-06-28 在官方 Hugging Face 组织发布 dspark_qwen3_14b_block7。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/deepseek-ai/dspark_qwen3_14b_block7",
+        "sourceName": "DeepSeek 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "deepseek-dspark-qwen3-14b-block7",
+      "before": null,
+      "after": {
+        "id": "deepseek-dspark-qwen3-14b-block7",
+        "name": "dspark_qwen3_14b_block7",
+        "vendor": "deepseek",
+        "date": "2026-06-28",
+        "type": "开放权重",
+        "summary": "DeepSeek（深度求索） 于 2026-06-28 在官方 Hugging Face 组织发布 dspark_qwen3_14b_block7。",
+        "sourceName": "DeepSeek 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/deepseek-ai/dspark_qwen3_14b_block7",
+        "modelSlug": "dspark-qwen3-14b-block7"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "dspark-qwen3-8b-block7",
+      "before": null,
+      "after": {
+        "slug": "dspark-qwen3-8b-block7",
+        "name": "dspark_qwen3_8b_block7",
+        "vendor": "deepseek",
+        "series": "dspark",
+        "releaseDate": "2026-06-28",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "DeepSeek（深度求索） 于 2026-06-28 在官方 Hugging Face 组织发布 dspark_qwen3_8b_block7。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/deepseek-ai/dspark_qwen3_8b_block7",
+        "sourceName": "DeepSeek 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "deepseek-dspark-qwen3-8b-block7",
+      "before": null,
+      "after": {
+        "id": "deepseek-dspark-qwen3-8b-block7",
+        "name": "dspark_qwen3_8b_block7",
+        "vendor": "deepseek",
+        "date": "2026-06-28",
+        "type": "开放权重",
+        "summary": "DeepSeek（深度求索） 于 2026-06-28 在官方 Hugging Face 组织发布 dspark_qwen3_8b_block7。",
+        "sourceName": "DeepSeek 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/deepseek-ai/dspark_qwen3_8b_block7",
+        "modelSlug": "dspark-qwen3-8b-block7"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "updated",
+      "key": "grok-4-7",
+      "before": {
+        "slug": "grok-4-7",
+        "name": "Grok 4.7",
+        "vendor": "xai",
+        "releaseDate": "2026-10-28",
+        "summary": "Grok 4.7 在综合榜得分 35（Xhigh 推理档），编程 73.1、推理 82.7。",
+        "highlights": [
+          "综合榜 35 分",
+          "提供 Xhigh 推理强度档位"
+        ],
+        "series": "Grok",
+        "category": "推理",
+        "officialUrl": "https://docs.x.ai/docs/models",
+        "sourceName": "xAI 模型文档"
+      },
+      "after": {
+        "slug": "grok-4-7",
+        "name": "Grok 4.7",
+        "vendor": "xai",
+        "releaseDate": "2026-10-28",
+        "summary": "Grok 4.7 在综合榜得分 35（Xhigh 推理档），编程 73.1、推理 82.7。",
+        "highlights": [
+          "综合榜 35 分",
+          "提供 Xhigh 推理强度档位"
+        ],
+        "series": "Grok",
+        "category": "推理",
+        "officialUrl": "https://docs.x.ai/docs/models",
+        "sourceName": "xAI 模型文档",
+        "releaseType": "正式发布"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "xai-introducing-grok-4-7-spacex-super-intelligence",
+      "before": null,
+      "after": {
+        "id": "xai-introducing-grok-4-7-spacex-super-intelligence",
+        "name": "Introducing Grok 4.7 | SpaceX Super Intelligence",
+        "vendor": "xai",
+        "date": "2026-09-21",
+        "type": "正式发布",
+        "summary": "xAI（Grok） 于 2026-09-21 发布 Grok 4.7，官方公告标题为《Introducing Grok 4.7 | SpaceX Super Intelligence》。",
+        "sourceName": "xAI 官方模型文档",
+        "sourceUrl": "https://x.ai/news/grok-4-7",
+        "modelSlug": "grok-4-7"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "mistral-introducing-mistral-large-4-mistral",
+      "before": null,
+      "after": {
+        "id": "mistral-introducing-mistral-large-4-mistral",
+        "name": "Introducing Mistral Large 4 | Mistral",
+        "vendor": "mistral",
+        "date": "2026-10-06",
+        "type": "正式发布",
+        "summary": "Mistral AI 于 2026-10-06 发布 Mistral Large 4，官方公告标题为《Introducing Mistral Large 4 | Mistral》。",
+        "sourceName": "Mistral AI 官方新闻",
+        "sourceUrl": "https://mistral.ai/news/mistral-large-4/",
+        "modelSlug": "mistral-large-4"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "mistral-multimodal-embed-1b",
+      "before": null,
+      "after": {
+        "slug": "mistral-multimodal-embed-1b",
+        "name": "Mistral-Multimodal-Embed-1B",
+        "vendor": "mistral",
+        "series": "Mistral",
+        "category": "多模态",
+        "releaseDate": "2026-11-18",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "Mistral AI 于 2026-11-18 在官方 Hugging Face 组织发布 Mistral-Multimodal-Embed-1B。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
+        "sourceName": "Mistral AI 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "mistral-mistral-multimodal-embed-1b",
+      "before": null,
+      "after": {
+        "id": "mistral-mistral-multimodal-embed-1b",
+        "name": "Mistral-Multimodal-Embed-1B",
+        "vendor": "mistral",
+        "date": "2026-11-18",
+        "type": "开放权重",
+        "summary": "Mistral AI 于 2026-11-18 在官方 Hugging Face 组织发布 Mistral-Multimodal-Embed-1B。",
+        "sourceName": "Mistral AI 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
+        "modelSlug": "mistral-multimodal-embed-1b"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "mistral-large-4-1t-a52b-nvfp4",
+      "before": null,
+      "after": {
+        "slug": "mistral-large-4-1t-a52b-nvfp4",
+        "name": "Mistral-Large-4-1T-A52B-NVFP4",
+        "vendor": "mistral",
+        "series": "Mistral",
+        "releaseDate": "2026-10-15",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "Mistral AI 于 2026-10-15 在官方 Hugging Face 组织发布 Mistral-Large-4-1T-A52B-NVFP4。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B-NVFP4",
+        "sourceName": "Mistral AI 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "mistral-mistral-large-4-1t-a52b-nvfp4",
+      "before": null,
+      "after": {
+        "id": "mistral-mistral-large-4-1t-a52b-nvfp4",
+        "name": "Mistral-Large-4-1T-A52B-NVFP4",
+        "vendor": "mistral",
+        "date": "2026-10-15",
+        "type": "开放权重",
+        "summary": "Mistral AI 于 2026-10-15 在官方 Hugging Face 组织发布 Mistral-Large-4-1T-A52B-NVFP4。",
+        "sourceName": "Mistral AI 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B-NVFP4",
+        "modelSlug": "mistral-large-4-1t-a52b-nvfp4"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "timestral-123m",
+      "before": null,
+      "after": {
+        "slug": "timestral-123m",
+        "name": "Timestral-123M",
+        "vendor": "mistral",
+        "series": "Timestral",
+        "releaseDate": "2026-10-14",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "Mistral AI 于 2026-10-14 在官方 Hugging Face 组织发布 Timestral-123M。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/mistralai/Timestral-123M",
+        "sourceName": "Mistral AI 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "mistral-timestral-123m",
+      "before": null,
+      "after": {
+        "id": "mistral-timestral-123m",
+        "name": "Timestral-123M",
+        "vendor": "mistral",
+        "date": "2026-10-14",
+        "type": "开放权重",
+        "summary": "Mistral AI 于 2026-10-14 在官方 Hugging Face 组织发布 Timestral-123M。",
+        "sourceName": "Mistral AI 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/mistralai/Timestral-123M",
+        "modelSlug": "timestral-123m"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "timestral-28m",
+      "before": null,
+      "after": {
+        "slug": "timestral-28m",
+        "name": "Timestral-28M",
+        "vendor": "mistral",
+        "series": "Timestral",
+        "releaseDate": "2026-10-14",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "Mistral AI 于 2026-10-14 在官方 Hugging Face 组织发布 Timestral-28M。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/mistralai/Timestral-28M",
+        "sourceName": "Mistral AI 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "mistral-timestral-28m",
+      "before": null,
+      "after": {
+        "id": "mistral-timestral-28m",
+        "name": "Timestral-28M",
+        "vendor": "mistral",
+        "date": "2026-10-14",
+        "type": "开放权重",
+        "summary": "Mistral AI 于 2026-10-14 在官方 Hugging Face 组织发布 Timestral-28M。",
+        "sourceName": "Mistral AI 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/mistralai/Timestral-28M",
+        "modelSlug": "timestral-28m"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "timestral-5m",
+      "before": null,
+      "after": {
+        "slug": "timestral-5m",
+        "name": "Timestral-5M",
+        "vendor": "mistral",
+        "series": "Timestral",
+        "releaseDate": "2026-10-14",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "Mistral AI 于 2026-10-14 在官方 Hugging Face 组织发布 Timestral-5M。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/mistralai/Timestral-5M",
+        "sourceName": "Mistral AI 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "mistral-timestral-5m",
+      "before": null,
+      "after": {
+        "id": "mistral-timestral-5m",
+        "name": "Timestral-5M",
+        "vendor": "mistral",
+        "date": "2026-10-14",
+        "type": "开放权重",
+        "summary": "Mistral AI 于 2026-10-14 在官方 Hugging Face 组织发布 Timestral-5M。",
+        "sourceName": "Mistral AI 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/mistralai/Timestral-5M",
+        "modelSlug": "timestral-5m"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "timestral-209m",
+      "before": null,
+      "after": {
+        "slug": "timestral-209m",
+        "name": "Timestral-209M",
+        "vendor": "mistral",
+        "series": "Timestral",
+        "releaseDate": "2026-10-14",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "Mistral AI 于 2026-10-14 在官方 Hugging Face 组织发布 Timestral-209M。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/mistralai/Timestral-209M",
+        "sourceName": "Mistral AI 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "mistral-timestral-209m",
+      "before": null,
+      "after": {
+        "id": "mistral-timestral-209m",
+        "name": "Timestral-209M",
+        "vendor": "mistral",
+        "date": "2026-10-14",
+        "type": "开放权重",
+        "summary": "Mistral AI 于 2026-10-14 在官方 Hugging Face 组织发布 Timestral-209M。",
+        "sourceName": "Mistral AI 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/mistralai/Timestral-209M",
+        "modelSlug": "timestral-209m"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "voxtral-mini-4b-realtime-arabic",
+      "before": null,
+      "after": {
+        "slug": "voxtral-mini-4b-realtime-arabic",
+        "name": "Voxtral-Mini-4B-Realtime-Arabic",
+        "vendor": "mistral",
+        "series": "Voxtral",
+        "category": "多模态",
+        "releaseDate": "2026-10-08",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "Mistral AI 于 2026-10-08 在官方 Hugging Face 组织发布 Voxtral-Mini-4B-Realtime-Arabic。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-Arabic",
+        "sourceName": "Mistral AI 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "mistral-voxtral-mini-4b-realtime-arabic",
+      "before": null,
+      "after": {
+        "id": "mistral-voxtral-mini-4b-realtime-arabic",
+        "name": "Voxtral-Mini-4B-Realtime-Arabic",
+        "vendor": "mistral",
+        "date": "2026-10-08",
+        "type": "开放权重",
+        "summary": "Mistral AI 于 2026-10-08 在官方 Hugging Face 组织发布 Voxtral-Mini-4B-Realtime-Arabic。",
+        "sourceName": "Mistral AI 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-Arabic",
+        "modelSlug": "voxtral-mini-4b-realtime-arabic"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "mistral-large-4-1t-a52b",
+      "before": null,
+      "after": {
+        "slug": "mistral-large-4-1t-a52b",
+        "name": "Mistral-Large-4-1T-A52B",
+        "vendor": "mistral",
+        "series": "Mistral",
+        "releaseDate": "2026-09-30",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "Mistral AI 于 2026-09-30 在官方 Hugging Face 组织发布 Mistral-Large-4-1T-A52B。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B",
+        "sourceName": "Mistral AI 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "mistral-mistral-large-4-1t-a52b",
+      "before": null,
+      "after": {
+        "id": "mistral-mistral-large-4-1t-a52b",
+        "name": "Mistral-Large-4-1T-A52B",
+        "vendor": "mistral",
+        "date": "2026-09-30",
+        "type": "开放权重",
+        "summary": "Mistral AI 于 2026-09-30 在官方 Hugging Face 组织发布 Mistral-Large-4-1T-A52B。",
+        "sourceName": "Mistral AI 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B",
+        "modelSlug": "mistral-large-4-1t-a52b"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "shieldstral-1-0-3b",
+      "before": null,
+      "after": {
+        "slug": "shieldstral-1-0-3b",
+        "name": "Shieldstral-1.0-3B",
+        "vendor": "mistral",
+        "series": "Shieldstral",
+        "releaseDate": "2026-07-16",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "Mistral AI 于 2026-07-16 在官方 Hugging Face 组织发布 Shieldstral-1.0-3B。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/mistralai/Shieldstral-1.0-3B",
+        "sourceName": "Mistral AI 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "mistral-shieldstral-1-0-3b",
+      "before": null,
+      "after": {
+        "id": "mistral-shieldstral-1-0-3b",
+        "name": "Shieldstral-1.0-3B",
+        "vendor": "mistral",
+        "date": "2026-07-16",
+        "type": "开放权重",
+        "summary": "Mistral AI 于 2026-07-16 在官方 Hugging Face 组织发布 Shieldstral-1.0-3B。",
+        "sourceName": "Mistral AI 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/mistralai/Shieldstral-1.0-3B",
+        "modelSlug": "shieldstral-1-0-3b"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "leanstral-1-5-119b-a6b",
+      "before": null,
+      "after": {
+        "slug": "leanstral-1-5-119b-a6b",
+        "name": "Leanstral-1.5-119B-A6B",
+        "vendor": "mistral",
+        "series": "Leanstral",
+        "releaseDate": "2026-07-01",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "Mistral AI 于 2026-07-01 在官方 Hugging Face 组织发布 Leanstral-1.5-119B-A6B。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/mistralai/Leanstral-1.5-119B-A6B",
+        "sourceName": "Mistral AI 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "mistral-leanstral-1-5-119b-a6b",
+      "before": null,
+      "after": {
+        "id": "mistral-leanstral-1-5-119b-a6b",
+        "name": "Leanstral-1.5-119B-A6B",
+        "vendor": "mistral",
+        "date": "2026-07-01",
+        "type": "开放权重",
+        "summary": "Mistral AI 于 2026-07-01 在官方 Hugging Face 组织发布 Leanstral-1.5-119B-A6B。",
+        "sourceName": "Mistral AI 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/mistralai/Leanstral-1.5-119B-A6B",
+        "modelSlug": "leanstral-1-5-119b-a6b"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "glm-5-3-flash-bf16",
+      "before": null,
+      "after": {
+        "slug": "glm-5-3-flash-bf16",
+        "name": "GLM-5.3-Flash-BF16",
+        "vendor": "zai",
+        "series": "GLM",
+        "releaseDate": "2026-08-25",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "Z.ai（智谱 GLM） 于 2026-08-25 在官方 Hugging Face 组织发布 GLM-5.3-Flash-BF16。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/zai-org/GLM-5.3-Flash-BF16",
+        "sourceName": "Z.ai 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "zai-glm-5-3-flash-bf16",
+      "before": null,
+      "after": {
+        "id": "zai-glm-5-3-flash-bf16",
+        "name": "GLM-5.3-Flash-BF16",
+        "vendor": "zai",
+        "date": "2026-08-25",
+        "type": "开放权重",
+        "summary": "Z.ai（智谱 GLM） 于 2026-08-25 在官方 Hugging Face 组织发布 GLM-5.3-Flash-BF16。",
+        "sourceName": "Z.ai 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/zai-org/GLM-5.3-Flash-BF16",
+        "modelSlug": "glm-5-3-flash-bf16"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "glm-5-3-bf16",
+      "before": null,
+      "after": {
+        "slug": "glm-5-3-bf16",
+        "name": "GLM-5.3-BF16",
+        "vendor": "zai",
+        "series": "GLM",
+        "releaseDate": "2026-08-25",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "Z.ai（智谱 GLM） 于 2026-08-25 在官方 Hugging Face 组织发布 GLM-5.3-BF16。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/zai-org/GLM-5.3-BF16",
+        "sourceName": "Z.ai 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "zai-glm-5-3-bf16",
+      "before": null,
+      "after": {
+        "id": "zai-glm-5-3-bf16",
+        "name": "GLM-5.3-BF16",
+        "vendor": "zai",
+        "date": "2026-08-25",
+        "type": "开放权重",
+        "summary": "Z.ai（智谱 GLM） 于 2026-08-25 在官方 Hugging Face 组织发布 GLM-5.3-BF16。",
+        "sourceName": "Z.ai 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/zai-org/GLM-5.3-BF16",
+        "modelSlug": "glm-5-3-bf16"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "zai-glm-5-3-flash",
+      "before": null,
+      "after": {
+        "id": "zai-glm-5-3-flash",
+        "name": "GLM-5.3-Flash",
+        "vendor": "zai",
+        "date": "2026-08-25",
+        "type": "开放权重",
+        "summary": "Z.ai（智谱 GLM） 于 2026-08-25 在官方 Hugging Face 组织发布 GLM-5.3-Flash。",
+        "sourceName": "Z.ai 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/zai-org/GLM-5.3-Flash",
+        "modelSlug": "glm-5-3-flash"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "glm-5-3",
+      "before": null,
+      "after": {
+        "slug": "glm-5-3",
+        "name": "GLM-5.3",
+        "vendor": "zai",
+        "series": "GLM",
+        "releaseDate": "2026-08-25",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "Z.ai（智谱 GLM） 于 2026-08-25 在官方 Hugging Face 组织发布 GLM-5.3。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/zai-org/GLM-5.3",
+        "sourceName": "Z.ai 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "zai-glm-5-3",
+      "before": null,
+      "after": {
+        "id": "zai-glm-5-3",
+        "name": "GLM-5.3",
+        "vendor": "zai",
+        "date": "2026-08-25",
+        "type": "开放权重",
+        "summary": "Z.ai（智谱 GLM） 于 2026-08-25 在官方 Hugging Face 组织发布 GLM-5.3。",
+        "sourceName": "Z.ai 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/zai-org/GLM-5.3",
+        "modelSlug": "glm-5-3"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "glm-5-2",
+      "before": null,
+      "after": {
+        "slug": "glm-5-2",
+        "name": "GLM-5.2",
+        "vendor": "zai",
+        "series": "GLM",
+        "releaseDate": "2026-06-16",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "Z.ai（智谱 GLM） 于 2026-06-16 在官方 Hugging Face 组织发布 GLM-5.2。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/zai-org/GLM-5.2",
+        "sourceName": "Z.ai 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "zai-glm-5-2",
+      "before": null,
+      "after": {
+        "id": "zai-glm-5-2",
+        "name": "GLM-5.2",
+        "vendor": "zai",
+        "date": "2026-06-16",
+        "type": "开放权重",
+        "summary": "Z.ai（智谱 GLM） 于 2026-06-16 在官方 Hugging Face 组织发布 GLM-5.2。",
+        "sourceName": "Z.ai 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/zai-org/GLM-5.2",
+        "modelSlug": "glm-5-2"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "egohand-v2-ea",
+      "before": null,
+      "after": {
+        "slug": "egohand-v2-ea",
+        "name": "EgoHand-v2-EA",
+        "vendor": "nvidia",
+        "series": "EgoHand",
+        "releaseDate": "2026-12-11",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "NVIDIA 于 2026-12-11 在官方 Hugging Face 组织发布 EgoHand-v2-EA。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/nvidia/EgoHand-v2-EA",
+        "sourceName": "NVIDIA 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "nvidia-egohand-v2-ea",
+      "before": null,
+      "after": {
+        "id": "nvidia-egohand-v2-ea",
+        "name": "EgoHand-v2-EA",
+        "vendor": "nvidia",
+        "date": "2026-12-11",
+        "type": "开放权重",
+        "summary": "NVIDIA 于 2026-12-11 在官方 Hugging Face 组织发布 EgoHand-v2-EA。",
+        "sourceName": "NVIDIA 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/nvidia/EgoHand-v2-EA",
+        "modelSlug": "egohand-v2-ea"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "nv-kermt-70m-v2-1",
+      "before": null,
+      "after": {
+        "slug": "nv-kermt-70m-v2-1",
+        "name": "NV-KERMT-70M-v2-1",
+        "vendor": "nvidia",
+        "series": "NV",
+        "releaseDate": "2026-12-11",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "NVIDIA 于 2026-12-11 在官方 Hugging Face 组织发布 NV-KERMT-70M-v2-1。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/nvidia/NV-KERMT-70M-v2-1",
+        "sourceName": "NVIDIA 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "nvidia-nv-kermt-70m-v2-1",
+      "before": null,
+      "after": {
+        "id": "nvidia-nv-kermt-70m-v2-1",
+        "name": "NV-KERMT-70M-v2-1",
+        "vendor": "nvidia",
+        "date": "2026-12-11",
+        "type": "开放权重",
+        "summary": "NVIDIA 于 2026-12-11 在官方 Hugging Face 组织发布 NV-KERMT-70M-v2-1。",
+        "sourceName": "NVIDIA 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/nvidia/NV-KERMT-70M-v2-1",
+        "modelSlug": "nv-kermt-70m-v2-1"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "asenavln-4b",
+      "before": null,
+      "after": {
+        "slug": "asenavln-4b",
+        "name": "asenavln-4b",
+        "vendor": "nvidia",
+        "series": "asenavln",
+        "releaseDate": "2026-12-02",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "NVIDIA 于 2026-12-02 在官方 Hugging Face 组织发布 asenavln-4b。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/nvidia/asenavln-4b",
+        "sourceName": "NVIDIA 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "nvidia-asenavln-4b",
+      "before": null,
+      "after": {
+        "id": "nvidia-asenavln-4b",
+        "name": "asenavln-4b",
+        "vendor": "nvidia",
+        "date": "2026-12-02",
+        "type": "开放权重",
+        "summary": "NVIDIA 于 2026-12-02 在官方 Hugging Face 组织发布 asenavln-4b。",
+        "sourceName": "NVIDIA 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/nvidia/asenavln-4b",
+        "modelSlug": "asenavln-4b"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "alpamayo2-edge-robotics",
+      "before": null,
+      "after": {
+        "slug": "alpamayo2-edge-robotics",
+        "name": "Alpamayo2-Edge-Robotics",
+        "vendor": "nvidia",
+        "series": "Alpamayo",
+        "releaseDate": "2026-11-30",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "NVIDIA 于 2026-11-30 在官方 Hugging Face 组织发布 Alpamayo2-Edge-Robotics。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/nvidia/Alpamayo2-Edge-Robotics",
+        "sourceName": "NVIDIA 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "nvidia-alpamayo2-edge-robotics",
+      "before": null,
+      "after": {
+        "id": "nvidia-alpamayo2-edge-robotics",
+        "name": "Alpamayo2-Edge-Robotics",
+        "vendor": "nvidia",
+        "date": "2026-11-30",
+        "type": "开放权重",
+        "summary": "NVIDIA 于 2026-11-30 在官方 Hugging Face 组织发布 Alpamayo2-Edge-Robotics。",
+        "sourceName": "NVIDIA 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/nvidia/Alpamayo2-Edge-Robotics",
+        "modelSlug": "alpamayo2-edge-robotics"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "minimax-h3-nvfp4",
+      "before": null,
+      "after": {
+        "slug": "minimax-h3-nvfp4",
+        "name": "MiniMax-H3-NVFP4",
+        "vendor": "nvidia",
+        "series": "MiniMax",
+        "releaseDate": "2026-11-25",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "NVIDIA 于 2026-11-25 在官方 Hugging Face 组织发布 MiniMax-H3-NVFP4。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/nvidia/MiniMax-H3-NVFP4",
+        "sourceName": "NVIDIA 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "nvidia-minimax-h3-nvfp4",
+      "before": null,
+      "after": {
+        "id": "nvidia-minimax-h3-nvfp4",
+        "name": "MiniMax-H3-NVFP4",
+        "vendor": "nvidia",
+        "date": "2026-11-25",
+        "type": "开放权重",
+        "summary": "NVIDIA 于 2026-11-25 在官方 Hugging Face 组织发布 MiniMax-H3-NVFP4。",
+        "sourceName": "NVIDIA 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/nvidia/MiniMax-H3-NVFP4",
+        "modelSlug": "minimax-h3-nvfp4"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "codonfm-encodon-5b-cdwt-v1",
+      "before": null,
+      "after": {
+        "slug": "codonfm-encodon-5b-cdwt-v1",
+        "name": "CodonFM-Encodon-5B-CDWT-v1",
+        "vendor": "nvidia",
+        "series": "CodonFM",
+        "releaseDate": "2026-11-25",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "NVIDIA 于 2026-11-25 在官方 Hugging Face 组织发布 CodonFM-Encodon-5B-CDWT-v1。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/nvidia/CodonFM-Encodon-5B-CDWT-v1",
+        "sourceName": "NVIDIA 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "nvidia-codonfm-encodon-5b-cdwt-v1",
+      "before": null,
+      "after": {
+        "id": "nvidia-codonfm-encodon-5b-cdwt-v1",
+        "name": "CodonFM-Encodon-5B-CDWT-v1",
+        "vendor": "nvidia",
+        "date": "2026-11-25",
+        "type": "开放权重",
+        "summary": "NVIDIA 于 2026-11-25 在官方 Hugging Face 组织发布 CodonFM-Encodon-5B-CDWT-v1。",
+        "sourceName": "NVIDIA 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/nvidia/CodonFM-Encodon-5B-CDWT-v1",
+        "modelSlug": "codonfm-encodon-5b-cdwt-v1"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "codonfm-encodon-5b-v1",
+      "before": null,
+      "after": {
+        "slug": "codonfm-encodon-5b-v1",
+        "name": "CodonFM-Encodon-5B-v1",
+        "vendor": "nvidia",
+        "series": "CodonFM",
+        "releaseDate": "2026-11-24",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "NVIDIA 于 2026-11-24 在官方 Hugging Face 组织发布 CodonFM-Encodon-5B-v1。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/nvidia/CodonFM-Encodon-5B-v1",
+        "sourceName": "NVIDIA 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "nvidia-codonfm-encodon-5b-v1",
+      "before": null,
+      "after": {
+        "id": "nvidia-codonfm-encodon-5b-v1",
+        "name": "CodonFM-Encodon-5B-v1",
+        "vendor": "nvidia",
+        "date": "2026-11-24",
+        "type": "开放权重",
+        "summary": "NVIDIA 于 2026-11-24 在官方 Hugging Face 组织发布 CodonFM-Encodon-5B-v1。",
+        "sourceName": "NVIDIA 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/nvidia/CodonFM-Encodon-5B-v1",
+        "modelSlug": "codonfm-encodon-5b-v1"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "nvidia-nemotron-3-5-bolt-e2b-bf16",
+      "before": null,
+      "after": {
+        "slug": "nvidia-nemotron-3-5-bolt-e2b-bf16",
+        "name": "NVIDIA-Nemotron-3.5-Bolt-E2B-BF16",
+        "vendor": "nvidia",
+        "series": "NVIDIA",
+        "releaseDate": "2026-11-18",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "NVIDIA 于 2026-11-18 在官方 Hugging Face 组织发布 NVIDIA-Nemotron-3.5-Bolt-E2B-BF16。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16",
+        "sourceName": "NVIDIA 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "nvidia-nvidia-nemotron-3-5-bolt-e2b-bf16",
+      "before": null,
+      "after": {
+        "id": "nvidia-nvidia-nemotron-3-5-bolt-e2b-bf16",
+        "name": "NVIDIA-Nemotron-3.5-Bolt-E2B-BF16",
+        "vendor": "nvidia",
+        "date": "2026-11-18",
+        "type": "开放权重",
+        "summary": "NVIDIA 于 2026-11-18 在官方 Hugging Face 组织发布 NVIDIA-Nemotron-3.5-Bolt-E2B-BF16。",
+        "sourceName": "NVIDIA 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16",
+        "modelSlug": "nvidia-nemotron-3-5-bolt-e2b-bf16"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "nvidia-nemotron-3-5-bolt-e2b-2gb",
+      "before": null,
+      "after": {
+        "slug": "nvidia-nemotron-3-5-bolt-e2b-2gb",
+        "name": "NVIDIA-Nemotron-3.5-Bolt-E2B-2GB",
+        "vendor": "nvidia",
+        "series": "NVIDIA",
+        "releaseDate": "2026-11-18",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "NVIDIA 于 2026-11-18 在官方 Hugging Face 组织发布 NVIDIA-Nemotron-3.5-Bolt-E2B-2GB。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB",
+        "sourceName": "NVIDIA 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "nvidia-nvidia-nemotron-3-5-bolt-e2b-2gb",
+      "before": null,
+      "after": {
+        "id": "nvidia-nvidia-nemotron-3-5-bolt-e2b-2gb",
+        "name": "NVIDIA-Nemotron-3.5-Bolt-E2B-2GB",
+        "vendor": "nvidia",
+        "date": "2026-11-18",
+        "type": "开放权重",
+        "summary": "NVIDIA 于 2026-11-18 在官方 Hugging Face 组织发布 NVIDIA-Nemotron-3.5-Bolt-E2B-2GB。",
+        "sourceName": "NVIDIA 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB",
+        "modelSlug": "nvidia-nemotron-3-5-bolt-e2b-2gb"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "nemotron-3-5-rerank-1b-nvfp4",
+      "before": null,
+      "after": {
+        "slug": "nemotron-3-5-rerank-1b-nvfp4",
+        "name": "Nemotron-3.5-Rerank-1B-NVFP4",
+        "vendor": "nvidia",
+        "series": "Nemotron",
+        "releaseDate": "2026-11-18",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "NVIDIA 于 2026-11-18 在官方 Hugging Face 组织发布 Nemotron-3.5-Rerank-1B-NVFP4。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-NVFP4",
+        "sourceName": "NVIDIA 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "nvidia-nemotron-3-5-rerank-1b-nvfp4",
+      "before": null,
+      "after": {
+        "id": "nvidia-nemotron-3-5-rerank-1b-nvfp4",
+        "name": "Nemotron-3.5-Rerank-1B-NVFP4",
+        "vendor": "nvidia",
+        "date": "2026-11-18",
+        "type": "开放权重",
+        "summary": "NVIDIA 于 2026-11-18 在官方 Hugging Face 组织发布 Nemotron-3.5-Rerank-1B-NVFP4。",
+        "sourceName": "NVIDIA 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-NVFP4",
+        "modelSlug": "nemotron-3-5-rerank-1b-nvfp4"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "mimo-v2-6-flash-rl-nvfp4",
+      "before": null,
+      "after": {
+        "slug": "mimo-v2-6-flash-rl-nvfp4",
+        "name": "MiMo-V2.6-Flash-RL-NVFP4",
+        "vendor": "nvidia",
+        "series": "MiMo",
+        "releaseDate": "2026-11-17",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "NVIDIA 于 2026-11-17 在官方 Hugging Face 组织发布 MiMo-V2.6-Flash-RL-NVFP4。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/nvidia/MiMo-V2.6-Flash-RL-NVFP4",
+        "sourceName": "NVIDIA 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "nvidia-mimo-v2-6-flash-rl-nvfp4",
+      "before": null,
+      "after": {
+        "id": "nvidia-mimo-v2-6-flash-rl-nvfp4",
+        "name": "MiMo-V2.6-Flash-RL-NVFP4",
+        "vendor": "nvidia",
+        "date": "2026-11-17",
+        "type": "开放权重",
+        "summary": "NVIDIA 于 2026-11-17 在官方 Hugging Face 组织发布 MiMo-V2.6-Flash-RL-NVFP4。",
+        "sourceName": "NVIDIA 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/nvidia/MiMo-V2.6-Flash-RL-NVFP4",
+        "modelSlug": "mimo-v2-6-flash-rl-nvfp4"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "north-mini-code-1-0-dspark",
+      "before": null,
+      "after": {
+        "slug": "north-mini-code-1-0-dspark",
+        "name": "North-Mini-Code-1.0-dspark",
+        "vendor": "cohere",
+        "series": "North",
+        "category": "编程",
+        "releaseDate": "2026-12-10",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "Cohere 于 2026-12-10 在官方 Hugging Face 组织发布 North-Mini-Code-1.0-dspark。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/CohereLabs/North-Mini-Code-1.0-dspark",
+        "sourceName": "Cohere 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "cohere-north-mini-code-1-0-dspark",
+      "before": null,
+      "after": {
+        "id": "cohere-north-mini-code-1-0-dspark",
+        "name": "North-Mini-Code-1.0-dspark",
+        "vendor": "cohere",
+        "date": "2026-12-10",
+        "type": "开放权重",
+        "summary": "Cohere 于 2026-12-10 在官方 Hugging Face 组织发布 North-Mini-Code-1.0-dspark。",
+        "sourceName": "Cohere 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/CohereLabs/North-Mini-Code-1.0-dspark",
+        "modelSlug": "north-mini-code-1-0-dspark"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "cohere-transcribe-2-0-nano-vllm",
+      "before": null,
+      "after": {
+        "slug": "cohere-transcribe-2-0-nano-vllm",
+        "name": "cohere-transcribe-2.0-nano-vllm",
+        "vendor": "cohere",
+        "series": "cohere",
+        "category": "语音",
+        "releaseDate": "2026-12-04",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "Cohere 于 2026-12-04 在官方 Hugging Face 组织发布 cohere-transcribe-2.0-nano-vllm。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano-vllm",
+        "sourceName": "Cohere 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "cohere-cohere-transcribe-2-0-nano-vllm",
+      "before": null,
+      "after": {
+        "id": "cohere-cohere-transcribe-2-0-nano-vllm",
+        "name": "cohere-transcribe-2.0-nano-vllm",
+        "vendor": "cohere",
+        "date": "2026-12-04",
+        "type": "开放权重",
+        "summary": "Cohere 于 2026-12-04 在官方 Hugging Face 组织发布 cohere-transcribe-2.0-nano-vllm。",
+        "sourceName": "Cohere 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano-vllm",
+        "modelSlug": "cohere-transcribe-2-0-nano-vllm"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "cohere-transcribe-2-0-vllm",
+      "before": null,
+      "after": {
+        "slug": "cohere-transcribe-2-0-vllm",
+        "name": "cohere-transcribe-2.0-vllm",
+        "vendor": "cohere",
+        "series": "cohere",
+        "category": "语音",
+        "releaseDate": "2026-12-04",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "Cohere 于 2026-12-04 在官方 Hugging Face 组织发布 cohere-transcribe-2.0-vllm。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-vllm",
+        "sourceName": "Cohere 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "cohere-cohere-transcribe-2-0-vllm",
+      "before": null,
+      "after": {
+        "id": "cohere-cohere-transcribe-2-0-vllm",
+        "name": "cohere-transcribe-2.0-vllm",
+        "vendor": "cohere",
+        "date": "2026-12-04",
+        "type": "开放权重",
+        "summary": "Cohere 于 2026-12-04 在官方 Hugging Face 组织发布 cohere-transcribe-2.0-vllm。",
+        "sourceName": "Cohere 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-vllm",
+        "modelSlug": "cohere-transcribe-2-0-vllm"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "cohere-transcribe-2-0-nano",
+      "before": null,
+      "after": {
+        "slug": "cohere-transcribe-2-0-nano",
+        "name": "cohere-transcribe-2.0-nano",
+        "vendor": "cohere",
+        "series": "cohere",
+        "category": "语音",
+        "releaseDate": "2026-12-04",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "Cohere 于 2026-12-04 在官方 Hugging Face 组织发布 cohere-transcribe-2.0-nano。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+        "sourceName": "Cohere 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "cohere-cohere-transcribe-2-0-nano",
+      "before": null,
+      "after": {
+        "id": "cohere-cohere-transcribe-2-0-nano",
+        "name": "cohere-transcribe-2.0-nano",
+        "vendor": "cohere",
+        "date": "2026-12-04",
+        "type": "开放权重",
+        "summary": "Cohere 于 2026-12-04 在官方 Hugging Face 组织发布 cohere-transcribe-2.0-nano。",
+        "sourceName": "Cohere 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+        "modelSlug": "cohere-transcribe-2-0-nano"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "cohere-transcribe-2-0",
+      "before": null,
+      "after": {
+        "slug": "cohere-transcribe-2-0",
+        "name": "cohere-transcribe-2.0",
+        "vendor": "cohere",
+        "series": "cohere",
+        "category": "语音",
+        "releaseDate": "2026-12-04",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "Cohere 于 2026-12-04 在官方 Hugging Face 组织发布 cohere-transcribe-2.0。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+        "sourceName": "Cohere 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "cohere-cohere-transcribe-2-0",
+      "before": null,
+      "after": {
+        "id": "cohere-cohere-transcribe-2-0",
+        "name": "cohere-transcribe-2.0",
+        "vendor": "cohere",
+        "date": "2026-12-04",
+        "type": "开放权重",
+        "summary": "Cohere 于 2026-12-04 在官方 Hugging Face 组织发布 cohere-transcribe-2.0。",
+        "sourceName": "Cohere 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+        "modelSlug": "cohere-transcribe-2-0"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "tiny-aya-base-32k",
+      "before": null,
+      "after": {
+        "slug": "tiny-aya-base-32k",
+        "name": "tiny-aya-base-32K",
+        "vendor": "cohere",
+        "series": "tiny",
+        "releaseDate": "2026-09-08",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "Cohere 于 2026-09-08 在官方 Hugging Face 组织发布 tiny-aya-base-32K。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/CohereLabs/tiny-aya-base-32K",
+        "sourceName": "Cohere 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "cohere-tiny-aya-base-32k",
+      "before": null,
+      "after": {
+        "id": "cohere-tiny-aya-base-32k",
+        "name": "tiny-aya-base-32K",
+        "vendor": "cohere",
+        "date": "2026-09-08",
+        "type": "开放权重",
+        "summary": "Cohere 于 2026-09-08 在官方 Hugging Face 组织发布 tiny-aya-base-32K。",
+        "sourceName": "Cohere 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/CohereLabs/tiny-aya-base-32K",
+        "modelSlug": "tiny-aya-base-32k"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "tiny-aya-l2-thinker",
+      "before": null,
+      "after": {
+        "slug": "tiny-aya-l2-thinker",
+        "name": "tiny-aya-l2-thinker",
+        "vendor": "cohere",
+        "series": "tiny",
+        "releaseDate": "2026-09-02",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "Cohere 于 2026-09-02 在官方 Hugging Face 组织发布 tiny-aya-l2-thinker。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/CohereLabs/tiny-aya-l2-thinker",
+        "sourceName": "Cohere 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "cohere-tiny-aya-l2-thinker",
+      "before": null,
+      "after": {
+        "id": "cohere-tiny-aya-l2-thinker",
+        "name": "tiny-aya-l2-thinker",
+        "vendor": "cohere",
+        "date": "2026-09-02",
+        "type": "开放权重",
+        "summary": "Cohere 于 2026-09-02 在官方 Hugging Face 组织发布 tiny-aya-l2-thinker。",
+        "sourceName": "Cohere 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/CohereLabs/tiny-aya-l2-thinker",
+        "modelSlug": "tiny-aya-l2-thinker"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "north-small-translate-1-0-w4a16",
+      "before": null,
+      "after": {
+        "slug": "north-small-translate-1-0-w4a16",
+        "name": "North-Small-Translate-1.0-w4a16",
+        "vendor": "cohere",
+        "series": "North",
+        "releaseDate": "2026-08-14",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "Cohere 于 2026-08-14 在官方 Hugging Face 组织发布 North-Small-Translate-1.0-w4a16。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/CohereLabs/North-Small-Translate-1.0-w4a16",
+        "sourceName": "Cohere 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "cohere-north-small-translate-1-0-w4a16",
+      "before": null,
+      "after": {
+        "id": "cohere-north-small-translate-1-0-w4a16",
+        "name": "North-Small-Translate-1.0-w4a16",
+        "vendor": "cohere",
+        "date": "2026-08-14",
+        "type": "开放权重",
+        "summary": "Cohere 于 2026-08-14 在官方 Hugging Face 组织发布 North-Small-Translate-1.0-w4a16。",
+        "sourceName": "Cohere 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/CohereLabs/North-Small-Translate-1.0-w4a16",
+        "modelSlug": "north-small-translate-1-0-w4a16"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "north-small-translate-1-0",
+      "before": null,
+      "after": {
+        "slug": "north-small-translate-1-0",
+        "name": "North-Small-Translate-1.0",
+        "vendor": "cohere",
+        "series": "North",
+        "releaseDate": "2026-08-14",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "Cohere 于 2026-08-14 在官方 Hugging Face 组织发布 North-Small-Translate-1.0。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/CohereLabs/North-Small-Translate-1.0",
+        "sourceName": "Cohere 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "cohere-north-small-translate-1-0",
+      "before": null,
+      "after": {
+        "id": "cohere-north-small-translate-1-0",
+        "name": "North-Small-Translate-1.0",
+        "vendor": "cohere",
+        "date": "2026-08-14",
+        "type": "开放权重",
+        "summary": "Cohere 于 2026-08-14 在官方 Hugging Face 组织发布 North-Small-Translate-1.0。",
+        "sourceName": "Cohere 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/CohereLabs/North-Small-Translate-1.0",
+        "modelSlug": "north-small-translate-1-0"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "north-micro-vision-instruct",
+      "before": null,
+      "after": {
+        "slug": "north-micro-vision-instruct",
+        "name": "North-Micro-Vision-Instruct",
+        "vendor": "cohere",
+        "series": "North-Micro-Vision-Instruct",
+        "category": "多模态",
+        "releaseDate": "2026-08-10",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "Cohere 于 2026-08-10 在官方 Hugging Face 组织发布 North-Micro-Vision-Instruct。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/CohereLabs/North-Micro-Vision-Instruct",
+        "sourceName": "Cohere 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "cohere-north-micro-vision-instruct",
+      "before": null,
+      "after": {
+        "id": "cohere-north-micro-vision-instruct",
+        "name": "North-Micro-Vision-Instruct",
+        "vendor": "cohere",
+        "date": "2026-08-10",
+        "type": "开放权重",
+        "summary": "Cohere 于 2026-08-10 在官方 Hugging Face 组织发布 North-Micro-Vision-Instruct。",
+        "sourceName": "Cohere 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/CohereLabs/North-Micro-Vision-Instruct",
+        "modelSlug": "north-micro-vision-instruct"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "north-mini-code-1-0-eagle",
+      "before": null,
+      "after": {
+        "slug": "north-mini-code-1-0-eagle",
+        "name": "North-Mini-Code-1.0-eagle",
+        "vendor": "cohere",
+        "series": "North",
+        "category": "编程",
+        "releaseDate": "2026-07-24",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "Cohere 于 2026-07-24 在官方 Hugging Face 组织发布 North-Mini-Code-1.0-eagle。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/CohereLabs/North-Mini-Code-1.0-eagle",
+        "sourceName": "Cohere 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "cohere-north-mini-code-1-0-eagle",
+      "before": null,
+      "after": {
+        "id": "cohere-north-mini-code-1-0-eagle",
+        "name": "North-Mini-Code-1.0-eagle",
+        "vendor": "cohere",
+        "date": "2026-07-24",
+        "type": "开放权重",
+        "summary": "Cohere 于 2026-07-24 在官方 Hugging Face 组织发布 North-Mini-Code-1.0-eagle。",
+        "sourceName": "Cohere 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/CohereLabs/North-Mini-Code-1.0-eagle",
+        "modelSlug": "north-mini-code-1-0-eagle"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "cohere-transcribe-arabic-07-2026",
+      "before": null,
+      "after": {
+        "slug": "cohere-transcribe-arabic-07-2026",
+        "name": "cohere-transcribe-arabic-07-2026",
+        "vendor": "cohere",
+        "series": "cohere",
+        "category": "语音",
+        "releaseDate": "2026-06-18",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "Cohere 于 2026-06-18 在官方 Hugging Face 组织发布 cohere-transcribe-arabic-07-2026。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/CohereLabs/cohere-transcribe-arabic-07-2026",
+        "sourceName": "Cohere 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "cohere-cohere-transcribe-arabic-07-2026",
+      "before": null,
+      "after": {
+        "id": "cohere-cohere-transcribe-arabic-07-2026",
+        "name": "cohere-transcribe-arabic-07-2026",
+        "vendor": "cohere",
+        "date": "2026-06-18",
+        "type": "开放权重",
+        "summary": "Cohere 于 2026-06-18 在官方 Hugging Face 组织发布 cohere-transcribe-arabic-07-2026。",
+        "sourceName": "Cohere 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/CohereLabs/cohere-transcribe-arabic-07-2026",
+        "modelSlug": "cohere-transcribe-arabic-07-2026"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "north-mini-code-1-0-w4a16",
+      "before": null,
+      "after": {
+        "slug": "north-mini-code-1-0-w4a16",
+        "name": "North-Mini-Code-1.0-w4a16",
+        "vendor": "cohere",
+        "series": "North",
+        "category": "编程",
+        "releaseDate": "2026-06-16",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "Cohere 于 2026-06-16 在官方 Hugging Face 组织发布 North-Mini-Code-1.0-w4a16。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/CohereLabs/North-Mini-Code-1.0-w4a16",
+        "sourceName": "Cohere 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "cohere-north-mini-code-1-0-w4a16",
+      "before": null,
+      "after": {
+        "id": "cohere-north-mini-code-1-0-w4a16",
+        "name": "North-Mini-Code-1.0-w4a16",
+        "vendor": "cohere",
+        "date": "2026-06-16",
+        "type": "开放权重",
+        "summary": "Cohere 于 2026-06-16 在官方 Hugging Face 组织发布 North-Mini-Code-1.0-w4a16。",
+        "sourceName": "Cohere 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/CohereLabs/North-Mini-Code-1.0-w4a16",
+        "modelSlug": "north-mini-code-1-0-w4a16"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "updated",
+      "key": "stable-diffusion-3-5",
+      "before": {
+        "slug": "stable-diffusion-3-5",
+        "name": "Stable Diffusion 3.5",
+        "vendor": "stability-ai",
+        "series": "Stable Diffusion",
+        "category": "图像",
+        "releaseDate": "2024-10-22",
+        "openWeights": true,
+        "summary": "Stability AI 的开放权重图像模型系列，包含 Large、Large Turbo 与 Medium 多个变体，采用 Stability AI 社区许可。",
+        "highlights": [
+          "Large 为 8.1B 参数，面向 1 MP 分辨率",
+          "Large Turbo 为 4 步生成，Medium 为 2.5B 参数"
+        ],
+        "specs": {
+          "Large": "8.1B 参数，面向 1 MP 分辨率",
+          "Large Turbo": "4 步生成",
+          "Medium": "2.5B 参数，0.25–2 MP 分辨率"
+        },
+        "specsSource": "https://stability.ai/news/introducing-stable-diffusion-3-5",
+        "officialUrl": "https://docs.stability.ai/release-notes",
+        "sourceName": "Stability AI 官方更新日志"
+      },
+      "after": {
+        "slug": "stable-diffusion-3-5",
+        "name": "Stable Diffusion 3.5",
+        "vendor": "stability-ai",
+        "series": "Stable Diffusion",
+        "category": "图像",
+        "releaseDate": "2024-10-22",
+        "openWeights": true,
+        "summary": "Stability AI 的开放权重图像模型系列，包含 Large、Large Turbo 与 Medium 多个变体，采用 Stability AI 社区许可。",
+        "highlights": [
+          "Large 为 8.1B 参数，面向 1 MP 分辨率",
+          "Large Turbo 为 4 步生成，Medium 为 2.5B 参数"
+        ],
+        "specs": {
+          "Large": "8.1B 参数，面向 1 MP 分辨率",
+          "Large Turbo": "4 步生成",
+          "Medium": "2.5B 参数，0.25–2 MP 分辨率"
+        },
+        "specsSource": "https://stability.ai/news/introducing-stable-diffusion-3-5",
+        "officialUrl": "https://docs.stability.ai/release-notes",
+        "sourceName": "Stability AI 官方更新日志",
+        "releaseType": "正式发布"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "stability-ai-introducing-stable-diffusion-3-5-stability-ai",
+      "before": null,
+      "after": {
+        "id": "stability-ai-introducing-stable-diffusion-3-5-stability-ai",
+        "name": "Introducing Stable Diffusion 3.5 — Stability AI",
+        "vendor": "stability-ai",
+        "date": "2024-10-22",
+        "type": "正式发布",
+        "summary": "Stability AI 于 2024-10-22 发布 Stable Diffusion 3.5，官方公告标题为《Introducing Stable Diffusion 3.5 — Stability AI》。",
+        "sourceName": "Stability AI 官方更新日志",
+        "sourceUrl": "https://stability.ai/news/introducing-stable-diffusion-3-5",
+        "modelSlug": "stable-diffusion-3-5"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "stable-audio-2-0",
+      "before": null,
+      "after": {
+        "slug": "stable-audio-2-0",
+        "name": "Stable Audio 2.0",
+        "vendor": "stability-ai",
+        "series": "Stable Audio",
+        "category": "音频",
+        "releaseDate": "2024-04-03",
+        "releaseType": "正式发布",
+        "summary": "Stability AI 于 2024-04-03 发布 Stable Audio 2.0，官方公告标题为《Introducing Stable Audio 2.0 — Stability AI》。",
+        "highlights": [],
+        "officialUrl": "https://stability.ai/news/stable-audio-2-0",
+        "sourceName": "Stability AI 官方更新日志"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "stability-ai-introducing-stable-audio-2-0-stability-ai",
+      "before": null,
+      "after": {
+        "id": "stability-ai-introducing-stable-audio-2-0-stability-ai",
+        "name": "Introducing Stable Audio 2.0 — Stability AI",
+        "vendor": "stability-ai",
+        "date": "2024-04-03",
+        "type": "正式发布",
+        "summary": "Stability AI 于 2024-04-03 发布 Stable Audio 2.0，官方公告标题为《Introducing Stable Audio 2.0 — Stability AI》。",
+        "sourceName": "Stability AI 官方更新日志",
+        "sourceUrl": "https://stability.ai/news/stable-audio-2-0",
+        "modelSlug": "stable-audio-2-0"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "sdxl-turbo-m1-0-npu",
+      "before": null,
+      "after": {
+        "slug": "sdxl-turbo-m1-0-npu",
+        "name": "sdxl-turbo_m1.0_npu",
+        "vendor": "stability-ai",
+        "series": "sdxl",
+        "releaseDate": "2026-11-09",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "Stability AI 于 2026-11-09 在官方 Hugging Face 组织发布 sdxl-turbo_m1.0_npu。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/stabilityai/sdxl-turbo_m1.0_npu",
+        "sourceName": "Stability AI 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "stability-ai-sdxl-turbo-m1-0-npu",
+      "before": null,
+      "after": {
+        "id": "stability-ai-sdxl-turbo-m1-0-npu",
+        "name": "sdxl-turbo_m1.0_npu",
+        "vendor": "stability-ai",
+        "date": "2026-11-09",
+        "type": "开放权重",
+        "summary": "Stability AI 于 2026-11-09 在官方 Hugging Face 组织发布 sdxl-turbo_m1.0_npu。",
+        "sourceName": "Stability AI 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/stabilityai/sdxl-turbo_m1.0_npu",
+        "modelSlug": "sdxl-turbo-m1-0-npu"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "sdxl-base-m1-0-npu",
+      "before": null,
+      "after": {
+        "slug": "sdxl-base-m1-0-npu",
+        "name": "sdxl-base_m1.0_npu",
+        "vendor": "stability-ai",
+        "series": "sdxl",
+        "releaseDate": "2026-10-26",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "Stability AI 于 2026-10-26 在官方 Hugging Face 组织发布 sdxl-base_m1.0_npu。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/stabilityai/sdxl-base_m1.0_npu",
+        "sourceName": "Stability AI 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "stability-ai-sdxl-base-m1-0-npu",
+      "before": null,
+      "after": {
+        "id": "stability-ai-sdxl-base-m1-0-npu",
+        "name": "sdxl-base_m1.0_npu",
+        "vendor": "stability-ai",
+        "date": "2026-10-26",
+        "type": "开放权重",
+        "summary": "Stability AI 于 2026-10-26 在官方 Hugging Face 组织发布 sdxl-base_m1.0_npu。",
+        "sourceName": "Stability AI 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/stabilityai/sdxl-base_m1.0_npu",
+        "modelSlug": "sdxl-base-m1-0-npu"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "stable-diffusion-3-5-medium-m1-0-npu",
+      "before": null,
+      "after": {
+        "slug": "stable-diffusion-3-5-medium-m1-0-npu",
+        "name": "stable-diffusion-3.5-medium_m1.0_npu",
+        "vendor": "stability-ai",
+        "series": "stable",
+        "category": "图像",
+        "releaseDate": "2026-10-26",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "Stability AI 于 2026-10-26 在官方 Hugging Face 组织发布 stable-diffusion-3.5-medium_m1.0_npu。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/stabilityai/stable-diffusion-3.5-medium_m1.0_npu",
+        "sourceName": "Stability AI 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "stability-ai-stable-diffusion-3-5-medium-m1-0-npu",
+      "before": null,
+      "after": {
+        "id": "stability-ai-stable-diffusion-3-5-medium-m1-0-npu",
+        "name": "stable-diffusion-3.5-medium_m1.0_npu",
+        "vendor": "stability-ai",
+        "date": "2026-10-26",
+        "type": "开放权重",
+        "summary": "Stability AI 于 2026-10-26 在官方 Hugging Face 组织发布 stable-diffusion-3.5-medium_m1.0_npu。",
+        "sourceName": "Stability AI 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/stabilityai/stable-diffusion-3.5-medium_m1.0_npu",
+        "modelSlug": "stable-diffusion-3-5-medium-m1-0-npu"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "gwm-worlds-2",
+      "before": null,
+      "after": {
+        "slug": "gwm-worlds-2",
+        "name": "GWM Worlds 2",
+        "vendor": "runway",
+        "series": "GWM Worlds",
+        "category": "视频",
+        "releaseDate": "2026-09-03",
+        "releaseType": "正式发布",
+        "summary": "Runway 于 2026-09-03 发布 GWM Worlds 2，官方公告标题为《Runway Research | Introducing GWM Worlds 2》。",
+        "highlights": [],
+        "officialUrl": "https://runway.com/research/introducing-gwm-worlds-2",
+        "sourceName": "Runway 官方更新日志"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "runway-runway-research-introducing-gwm-worlds-2",
+      "before": null,
+      "after": {
+        "id": "runway-runway-research-introducing-gwm-worlds-2",
+        "name": "Runway Research | Introducing GWM Worlds 2",
+        "vendor": "runway",
+        "date": "2026-09-03",
+        "type": "正式发布",
+        "summary": "Runway 于 2026-09-03 发布 GWM Worlds 2，官方公告标题为《Runway Research | Introducing GWM Worlds 2》。",
+        "sourceName": "Runway 官方更新日志",
+        "sourceUrl": "https://runway.com/research/introducing-gwm-worlds-2",
+        "modelSlug": "gwm-worlds-2"
+      }
+    }
+  ]
+}
