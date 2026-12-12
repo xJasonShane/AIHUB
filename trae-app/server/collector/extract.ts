@@ -178,8 +178,13 @@ export function parsePage(url: string, html: string): PageInfo {
   };
 }
 
+function normalizeDashes(value: string): string {
+  // 官方标题常用不换行连字符（U+2011）等排版符号，统一成 ASCII 连字符后再匹配名称
+  return (value ?? '').replace(/[\u2010-\u2015\u2212]/g, '-');
+}
+
 function cleanName(raw: string): string {
-  const tokens = raw.trim().split(/\s+/).filter(Boolean);
+  const tokens = normalizeDashes(raw).trim().split(/\s+/).filter(Boolean);
   while (tokens.length > 0 && STOP_TOKENS.has(tokens[tokens.length - 1].toLowerCase().replace(/[.,:;]/g, ''))) {
     tokens.pop();
   }
@@ -196,11 +201,12 @@ export function extractName(
   hints: Set<string>,
   vendorName: string,
 ): string | null {
+  const normalizedTitle = normalizeDashes(title);
   const haystack = normalizeName(pageText);
   const vendorKey = normalizeName(vendorName);
   for (const pattern of [EN_VERB_NAME, VERB_DESC_NAME, NAME_BEFORE]) {
     const global = new RegExp(pattern.source, pattern.flags.includes('g') ? pattern.flags : `${pattern.flags}g`);
-    let match = global.exec(title);
+    let match = global.exec(normalizedTitle);
     while (match) {
       const name = cleanName(match[1]);
       if (name.length >= 3) {

@@ -121,9 +121,12 @@ export function cleanText(text: string | null | undefined, limit?: number): stri
   return value;
 }
 
-/** 名称比对用：忽略大小写、空白与常见分隔符。 */
+/** 名称比对用：忽略大小写、空白与常见分隔符（含各类排版连字符）。 */
 export function normalizeName(value: string | null | undefined): string {
-  return (value ?? '').normalize('NFKC').toLowerCase().replace(/[\s\-_·・:：]+/g, '');
+  return (value ?? '')
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[\s\-_\u2010-\u2015\u2212·・:：]+/g, '');
 }
 
 export function slugify(value: string): string {

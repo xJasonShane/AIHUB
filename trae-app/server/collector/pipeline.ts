@@ -281,6 +281,8 @@ async function processItem(context: ProcessContext, source: Source, item: Discov
   }
   if (!candidate) {
     result.rejected += 1;
+    // 记录被规则过滤掉的发布类公告标题，便于排查漏抓
+    log(`[reject] ${item.url} 未能从标题识别模型名：${title}`);
     return;
   }
   if (item.origin === 'huggingface') {
