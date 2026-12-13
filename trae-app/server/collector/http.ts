@@ -62,6 +62,7 @@ export class HttpClient {
   private parseRobots(body: string): RobotsRules {
     const groups: Array<{ agents: string[]; rules: RobotsRules }> = [];
     let current: { agents: string[]; rules: RobotsRules } | null = null;
+    let lastKey = '';
     for (const raw of body.split(/\r?\n/)) {
       const line = raw.split('#')[0].trim();
       if (!line) {
@@ -74,7 +75,8 @@ export class HttpClient {
       const key = line.slice(0, index).trim().toLowerCase();
       const value = line.slice(index + 1).trim();
       if (key === 'user-agent') {
-        if (!current) {
+        // 连续 User-agent 行属于同一组；规则之后再出现 User-agent 表示新组开始。
+        if (!current || lastKey !== 'user-agent') {
           current = { agents: [], rules: { disallow: [], allow: [] } };
           groups.push(current);
         }
@@ -88,6 +90,7 @@ export class HttpClient {
           current.rules[key].push(value);
         }
       }
+      lastKey = key;
     }
     const token = this.settings.userAgent.toLowerCase();
     const specific = groups.filter((group) =>

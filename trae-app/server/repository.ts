@@ -24,7 +24,6 @@ export type DatasetKey =
   | 'timeline'
   | 'rankings'
   | 'benchmarks'
-  | 'sources'
   | 'collector_state'
   | 'collector_pending'
   | 'collector_report'
@@ -80,7 +79,6 @@ const SEED_KEYS: DatasetKey[] = [
   'timeline',
   'rankings',
   'benchmarks',
-  'sources',
 ];
 
 const CACHE_TTL_MS = 20000;
@@ -110,7 +108,6 @@ function seedRows(): DatasetRow[] {
     timeline: timelineSeed,
     rankings: rankingsSeed,
     benchmarks: benchmarksSeed,
-    sources: sourcesSeed,
   };
   return SEED_KEYS.map((key) => ({ key, payload: values[key], updated_at: now }));
 }
@@ -132,7 +129,8 @@ function bundleFromRows(rows: DatasetRow[]): DatasetBundle {
     timeline: (map.get('timeline') as TimelineEvent[]) ?? seed.timeline,
     rankings: (map.get('rankings') as LeaderboardFile) ?? seed.rankings,
     benchmarks: (map.get('benchmarks') as Record<string, LeaderboardEntry[]>) ?? seed.benchmarks,
-    sources: (map.get('sources') as SourcesFile) ?? seed.sources,
+    // 采集源属于代码内置配置：始终以构建时的 sources.json 为准，避免库里的旧快照覆盖新版源列表。
+    sources: seed.sources,
     updatedAt: updatedAt || seed.updatedAt,
     persistence: true,
     persistenceError: '',

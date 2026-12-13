@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-13",
   "defaults": {
     "intervalHours": 6
   },
@@ -61,15 +61,15 @@
       "notes": "官方 AI 博客 RSS"
     },
     {
-      "id": "google-gemini-changelog",
+      "id": "google-gemini-blog-rss",
       "vendor": "google",
-      "name": "Gemini API 官方更新日志",
-      "url": "https://ai.google.dev/gemini-api/docs/changelog",
-      "type": "changelog",
+      "name": "Google Gemini 官方博客",
+      "url": "https://blog.google/products/gemini/rss/",
+      "type": "rss",
       "intervalHours": 6,
       "enabled": true,
-      "allowedHosts": ["ai.google.dev", "blog.google", "deepmind.google"],
-      "notes": "Gemini API 模型上线与变更日志"
+      "allowedHosts": ["blog.google", "deepmind.google", "ai.google.dev"],
+      "notes": "Gemini 模型与产品发布公告 RSS（ai.google.dev 在采集环境不可达，改用官方博客）"
     },
     {
       "id": "deepseek-updates",
@@ -81,18 +81,6 @@
       "enabled": true,
       "allowedHosts": ["api-docs.deepseek.com", "deepseek.com", "www.deepseek.com", "github.com", "huggingface.co"],
       "notes": "官方 API 文档更新日志"
-    },
-    {
-      "id": "deepseek-hf",
-      "vendor": "deepseek",
-      "name": "DeepSeek 官方 Hugging Face",
-      "url": "https://huggingface.co/deepseek-ai",
-      "type": "huggingface",
-      "intervalHours": 12,
-      "enabled": true,
-      "org": "deepseek-ai",
-      "allowedHosts": ["huggingface.co", "github.com", "deepseek.com"],
-      "notes": "开放权重模型发布渠道"
     },
     {
       "id": "qwen-blog",
@@ -118,49 +106,27 @@
       "notes": "开放权重模型仓库与 Releases"
     },
     {
-      "id": "meta-ai-blog",
+      "id": "meta-news-rss",
       "vendor": "meta",
-      "name": "Meta AI 官方博客",
-      "url": "https://ai.meta.com/blog/",
-      "type": "news",
+      "name": "Meta 官方新闻",
+      "url": "https://about.fb.com/news/feed/",
+      "type": "rss",
       "intervalHours": 6,
       "enabled": true,
-      "allowedHosts": ["ai.meta.com", "about.fb.com", "github.com", "huggingface.co"],
-      "notes": "Meta AI 官方博客"
+      "allowedHosts": ["about.fb.com", "ai.meta.com", "github.com", "huggingface.co"],
+      "notes": "Meta 官方新闻 RSS（ai.meta.com 在采集环境不可达，改用官方新闻中心）"
     },
     {
-      "id": "meta-llama-hf",
-      "vendor": "meta",
-      "name": "Meta Llama 官方 Hugging Face",
-      "url": "https://huggingface.co/meta-llama",
-      "type": "huggingface",
+      "id": "xai-github",
+      "vendor": "xai",
+      "name": "xAI 官方 GitHub",
+      "url": "https://github.com/xai-org",
+      "type": "github",
       "intervalHours": 12,
       "enabled": true,
-      "org": "meta-llama",
-      "allowedHosts": ["huggingface.co", "ai.meta.com", "github.com"],
-      "notes": "Llama 开放权重发布渠道"
-    },
-    {
-      "id": "xai-news",
-      "vendor": "xai",
-      "name": "xAI 官方新闻",
-      "url": "https://x.ai/news",
-      "type": "news",
-      "intervalHours": 6,
-      "enabled": true,
-      "allowedHosts": ["x.ai", "docs.x.ai"],
-      "notes": "xAI 官方新闻列表"
-    },
-    {
-      "id": "xai-docs-models",
-      "vendor": "xai",
-      "name": "xAI 官方模型文档",
-      "url": "https://docs.x.ai/docs/models",
-      "type": "api",
-      "intervalHours": 12,
-      "enabled": true,
-      "allowedHosts": ["docs.x.ai", "x.ai"],
-      "notes": "官方模型目录与文档"
+      "org": "xai-org",
+      "allowedHosts": ["github.com", "api.github.com", "x.ai"],
+      "notes": "官方组织仓库与 Releases（x.ai / docs.x.ai 在采集环境不可达）"
     },
     {
       "id": "moonshot-docs",
@@ -197,27 +163,16 @@
       "notes": "MiniMax 官方新闻列表"
     },
     {
-      "id": "mistral-news",
+      "id": "mistral-github",
       "vendor": "mistral",
-      "name": "Mistral AI 官方新闻",
-      "url": "https://mistral.ai/news",
-      "type": "news",
-      "intervalHours": 6,
-      "enabled": true,
-      "allowedHosts": ["mistral.ai", "docs.mistral.ai"],
-      "notes": "官方新闻列表"
-    },
-    {
-      "id": "mistral-hf",
-      "vendor": "mistral",
-      "name": "Mistral AI 官方 Hugging Face",
-      "url": "https://huggingface.co/mistralai",
-      "type": "huggingface",
+      "name": "Mistral AI 官方 GitHub",
+      "url": "https://github.com/mistralai",
+      "type": "github",
       "intervalHours": 12,
       "enabled": true,
       "org": "mistralai",
-      "allowedHosts": ["huggingface.co", "mistral.ai"],
-      "notes": "开放权重模型发布渠道"
+      "allowedHosts": ["github.com", "api.github.com", "mistral.ai"],
+      "notes": "开放权重仓库与 Releases（mistral.ai 在采集环境不可达）"
     },
     {
       "id": "zai-docs",
@@ -229,18 +184,6 @@
       "enabled": true,
       "allowedHosts": ["docs.z.ai", "z.ai", "github.com", "huggingface.co"],
       "notes": "GLM 系列官方文档"
-    },
-    {
-      "id": "zai-hf",
-      "vendor": "zai",
-      "name": "Z.ai 官方 Hugging Face",
-      "url": "https://huggingface.co/zai-org",
-      "type": "huggingface",
-      "intervalHours": 12,
-      "enabled": true,
-      "org": "zai-org",
-      "allowedHosts": ["huggingface.co", "z.ai", "docs.z.ai"],
-      "notes": "GLM 开放权重发布渠道"
     },
     {
       "id": "aws-ml-rss",
@@ -416,18 +359,6 @@
       "notes": "NVIDIA 官方博客 RSS"
     },
     {
-      "id": "nvidia-hf",
-      "vendor": "nvidia",
-      "name": "NVIDIA 官方 Hugging Face",
-      "url": "https://huggingface.co/nvidia",
-      "type": "huggingface",
-      "intervalHours": 12,
-      "enabled": true,
-      "org": "nvidia",
-      "allowedHosts": ["huggingface.co", "developer.nvidia.com", "blogs.nvidia.com"],
-      "notes": "Nemotron 开放权重发布渠道"
-    },
-    {
       "id": "cohere-changelog",
       "vendor": "cohere",
       "name": "Cohere 官方更新日志",
@@ -437,29 +368,6 @@
       "enabled": true,
       "allowedHosts": ["docs.cohere.com", "cohere.com", "huggingface.co", "github.com"],
       "notes": "每条发布记录带独立 URL 与日期"
-    },
-    {
-      "id": "cohere-blog",
-      "vendor": "cohere",
-      "name": "Cohere 官方博客",
-      "url": "https://cohere.com/blog",
-      "type": "news",
-      "intervalHours": 12,
-      "enabled": true,
-      "allowedHosts": ["cohere.com", "docs.cohere.com", "huggingface.co"],
-      "notes": "官方博客列表"
-    },
-    {
-      "id": "cohere-hf",
-      "vendor": "cohere",
-      "name": "Cohere 官方 Hugging Face",
-      "url": "https://huggingface.co/CohereLabs",
-      "type": "huggingface",
-      "intervalHours": 12,
-      "enabled": true,
-      "org": "CohereLabs",
-      "allowedHosts": ["huggingface.co", "cohere.com", "docs.cohere.com"],
-      "notes": "开放权重模型发布渠道"
     },
     {
       "id": "seed-blog",
@@ -488,6 +396,7 @@
       "intervalHours": 12,
       "enabled": true,
       "allowedHosts": ["docs.volcengine.com", "ark.volcengine.com", "seed.bytedance.com"],
+      "pathPatterns": ["/docs/ark/model-release-announcement", "/docs/ark/product-update-announcement"],
       "notes": "火山方舟按月发布的新模型公告"
     },
     {
@@ -548,18 +457,6 @@
       "notes": "Yi 系列开源仓库"
     },
     {
-      "id": "01ai-hf",
-      "vendor": "01-ai",
-      "name": "01-ai 官方 Hugging Face",
-      "url": "https://huggingface.co/01-ai",
-      "type": "huggingface",
-      "intervalHours": 12,
-      "enabled": true,
-      "org": "01-ai",
-      "allowedHosts": ["huggingface.co", "github.com", "lingyiwanwu.com"],
-      "notes": "Yi 系列开放权重"
-    },
-    {
       "id": "baichuan-github",
       "vendor": "baichuan",
       "name": "百川智能官方 GitHub",
@@ -570,18 +467,6 @@
       "org": "baichuan-inc",
       "allowedHosts": ["github.com", "huggingface.co", "baichuan-ai.com", "www.baichuan-ai.com"],
       "notes": "Baichuan 系列开源仓库"
-    },
-    {
-      "id": "baichuan-hf",
-      "vendor": "baichuan",
-      "name": "百川智能官方 Hugging Face",
-      "url": "https://huggingface.co/baichuan-inc",
-      "type": "huggingface",
-      "intervalHours": 12,
-      "enabled": true,
-      "org": "baichuan-inc",
-      "allowedHosts": ["huggingface.co", "github.com", "baichuan-ai.com"],
-      "notes": "Baichuan 系列开放权重"
     },
     {
       "id": "bfl-blog",
@@ -626,29 +511,6 @@
       "enabled": true,
       "allowedHosts": ["docs.stability.ai", "stability.ai", "github.com", "huggingface.co"],
       "notes": "API 模型发布记录"
-    },
-    {
-      "id": "stability-news-rss",
-      "vendor": "stability-ai",
-      "name": "Stability AI 官方新闻",
-      "url": "https://stability.ai/news-updates?format=rss",
-      "type": "rss",
-      "intervalHours": 12,
-      "enabled": true,
-      "allowedHosts": ["stability.ai", "docs.stability.ai", "github.com", "huggingface.co"],
-      "notes": "官方新闻与更新 RSS"
-    },
-    {
-      "id": "stability-hf",
-      "vendor": "stability-ai",
-      "name": "Stability AI 官方 Hugging Face",
-      "url": "https://huggingface.co/stabilityai",
-      "type": "huggingface",
-      "intervalHours": 12,
-      "enabled": true,
-      "org": "stabilityai",
-      "allowedHosts": ["huggingface.co", "stability.ai", "github.com"],
-      "notes": "开放权重模型发布渠道"
     },
     {
       "id": "runway-changelog",
