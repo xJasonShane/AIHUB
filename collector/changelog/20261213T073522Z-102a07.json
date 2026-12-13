@@ -1,0 +1,162 @@
+{
+  "runId": "20261213T073522Z-102a07",
+  "startedAt": "2026-12-13T07:35:22Z",
+  "finishedAt": "2026-12-13T07:41:44Z",
+  "stats": {
+    "sources": 55,
+    "failedSources": 0,
+    "skippedSources": 0,
+    "discovered": 333,
+    "candidates": 6,
+    "added": 8,
+    "updated": 0,
+    "duplicates": 94,
+    "rejected": 232,
+    "pending": 0,
+    "changes": 8
+  },
+  "changes": [
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "chatgpt-wallet",
+      "before": null,
+      "after": {
+        "slug": "chatgpt-wallet",
+        "name": "ChatGPT Wallet",
+        "vendor": "openai",
+        "series": "ChatGPT Wallet",
+        "releaseDate": "2026-11-13",
+        "releaseType": "正式发布",
+        "summary": "OpenAI 于 2026-11-13 发布 ChatGPT Wallet，官方公告标题为《Introducing ChatGPT Wallet》。",
+        "highlights": [],
+        "officialUrl": "https://openai.com/index/introducing-chatgpt-wallet",
+        "sourceName": "OpenAI 官方新闻"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "openai-introducing-chatgpt-wallet",
+      "before": null,
+      "after": {
+        "id": "openai-introducing-chatgpt-wallet",
+        "name": "Introducing ChatGPT Wallet",
+        "vendor": "openai",
+        "date": "2026-11-13",
+        "type": "正式发布",
+        "summary": "OpenAI 于 2026-11-13 发布 ChatGPT Wallet，官方公告标题为《Introducing ChatGPT Wallet》。",
+        "sourceName": "OpenAI 官方新闻",
+        "sourceUrl": "https://openai.com/index/introducing-chatgpt-wallet",
+        "modelSlug": "chatgpt-wallet"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "lidstral-arabic",
+      "before": null,
+      "after": {
+        "slug": "lidstral-arabic",
+        "name": "LIDstral-Arabic",
+        "vendor": "mistral",
+        "series": "LIDstral-Arabic",
+        "releaseDate": "2026-10-08",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "Mistral AI 于 2026-10-08 在官方 Hugging Face 组织发布 LIDstral-Arabic。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/mistralai/LIDstral-Arabic",
+        "sourceName": "Mistral AI 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "mistral-lidstral-arabic",
+      "before": null,
+      "after": {
+        "id": "mistral-lidstral-arabic",
+        "name": "LIDstral-Arabic",
+        "vendor": "mistral",
+        "date": "2026-10-08",
+        "type": "开放权重",
+        "summary": "Mistral AI 于 2026-10-08 在官方 Hugging Face 组织发布 LIDstral-Arabic。",
+        "sourceName": "Mistral AI 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/mistralai/LIDstral-Arabic",
+        "modelSlug": "lidstral-arabic"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "tiny-aya-en-thinker",
+      "before": null,
+      "after": {
+        "slug": "tiny-aya-en-thinker",
+        "name": "tiny-aya-en-thinker",
+        "vendor": "cohere",
+        "series": "tiny-aya-en-thinker",
+        "releaseDate": "2026-09-02",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "Cohere 于 2026-09-02 在官方 Hugging Face 组织发布 tiny-aya-en-thinker。",
+        "highlights": [],
+        "officialUrl": "https://huggingface.co/CohereLabs/tiny-aya-en-thinker",
+        "sourceName": "Cohere 官方 Hugging Face"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "cohere-tiny-aya-en-thinker",
+      "before": null,
+      "after": {
+        "id": "cohere-tiny-aya-en-thinker",
+        "name": "tiny-aya-en-thinker",
+        "vendor": "cohere",
+        "date": "2026-09-02",
+        "type": "开放权重",
+        "summary": "Cohere 于 2026-09-02 在官方 Hugging Face 组织发布 tiny-aya-en-thinker。",
+        "sourceName": "Cohere 官方 Hugging Face",
+        "sourceUrl": "https://huggingface.co/CohereLabs/tiny-aya-en-thinker",
+        "modelSlug": "tiny-aya-en-thinker"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "edgebench",
+      "before": null,
+      "after": {
+        "slug": "edgebench",
+        "name": "EdgeBench",
+        "vendor": "bytedance",
+        "series": "EdgeBench",
+        "releaseDate": "2026-06-23",
+        "releaseType": "正式发布",
+        "summary": "字节跳动（豆包 Doubao / Seed） 于 2026-06-23 在官方 GitHub 组织发布 EdgeBench。",
+        "highlights": [],
+        "officialUrl": "https://github.com/ByteDance-Seed/EdgeBench",
+        "sourceName": "ByteDance Seed 官方 GitHub"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "bytedance-edgebench",
+      "before": null,
+      "after": {
+        "id": "bytedance-edgebench",
+        "name": "EdgeBench",
+        "vendor": "bytedance",
+        "date": "2026-06-23",
+        "type": "正式发布",
+        "summary": "字节跳动（豆包 Doubao / Seed） 于 2026-06-23 在官方 GitHub 组织发布 EdgeBench。",
+        "sourceName": "ByteDance Seed 官方 GitHub",
+        "sourceUrl": "https://github.com/ByteDance-Seed/EdgeBench",
+        "modelSlug": "edgebench"
+      }
+    }
+  ]
+}

@@ -3952,5 +3952,55 @@
     "highlights": [],
     "officialUrl": "https://runway.com/research/introducing-gwm-worlds-2",
     "sourceName": "Runway 官方更新日志"
+  },
+  {
+    "slug": "chatgpt-wallet",
+    "name": "ChatGPT Wallet",
+    "vendor": "openai",
+    "series": "ChatGPT Wallet",
+    "releaseDate": "2026-11-13",
+    "releaseType": "正式发布",
+    "summary": "OpenAI 于 2026-11-13 发布 ChatGPT Wallet，官方公告标题为《Introducing ChatGPT Wallet》。",
+    "highlights": [],
+    "officialUrl": "https://openai.com/index/introducing-chatgpt-wallet",
+    "sourceName": "OpenAI 官方新闻"
+  },
+  {
+    "slug": "lidstral-arabic",
+    "name": "LIDstral-Arabic",
+    "vendor": "mistral",
+    "series": "LIDstral-Arabic",
+    "releaseDate": "2026-10-08",
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "summary": "Mistral AI 于 2026-10-08 在官方 Hugging Face 组织发布 LIDstral-Arabic。",
+    "highlights": [],
+    "officialUrl": "https://huggingface.co/mistralai/LIDstral-Arabic",
+    "sourceName": "Mistral AI 官方 Hugging Face"
+  },
+  {
+    "slug": "tiny-aya-en-thinker",
+    "name": "tiny-aya-en-thinker",
+    "vendor": "cohere",
+    "series": "tiny-aya-en-thinker",
+    "releaseDate": "2026-09-02",
+    "releaseType": "开放权重",
+    "openWeights": true,
+    "summary": "Cohere 于 2026-09-02 在官方 Hugging Face 组织发布 tiny-aya-en-thinker。",
+    "highlights": [],
+    "officialUrl": "https://huggingface.co/CohereLabs/tiny-aya-en-thinker",
+    "sourceName": "Cohere 官方 Hugging Face"
+  },
+  {
+    "slug": "edgebench",
+    "name": "EdgeBench",
+    "vendor": "bytedance",
+    "series": "EdgeBench",
+    "releaseDate": "2026-06-23",
+    "releaseType": "正式发布",
+    "summary": "字节跳动（豆包 Doubao / Seed） 于 2026-06-23 在官方 GitHub 组织发布 EdgeBench。",
+    "highlights": [],
+    "officialUrl": "https://github.com/ByteDance-Seed/EdgeBench",
+    "sourceName": "ByteDance Seed 官方 GitHub"
   }
 ]
