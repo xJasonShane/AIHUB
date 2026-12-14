@@ -1,11 +1,11 @@
 name: AIHUB 自动采集与部署
 
-# 定时：每 6 小时执行一次，避开整点（UTC 每 6 小时的 17 分），降低 schedule 被延迟或丢弃的概率。
+# 定时：每 24 小时执行一次（UTC 00:17，北京时间 08:17），避开整点，降低 schedule 被延迟或丢弃的概率。
 # 兜底：外部定时（cron-job.org / Cloudflare Worker Cron）直接 POST 应用采集接口，与 GitHub 调度互不影响。
 # 手动：可指定单个厂商，或只做校验不写入。
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 0 * * *"
   workflow_dispatch:
     inputs:
       vendor:
