@@ -24,6 +24,7 @@ export type DatasetKey =
   | 'timeline'
   | 'rankings'
   | 'benchmarks'
+  | 'seed_version'
   | 'collector_state'
   | 'collector_pending'
   | 'collector_report'
@@ -137,17 +138,75 @@ function bundleFromRows(rows: DatasetRow[]): DatasetBundle {
   };
 }
 
-/** 首次读取时把构建期快照写入空库，保证应用上线即有数据。 */
+/** 种子内容指纹：任一快照数据变化都会触发一次合并回填。 */
+function seedFingerprint(): string {
+  return [
+    vendorsSeed.length,
+    modelsSeed.length,
+    timelineSeed.length,
+    rankingsSeed.categories.length,
+    Object.keys(benchmarksSeed).length,
+    sourcesSeed.sources.length,
+  ].join('-');
+}
+
+/** 与库内数据做合并回填：库内已有记录优先（保留采集器增量），只补充种子中新增的条目。 */
+async function backfillFromSeed(existing: Map<string, DatasetRow>): Promise<void> {
+  const dbModels: Model[] = Array.isArray(existing.get('models')?.payload)
+    ? (existing.get('models')!.payload as Model[])
+    : [];
+  const dbModelSlugs = new Set(dbModels.map((model) => model.slug));
+  const mergedModels = [...dbModels, ...modelsSeed.filter((model) => !dbModelSlugs.has(model.slug))];
+
+  const dbEvents: TimelineEvent[] = Array.isArray(existing.get('timeline')?.payload)
+    ? (existing.get('timeline')!.payload as TimelineEvent[])
+    : [];
+  const dbEventIds = new Set(dbEvents.map((event) => event.id));
+  const mergedTimeline = [
+    ...dbEvents,
+    ...timelineSeed.filter((event) => !dbEventIds.has(event.id)),
+  ];
+
+  const dbVendors: Vendor[] = Array.isArray(existing.get('vendors')?.payload)
+    ? (existing.get('vendors')!.payload as Vendor[])
+    : [];
+  const dbVendorSlugs = new Set(dbVendors.map((vendor) => vendor.slug));
+  const mergedVendors = [
+    ...dbVendors,
+    ...vendorsSeed.filter((vendor) => !dbVendorSlugs.has(vendor.slug)),
+  ];
+
+  await saveDatasets({
+    models: mergedModels,
+    timeline: mergedTimeline,
+    vendors: mergedVendors,
+  });
+}
+
+/** 首次读取时把构建期快照写入空库；种子更新后部署会自动合并回填一次，保证应用上线即有最新数据。 */
 async function seedIfNeeded(rows: DatasetRow[]): Promise<DatasetBundle> {
-  const present = new Set(rows.map((row) => row.key));
-  const missing = SEED_KEYS.filter((key) => !present.has(key));
-  if (missing.length === 0) {
+  const map = new Map(rows.map((row) => [row.key, row] as const));
+  const storedVersion = map.get('seed_version')?.payload;
+  const missing = SEED_KEYS.filter((key) => !map.has(key));
+  if (missing.length === 0 && storedVersion === seedFingerprint()) {
     return bundleFromRows(rows);
   }
   if (!seeding) {
     seeding = (async () => {
-      const pendingRows = seedRows().filter((row) => missing.includes(row.key as DatasetKey));
-      await upsertRows('datasets', pendingRows as unknown as Record<string, unknown>[], 'key');
+      if (missing.length > 0) {
+        const pendingRows = seedRows().filter((row) => missing.includes(row.key as DatasetKey));
+        await upsertRows('datasets', pendingRows as unknown as Record<string, unknown>[], 'key');
+      }
+      if (storedVersion !== seedFingerprint()) {
+        await backfillFromSeed(map);
+        await upsertRows(
+          'datasets',
+          [
+            { key: 'seed_version', payload: seedFingerprint(), updated_at: new Date().toISOString() },
+          ] as unknown as Record<string, unknown>[],
+          'key',
+        );
+      }
       return bundleFromRows(await loadRows());
     })().finally(() => {
       seeding = null;
