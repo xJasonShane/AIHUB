@@ -21,6 +21,8 @@ AIHUB 收录了主流 AI 厂商、模型发布记录、关键参数与公开榜�
 | 搜索已知名称或模糊线索的模型 | `search_models` | `query`，可选 `limit` |
 | 按厂商/类别/关键词筛选模型列表 | `list_models` | `vendor` / `category` / `query` / `limit` |
 | 某个模型的详情、时间线与各榜单得分 | `get_model` | `slug`（模型 slug） |
+| 对比多个模型的基础信息、参数与榜单得分 | `compare_models` | `slugs`（2–8 个模型 slug） |
+| 找 AI 对话/工具站点（如 ChatGPT、Claude、Kimi） | `list_workshop` | 可选 `category`、`query` |
 | 某段时间、某厂商的发布节奏 | `get_timeline` | `vendor` / `year` / `limit` |
 | 排行榜、某模型的分数或名次 | `get_leaderboard` | `category`（分类 id） |
 | 采集是否正常、上次何时更新、哪些源失败 | `collector_status` | 无 |
@@ -40,6 +42,10 @@ AIHUB 收录了主流 AI 厂商、模型发布记录、关键参数与公开榜�
 - `search_models({ query, limit? })`：按名称、厂商、系列、简介模糊匹配，`limit` 取 1–50（默认 12）。返回 `total` 与 `models[]`（`slug`、`name`、`vendor`、`vendorName`、`releaseDate`、`summary`、`officialUrl`）。**已知模型名想查详情时先搜索拿 `slug`**。
 - `list_models({ vendor?, category?, query?, limit? })`：`vendor` 传厂商 slug；`category` 仅支持中文类别：`文本`、`推理`、`编程`、`图像`、`视频`、`语音`、`音频`、`多模态`；`query` 匹配名称/厂商/系列/简介；按发布日期倒序；`limit` 默认 60、最大 400。返回 `total` 与 `models[]`（含 `slug`、`summary`、`highlights`、`specs`、`officialUrl`、`sourceName`、`openWeights`、`releaseType` 等）。`total` 大于返回条数时，可增大 `limit` 或收窄筛选。
 - `get_model({ slug })`：返回 `model`、`vendor`、`events[]`、`scores[]`（`categoryId`、`category`、`unit`、`score`、`rank`）。slug 不存在会报错，需先确认 slug。
+- `compare_models({ slugs })`：传入 2–8 个模型 slug，返回 `updatedAt`、`models[]`（`slug`、`name`、`vendor`、`vendorName`、`releaseDate`、`category`、`releaseType`、`openWeights`、`summary`、`specs`、`officialUrl`、`sourceName`、`scores[]`）与 `missing[]`（未找到的 slug）。适合用户要求「对比某几个模型」时使用；slug 不确定时先用 `search_models` 确认。
+
+### AI 工坊导航
+- `list_workshop({ category?, query? })`：返回 `updatedAt`、`note`、`categories[]`（`id`、`name`、`summary`、`itemCount`）、`total` 与 `items[]`（`id`、`name`、`url`、`category`、`categoryName`、`tags`、`summary`、`logo`）。`query` 匹配站点名、网址、标签与分类名；当前分类 id 为 `model-vendors`（AI 模型厂商）。用户问「某个 AI 产品去哪里用 / 有没有官方对话入口」时使用。
 
 ### 时间线
 - `get_timeline({ vendor?, year?, limit? })`：`vendor` 传厂商 slug，`year` 传四位年份字符串（如 `"2026"`），`limit` 默认 200、最大 500。按日期倒序返回 `total` 与 `events[]`（`date`、`name`、`summary`、`type`、`vendor`、`vendorName`、`modelSlug`、`modelName`、`sourceName`、`sourceUrl`）。
@@ -60,10 +66,11 @@ AIHUB 收录了主流 AI 厂商、模型发布记录、关键参数与公开榜�
 
 1. **整体动态 / 最近发布**：`get_overview` → 按需补充 `get_timeline` 看更多发布记录。
 2. **了解某厂商**：`list_vendors` 找到 slug → `get_vendor` 获取模型、时间线与榜单成绩。
-3. **找模型或查详情**：`search_models` 找到 slug → `get_model` 获取详情与各榜单分数；对比多个模型时逐个 `get_model`，分数均以工具返回的 `category`、`unit`、`score`、`rank` 为准。
-4. **条件筛选**：`list_models` 按 `vendor`、`category`、`query` 组合过滤；不确定类别时先不传 `category`。
-5. **榜单问题**：`get_leaderboard` 传对应分类 id（不确定时先不传 `category` 查看可用分类）。
-6. **更新数据**：先看 `collector_status` 确认没有运行中的采集 → 调用 `refresh_data`（只想预览不写入用 `dryRun: true`）→ 汇报写入结果或失败源，必要时用 `collector_status` 说明详情。
+3. **找模型或查详情**：`search_models` 找到 slug → `get_model` 获取详情与各榜单分数；对比多个模型时用 `compare_models` 一次传入多个 slug（分数与排名以工具返回的 `category`、`unit`、`score`、`rank` 为准）。
+4. **找 AI 站点 / 官方入口**：`list_workshop` 可用关键词（如 `Kimi`、`豆包`）或分类过滤，回答时给出站点 `url` 并说明用途。
+5. **条件筛选**：`list_models` 按 `vendor`、`category`、`query` 组合过滤；不确定类别时先不传 `category`。
+6. **榜单问题**：`get_leaderboard` 传对应分类 id（不确定时先不传 `category` 查看可用分类）。
+7. **更新数据**：先看 `collector_status` 确认没有运行中的采集 → 调用 `refresh_data`（只想预览不写入用 `dryRun: true`）→ 汇报写入结果或失败源，必要时用 `collector_status` 说明详情。
 
 ## 回答约定
 - 引用模型或事件时附带其 `officialUrl` / `sourceUrl` 作为来源；不要编造链接。

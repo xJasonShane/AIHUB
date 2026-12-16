@@ -16,6 +16,7 @@ import {
   type DatasetBundle,
 } from './repository.js';
 import { isCollecting } from './collector/pipeline.js';
+import { workshop } from '../shared/workshop.js';
 
 const VENDOR_LEADERBOARD_NAMES: Record<string, string[]> = {
   openai: ['OpenAI'],
@@ -331,6 +332,83 @@ export async function searchModels(query: string, limit = 12) {
       releaseDate: model.releaseDate,
       summary: model.summary,
       officialUrl: model.officialUrl,
+    })),
+  };
+}
+
+export async function compareModels(slugs: string[]) {
+  const bundle = await readBundle();
+  const vendorNames = new Map(bundle.vendors.map((vendor) => [vendor.slug, vendor.name]));
+  const categories = categoriesOf(bundle).filter((category) => category.available);
+  const requested = [...new Set(slugs.map((slug) => slug.trim()).filter(Boolean))];
+  const models: Array<Record<string, unknown>> = [];
+  const missing: string[] = [];
+  for (const slug of requested) {
+    const model = bundle.models.find((item) => item.slug === slug);
+    if (!model) {
+      missing.push(slug);
+      continue;
+    }
+    const scores = categories
+      .map((category) => {
+        const entry = rankedEntries(category).find((item) => item.modelSlug === slug);
+        if (!entry) {
+          return null;
+        }
+        return {
+          categoryId: category.id,
+          category: category.name,
+          unit: category.unit,
+          score: entry.score,
+          rank: entry.rank,
+        };
+      })
+      .filter((item): item is NonNullable<typeof item> => item !== null);
+    models.push({
+      slug: model.slug,
+      name: model.name,
+      vendor: model.vendor,
+      vendorName: vendorNames.get(model.vendor) ?? model.vendor,
+      releaseDate: model.releaseDate,
+      category: model.category ?? null,
+      releaseType: model.releaseType ?? null,
+      openWeights: model.openWeights ?? false,
+      summary: model.summary,
+      specs: model.specs ?? {},
+      officialUrl: model.officialUrl,
+      sourceName: model.sourceName,
+      scores,
+    });
+  }
+  return { updatedAt: bundle.updatedAt, models, missing };
+}
+
+export function listWorkshop(options: { category?: string; query?: string }) {
+  const category = (options.category ?? '').trim();
+  const query = (options.query ?? '').trim().toLowerCase();
+  const categoryNames = new Map(workshop.categories.map((item) => [item.id, item.name]));
+  const items = workshop.items.filter((item) => {
+    if (category && item.category !== category) {
+      return false;
+    }
+    if (!query) {
+      return true;
+    }
+    return `${item.name} ${item.url} ${item.summary ?? ''} ${(item.tags ?? []).join(' ')} ${categoryNames.get(item.category) ?? item.category}`
+      .toLowerCase()
+      .includes(query);
+  });
+  return {
+    updatedAt: workshop.updatedAt,
+    note: workshop.note,
+    categories: workshop.categories.map((item) => ({
+      ...item,
+      itemCount: workshop.items.filter((entry) => entry.category === item.id).length,
+    })),
+    total: items.length,
+    items: items.map((item) => ({
+      ...item,
+      categoryName: categoryNames.get(item.category) ?? item.category,
     })),
   };
 }

@@ -3,6 +3,7 @@ import { defineApp } from '@byted-trae/trae-app-kit';
 import { z } from 'zod';
 import {
   buildState,
+  compareModels,
   getCollectorStatus,
   getLeaderboard,
   getModelDetail,
@@ -12,6 +13,7 @@ import {
   getVendorDetail,
   listModels,
   listVendors,
+  listWorkshop,
   searchModels,
 } from './analytics.js';
 import { ensureFreshCollection, isCollecting, currentRunId, runCollection } from './collector/pipeline.js';
@@ -171,6 +173,15 @@ export default defineApp({
         return asResult(detail);
       },
     },
+    compare_models: {
+      description: '对比多个模型的基础信息、关键参数与各榜单得分/排名，最多 8 个模型。',
+      input: z.object({ slugs: z.array(z.string().min(1)).min(2).max(8) }),
+      annotations: { readOnlyHint: true, destructiveHint: false },
+      output: z.object({}).passthrough(),
+      async run(input) {
+        return asResult(await compareModels((input.slugs as string[]).map((slug) => String(slug))));
+      },
+    },
     get_timeline: {
       description: '查询模型发布时间线，可按厂商 slug 或年份过滤。',
       input: z.object({
@@ -197,6 +208,20 @@ export default defineApp({
       output: z.object({}).passthrough(),
       async run(input) {
         return asResult(await getLeaderboard(input.category ? String(input.category) : undefined));
+      },
+    },
+    list_workshop: {
+      description: '查询 AI 工坊的站点导航目录，可按分类 id 或关键词过滤，返回分类与站点链接。',
+      input: z.object({ category: z.string().optional(), query: z.string().optional() }),
+      annotations: { readOnlyHint: true, destructiveHint: false },
+      output: z.object({}).passthrough(),
+      async run(input) {
+        return asResult(
+          listWorkshop({
+            category: input.category ? String(input.category) : undefined,
+            query: input.query ? String(input.query) : undefined,
+          }),
+        );
       },
     },
     search_models: {
