@@ -97,7 +97,8 @@ export default defineApp({
     meta: {
       ui: {
         csp: {
-          frameDomains: ['https://aihub.traesite.cn'],
+          // 界面内联在主文档中，仅样式与厂商 logo 通过应用自身源站的静态资源地址加载。
+          resourceDomains: ['https://aihub.traesite.cn'],
         },
       },
     },
@@ -216,6 +217,16 @@ export default defineApp({
       output: z.object({}).passthrough(),
       async run() {
         return asResult({ ...(await getCollectorStatus()), selfCheck: selfCheckSnapshot() });
+      },
+    },
+    get_site_data: {
+      description: '读取应用界面渲染所需的完整数据集：厂商、模型、时间线与榜单。',
+      input: toolInput,
+      visibility: ['app'],
+      annotations: { readOnlyHint: true, destructiveHint: false },
+      output: z.object({}).passthrough(),
+      async run() {
+        return asResult(await getSiteData());
       },
     },
     refresh_data: {
