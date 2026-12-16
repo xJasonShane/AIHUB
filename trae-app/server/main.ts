@@ -17,9 +17,38 @@ import {
   searchModels,
 } from './analytics.js';
 import { ensureFreshCollection, isCollecting, currentRunId, runCollection } from './collector/pipeline.js';
-import { initial, stateSchema } from '../shared/schema.js';
+import {
+  collectorStatusSchema,
+  compareModelsResultSchema,
+  initial,
+  leaderboardResultSchema,
+  modelDetailSchema,
+  modelListSchema,
+  overviewSchema,
+  refreshResultSchema,
+  searchModelsResultSchema,
+  siteDataSchema,
+  startRefreshResultSchema,
+  stateSchema,
+  timelineResultSchema,
+  vendorDetailSchema,
+  vendorListSchema,
+  workshopResultSchema,
+} from '../shared/schema.js';
 
 const toolInput = z.object({});
+const readOnlyAnnotations = {
+  readOnlyHint: true,
+  destructiveHint: false,
+  idempotentHint: true,
+  openWorldHint: false,
+};
+const syncWriteAnnotations = {
+  readOnlyHint: false,
+  destructiveHint: false,
+  idempotentHint: false,
+  openWorldHint: true,
+};
 
 /** 进程内自巡检的唤醒间隔：每次只比对数据水位，未过期不做任何采集。 */
 const SELF_CHECK_INTERVAL_MS = 5 * 60_000;
@@ -109,46 +138,48 @@ export default defineApp({
 
   tools: {
     get_overview: {
-      description: '获取 AIHUB 概览：厂商/模型/时间线统计、最新发布、综合榜前五。',
+      description: '获取 AIHUB 概览：厂商/模型/时间线统计、最近 8 条发布、综合榜前五；适合回答整体情况与最近动态。',
       input: toolInput,
-      annotations: { readOnlyHint: true, destructiveHint: false },
-      output: z.object({}).passthrough(),
+      annotations: readOnlyAnnotations,
+      output: overviewSchema,
       async run() {
         return asResult(await getOverview());
       },
     },
     list_vendors: {
-      description: '列出全部 AI 厂商及其模型数量、最近发布日期与综合榜最佳成绩。',
+      description: '列出全部 AI 厂商及其模型数量、最近发布日期与综合榜最佳成绩；可再用返回的 slug 调用 get_vendor。',
       input: toolInput,
-      annotations: { readOnlyHint: true, destructiveHint: false },
-      output: z.object({}).passthrough(),
+      annotations: readOnlyAnnotations,
+      output: vendorListSchema,
       async run() {
         return asResult(await listVendors());
       },
     },
     get_vendor: {
-      description: '按厂商 slug 查询厂商详情，包括模型列表、时间线记录与榜单成绩。',
-      input: z.object({ slug: z.string().min(1) }),
-      annotations: { readOnlyHint: true, destructiveHint: false },
-      output: z.object({}).passthrough(),
+      description: '按厂商 slug 查询厂商详情，包括厂商资料、模型列表、时间线记录与榜单成绩；slug 未知时先调用 list_vendors。',
+      input: z.object({
+        slug: z.string().min(1).describe('厂商 slug，例如 openai、anthropic、deepseek；未知时先调用 list_vendors'),
+      }),
+      annotations: readOnlyAnnotations,
+      output: vendorDetailSchema,
       async run(input) {
         const detail = await getVendorDetail(String(input.slug));
         if (!detail) {
-          throw new Error(`未找到厂商: ${String(input.slug)}`);
+          throw new Error(`未找到厂商: ${String(input.slug)}。请先调用 list_vendors 确认厂商 slug。`);
         }
         return asResult(detail);
       },
     },
     list_models: {
-      description: '查询模型列表，可按厂商、类别和关键词过滤，按发布日期倒序。',
+      description: '查询模型列表，可按厂商 slug、模型类别和关键词过滤，按发布日期倒序；返回 total 与 models。',
       input: z.object({
-        vendor: z.string().optional(),
-        category: z.string().optional(),
-        query: z.string().optional(),
-        limit: z.number().int().min(1).max(400).optional(),
+        vendor: z.string().optional().describe('厂商 slug（可选），例如 openai'),
+        category: z.string().optional().describe('模型类别（可选）：文本、推理、编程、图像、视频、语音、音频、多模态'),
+        query: z.string().optional().describe('关键词（可选），匹配模型名称、厂商、系列与简介'),
+        limit: z.number().int().min(1).max(400).optional().describe('返回数量上限，默认 60，最大 400'),
       }),
-      annotations: { readOnlyHint: true, destructiveHint: false },
-      output: z.object({}).passthrough(),
+      annotations: readOnlyAnnotations,
+      output: modelListSchema,
       async run(input) {
         return asResult(
           await listModels({
@@ -161,36 +192,44 @@ export default defineApp({
       },
     },
     get_model: {
-      description: '按模型 slug 查询模型详情、发布时间线、所属厂商与各榜单得分。',
-      input: z.object({ slug: z.string().min(1) }),
-      annotations: { readOnlyHint: true, destructiveHint: false },
-      output: z.object({}).passthrough(),
+      description: '按模型 slug 查询模型详情、发布时间线、所属厂商与各榜单得分；slug 未知时先调用 search_models。',
+      input: z.object({
+        slug: z.string().min(1).describe('模型 slug，例如 gpt-5；不确定时先调用 search_models'),
+      }),
+      annotations: readOnlyAnnotations,
+      output: modelDetailSchema,
       async run(input) {
         const detail = await getModelDetail(String(input.slug));
         if (!detail) {
-          throw new Error(`未找到模型: ${String(input.slug)}`);
+          throw new Error(`未找到模型: ${String(input.slug)}。请先调用 search_models 搜索模型 slug。`);
         }
         return asResult(detail);
       },
     },
     compare_models: {
-      description: '对比多个模型的基础信息、关键参数与各榜单得分/排名，最多 8 个模型。',
-      input: z.object({ slugs: z.array(z.string().min(1)).min(2).max(8) }),
-      annotations: { readOnlyHint: true, destructiveHint: false },
-      output: z.object({}).passthrough(),
+      description: '对比 2–8 个模型的基础信息、关键参数与各榜单得分/排名；未找到的 slug 会放入 missing。',
+      input: z.object({
+        slugs: z
+          .array(z.string().min(1).describe('模型 slug'))
+          .min(2)
+          .max(8)
+          .describe('要对比的 2–8 个模型 slug，不确定时先用 search_models 获取'),
+      }),
+      annotations: readOnlyAnnotations,
+      output: compareModelsResultSchema,
       async run(input) {
         return asResult(await compareModels((input.slugs as string[]).map((slug) => String(slug))));
       },
     },
     get_timeline: {
-      description: '查询模型发布时间线，可按厂商 slug 或年份过滤。',
+      description: '查询模型发布时间线，可按厂商 slug 或年份过滤，按日期倒序返回 total 与 events。',
       input: z.object({
-        vendor: z.string().optional(),
-        year: z.string().optional(),
-        limit: z.number().int().min(1).max(500).optional(),
+        vendor: z.string().optional().describe('厂商 slug（可选），例如 openai'),
+        year: z.string().optional().describe('四位年份（可选），例如 2026'),
+        limit: z.number().int().min(1).max(500).optional().describe('返回数量上限，默认 200，最大 500'),
       }),
-      annotations: { readOnlyHint: true, destructiveHint: false },
-      output: z.object({}).passthrough(),
+      annotations: readOnlyAnnotations,
+      output: timelineResultSchema,
       async run(input) {
         return asResult(
           await getTimeline({
@@ -202,19 +241,27 @@ export default defineApp({
       },
     },
     get_leaderboard: {
-      description: '获取评测榜单，可指定分类 id（如 overall、coding），返回排名、分数与来源。',
-      input: z.object({ category: z.string().optional() }),
-      annotations: { readOnlyHint: true, destructiveHint: false },
-      output: z.object({}).passthrough(),
+      description: '获取评测榜单，可指定分类 id（如 overall、coding）；省略时返回全部分类，含排名、分数、指标与来源。',
+      input: z.object({
+        category: z
+          .string()
+          .optional()
+          .describe('榜单分类 id（可选）：overall、coding、reasoning、math、arena、agentic、multimodal、image、video'),
+      }),
+      annotations: readOnlyAnnotations,
+      output: leaderboardResultSchema,
       async run(input) {
         return asResult(await getLeaderboard(input.category ? String(input.category) : undefined));
       },
     },
     list_workshop: {
-      description: '查询 AI 工坊的站点导航目录，可按分类 id 或关键词过滤，返回分类与站点链接。',
-      input: z.object({ category: z.string().optional(), query: z.string().optional() }),
-      annotations: { readOnlyHint: true, destructiveHint: false },
-      output: z.object({}).passthrough(),
+      description: '查询 AI 工坊站点导航目录，可按分类 id 或关键词过滤，返回分类与站点的名称、链接和标签。',
+      input: z.object({
+        category: z.string().optional().describe('分类 id（可选），当前为 model-vendors（AI 模型厂商）'),
+        query: z.string().optional().describe('关键词（可选），匹配站点名、网址、标签与分类名'),
+      }),
+      annotations: readOnlyAnnotations,
+      output: workshopResultSchema,
       async run(input) {
         return asResult(
           listWorkshop({
@@ -225,10 +272,13 @@ export default defineApp({
       },
     },
     search_models: {
-      description: '按关键词搜索模型，返回匹配模型的 slug、厂商、发布日期与官方来源。',
-      input: z.object({ query: z.string().min(1), limit: z.number().int().min(1).max(50).optional() }),
-      annotations: { readOnlyHint: true, destructiveHint: false },
-      output: z.object({}).passthrough(),
+      description: '按关键词搜索模型，返回匹配的 slug、名称、厂商、发布日期、简介与官方来源；用于查找模型 slug。',
+      input: z.object({
+        query: z.string().min(1).describe('搜索关键词，例如 GPT、Claude、Qwen'),
+        limit: z.number().int().min(1).max(50).optional().describe('返回数量上限，默认 12，最大 50'),
+      }),
+      annotations: readOnlyAnnotations,
+      output: searchModelsResultSchema,
       async run(input) {
         return asResult(
           await searchModels(String(input.query), typeof input.limit === 'number' ? input.limit : 12),
@@ -236,10 +286,10 @@ export default defineApp({
       },
     },
     collector_status: {
-      description: '查看自动采集状态：最近一次运行统计、各信息源最近成功时间、待重试数量与自巡检引擎状态。',
+      description: '查看自动采集状态：最近一次运行统计、各信息源最近成功时间与失败次数、待重试数量及自巡检时间。',
       input: toolInput,
-      annotations: { readOnlyHint: true, destructiveHint: false },
-      output: z.object({}).passthrough(),
+      annotations: readOnlyAnnotations,
+      output: collectorStatusSchema,
       async run() {
         return asResult({ ...(await getCollectorStatus()), selfCheck: selfCheckSnapshot() });
       },
@@ -248,20 +298,20 @@ export default defineApp({
       description: '读取应用界面渲染所需的完整数据集：厂商、模型、时间线与榜单。',
       input: toolInput,
       visibility: ['app'],
-      annotations: { readOnlyHint: true, destructiveHint: false },
-      output: z.object({}).passthrough(),
+      annotations: readOnlyAnnotations,
+      output: siteDataSchema,
       async run() {
         return asResult(await getSiteData());
       },
     },
     refresh_data: {
-      description: '立刻从官方信息源采集并更新数据（可指定厂商 slug，或 dryRun 只演练不写入）。',
+      description: '同步从官方信息源采集并更新数据（可指定厂商 slug，或 dryRun 只演练不写入）；耗时可能较长，返回写入统计与失败列表。',
       input: z.object({
-        vendor: z.string().optional(),
-        dryRun: z.boolean().optional(),
+        vendor: z.string().optional().describe('只采集该厂商 slug（可选），例如 openai'),
+        dryRun: z.boolean().optional().describe('true 时只演练不写入，默认 false'),
       }),
-      annotations: { readOnlyHint: false, destructiveHint: false },
-      output: z.object({}).passthrough(),
+      annotations: syncWriteAnnotations,
+      output: refreshResultSchema,
       async run(input) {
         const outcome = await runCollection({
           vendorFilter: input.vendor ? String(input.vendor) : null,
@@ -287,12 +337,12 @@ export default defineApp({
     start_refresh: {
       description: '在后台启动一次数据采集，立即返回；进度与结果通过采集状态查看。',
       input: z.object({
-        vendor: z.string().optional(),
-        dryRun: z.boolean().optional(),
+        vendor: z.string().optional().describe('只采集该厂商 slug（可选）'),
+        dryRun: z.boolean().optional().describe('true 时只演练不写入，默认 false'),
       }),
       visibility: ['app'],
-      annotations: { readOnlyHint: false, destructiveHint: false },
-      output: z.object({}).passthrough(),
+      annotations: syncWriteAnnotations,
+      output: startRefreshResultSchema,
       async run(input) {
         if (isCollecting()) {
           return asResult({ started: false, running: true, runId: currentRunId() });

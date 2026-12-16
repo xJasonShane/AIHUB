@@ -1,178 +1,98 @@
-# TRAE App
+# AIHUB 模型情报台（TRAE App）
 
-A Node.js 20 application using `defineApp` and `mountApp` from TRAE App Kit.
-The starter displays Hello World without writing data. Add business tools to
-`defineApp.tools` when needed; their default visibility is both model and app.
-The model-visible `show_app` opens a tool panel on the right side of the task.
-Inline cards suit compact conversation results; tool-panel is the panel on
-the right side of the task. Global is the user-launched entry, independent of a
-conversation. `open_app` is the App-only Global tool; `read_state` is App-only.
-Kit owns the Runtime dependency. The build tools discover its installed Runtime
-through the Runtime's `/tools` entry; no direct Runtime dependency is needed.
-HTTP and MCP share state and request identity; Web and MCP Global render the
-same View. Runtime owns transport and lifecycle. CLI owns compilation and packaging.
+AIHUB 是一个供用户与 Agent 共用的 AI 模型情报应用：端内界面展示主流 AI 厂商、模型发布时间线、参数与公开榜单，Agent 通过配套 MCP 工具查询、对比数据并触发官方信息源采集更新。应用基于 [TRAE App Kit](https://www.npmjs.com/package/@byted-trae/trae-app-kit) 开发，采用 TRAE 托管（Hosted）部署。
 
-For a simple public page, keep temporary interaction state in the shared
-`web/main.ts` and call your own render function when it changes. Retain the
-standard MCP/Global entrypoints. Do not add account storage, login or backend
-tools for pure page calculations. The Kit has no `setState`, `updateState` or
-`context.state` API. Default storage rejects anonymous writes.
-If a host page explicitly calls a business tool, inspect `result.isError`,
-parse `result.structuredContent` and render it yourself; `callTool` does not
-automatically render its response. Do not reload a transient result from storage.
-Keep the generated machine name stable; use `ui.title` for the displayed title.
+## 功能页面
 
-When generated with `--login`, preserve the `current_user` tool, `/api/me`
-route and `app.read` account loader. Identity comes from the current verified
-request. Keep pure interactions in the page even when login is enabled.
-Any added server read needs matching HTTP and MCP entrypoints selected through
-`app.read({ path, tool })`; relative `fetch('/api/...')` does not work inside
-the native Global entry.
+- **首页**：概览统计、最新发布动态、厂商与榜单入口。
+- **厂商目录**：厂商资料、旗下模型、时间线与榜单成绩。
+- **模型时间线**：按年份归档的模型发布记录。
+- **模型排行榜**：综合、编程、推理、数学、对话偏好、智能体编程、多模态、图像生成、视频生成等分类榜单及来源说明。
+- **AI 工坊**：分类整理的 AI 站点导航（官方在线对话与官网/仓库入口）。
+- **自动采集**：查看采集状态与信息源健康度，手动触发采集或演练。
 
-## Business Files
+## MCP 工具
 
-| Path | Responsibility |
-| --- | --- |
-| `server/main.ts` | defineApp, business tools and optional server extensions |
-| `shared/schema.ts` | State schema and initial values |
-| `web/main.ts` | mountApp, rendering and optional page interactions |
-| `scripts/build.mjs` | Existing build entry delegating to the CLI |
-| `web/index.html` | Shared page; add assets when needed |
-| `skills/<app-name>/SKILL.md` | Agent business routing |
+工具注册在 `server/main.ts` 的 `defineApp.tools`，输入与输出结构定义在 `shared/schema.ts`，对模型可见的工具由 `skills/aihub/SKILL.md` 指引调用。
 
-Extend the existing `defineApp` call with config, routes, storage, DI, lifecycle
-and MCP registration as needed. Extend `mountApp` with business callbacks and
-use its returned read/callTool/sendMessage/connector capabilities.
-Extract business Services into separate files when useful.
-The Kit README documents the extension contracts and migration mapping.
-Use `.js` extensions in relative TypeScript imports for native Node ESM output.
-Keep `trae-app.structure.json` v1; multiple roles may point to one entry file.
+| 工具 | 可见性 | 说明 |
+| --- | --- | --- |
+| `show_app` | 模型 + 端内 | 打开应用主界面（Kit 内置） |
+| `get_overview` | 模型 + 端内 | 概览统计、最近发布、综合榜前五 |
+| `list_vendors` / `get_vendor` | 模型 + 端内 | 厂商列表与单个厂商详情 |
+| `search_models` / `list_models` | 模型 + 端内 | 关键词搜索与按厂商/类别/关键词筛选模型 |
+| `get_model` | 模型 + 端内 | 模型详情、时间线与各榜单得分 |
+| `compare_models` | 模型 + 端内 | 一次对比 2–8 个模型的基础信息、参数与榜单得分 |
+| `get_timeline` | 模型 + 端内 | 按厂商或年份查询发布时间线 |
+| `get_leaderboard` | 模型 + 端内 | 榜单排名、分数、指标与来源 |
+| `list_workshop` | 模型 + 端内 | AI 工坊站点导航（可按分类或关键词过滤） |
+| `collector_status` | 模型 + 端内 | 采集运行状态、信息源健康度与自巡检信息 |
+| `refresh_data` | 模型 + 端内 | 触发官方信息源采集（支持 `vendor`、`dryRun`） |
+| `get_site_data` | 仅端内 | 界面渲染所需的完整数据集 |
+| `start_refresh` | 仅端内 | 后台启动采集并立即返回 |
+| `open_app` / `read_state` | 仅端内 | Global 入口与状态读取（Kit 内置） |
 
-## Commands
+所有只读工具均声明 `readOnlyHint / idempotentHint`，`refresh_data` 与 `start_refresh` 标注为非只读的可写工具；预期业务错误返回 `isError`，输出通过 `shared/schema.ts` 的 Zod 结构校验后再写入 `structuredContent`。
 
-| Command | Result |
-| --- | --- |
-| `npm install` | Install dependencies and create the lockfile; retain it for releases |
-| `npm run lint` | Check JavaScript and TypeScript with basic ESLint rules |
-| `npm run build` | Lint, typecheck and emit modules, pages and capabilities |
-| `npm start` | Cloud hosting startup for the built application; do not run locally |
-| `npm run check` | Lint, typecheck and statically check existing artifacts |
-| `npm run prepare:release -- NEW_OUTPUT --app-id APP_ID` | Prepare FunctionWeb source and upload ZIP with the production App link |
-| `npm run prepare:site -- SITE CALLBACK NEW_OUTPUT` | Prepare custom OAuth Connector metadata; requires a production auth provider |
+## 应用 Skill
 
-JavaScript and TypeScript use basic ESLint correctness rules, without Egg,
-line-length, brace-style or statements-per-line restrictions. Unused variables
-are not lint errors. The command covers
-`.js`, `.mjs`, `.cjs`, `.ts`, `.tsx`, `.mts` and `.cts` sources and configuration.
-Generated output and dependencies are excluded.
-Lint dependencies use a separate TypeScript 5.9 Compiler API through npm
-overrides. Typechecking and backend emission use TypeScript 7's native compiler.
+`skills/aihub/SKILL.md` 描述面向模型的业务调用指引：按意图选择工具、参数与返回字段、厂商 slug 与榜单分类对照、常用工作流和引用约定。修改工具名称、输入参数或返回结构时，需要同步更新该文件。
 
-Run builds, lint and runtime verification only within the user's authorized scope.
-Platform registration, deployment, publishing and listing use the Developer Kit plugin.
-Every application creation, integration or modification iteration must build/check,
-confirm the original project/session association, upload this iteration's source,
-deploy, and read back the exact Release/deployment/HTTPS entry. When the original
-Release has `auto_publish=true`, wait for published/current and report the
-publication result. Otherwise report that the Preview candidate is ready.
-Do not append an explicit publish to ordinary creation or deployment.
-Confirm the actual result before declaring completion.
+## HTTP API
 
-Agents must not start localhost, 127.0.0.1, ::1 or other local business servers,
-including `trae-app dev`, `npm run dev`, local `npm start` or direct equivalents.
-Keep the cloud `start` command. Do not replace deployment with a local runtime card.
-Report failed, unknown or incomplete steps and resume from the original request receipt.
-`prepare:site` does not implement or enable a production OAuth provider. Local
-development auth deliberately refuses `NODE_ENV=production`. Managed deployments
-read platform login automatically when `TRAE_RUNTIME_MANAGED=1`; no credentials
-or origin configuration belongs in application code. Developers do not set
-platform environment variables or write code to read them. Standalone deployments
-can configure `trae.login` or use a supported custom production provider.
-For platform login, declare `auth: "trae"` on the application's
-MCP server in `package/.mcp.json` so the build includes the login declaration.
-TRAE binds its credentials to the admitted cloud App and same-origin MCP.
-No App ID, authorization template or Connector declaration is needed.
-Third-party MCP servers keep their own authentication.
+`server/main.ts` 的 `routes` 提供与页面、工具共用的只读接口及采集入口：
 
-For a deployed App that can open a public card before users consent, add
-`mcpAuthPolicy: 'optional'` to `trae.login` when the target TRAE version supports
-optional first-party Connectors. The Runtime accepts MCP requests with no
-Authorization header. It still validates any Bearer credential it receives.
-Also declare `"auth_policy": "OPTIONAL"` on the same `"auth": "trae"` server
-in `package/.mcp.json`. The build includes that declaration in the static
-capability package so the host can inspect it before asking for consent.
-Keep public tools and resources safe to call without an identity. In a tool that
-reads or changes personal data, call `getTraeContext()` before calling the
-business Service. It returns the verified identity or throws `login_required`.
-Use the TRAE panel to validate both call paths before enabling this policy.
+- `GET /api/overview`、`/api/vendors`、`/api/vendor?slug=`、`/api/models`、`/api/model?slug=`
+- `GET /api/timeline`、`/api/leaderboard`、`/api/search?q=`、`/api/collector/status`、`/api/state`、`/api/site-data`
+- `POST /api/collector/refresh`（触发后台采集，带并发与频率限制）
 
-On the object returned by `mountApp`, use `client.connector.isAvailable()` to check the
-connected host capability. Bind `client.connector.authorize()` to the
-authorization button and `client.connector.revoke()` to the revoke button.
-Neither operation accepts an App ID, Provider, URL or credential.
-Cancellation returns `{ confirmed: false }` and preserves the anonymous card.
-Successful changes reload the document in the same panel; initialize the new
-document from current server state. The old document's pending request may
-end during this reload. A failed revoke must leave the real state visible and
-show an error. For `client.mode === 'web'`, retain the application's existing
-browser login and session logout routes.
+## 目录结构
 
-## Identity And Storage
+```text
+server/main.ts              # defineApp：工具、HTTP 路由、自巡检 setup
+server/analytics.ts         # 只读数据服务（概览、厂商、模型、时间线、榜单、对比、工坊）
+server/repository.ts        # 数据仓储：TRAE 托管数据库优先，回退构建期种子
+server/collector/           # 官方信息源采集流水线（发现、过滤、去重、写入）
+server/seed/data.ts         # 构建期种子快照
+shared/schema.ts            # 共享状态、工具输入/输出与数据 Zod 结构
+shared/workshop.ts          # AI 工坊静态导航目录
+web/                        # mountApp 端内与端外共用页面（TypeScript 渲染）
+web/pages/                  # 首页、厂商、模型、时间线、榜单、工坊视图
+skills/aihub/SKILL.md       # Agent 业务调用指引
+package/                    # 能力包声明（.mcp.json、capabilities.json、plugin.json）
+scripts/build.mjs           # 构建入口（委托 trae-app CLI）
+trae-app.release.json       # 应用资料与发布配置
+```
 
-`getAppContext()` exposes the request's Inversify child container, request, response and
-verified `subject`. HTTP and MCP use the same subject. Never cache request identity
-in singleton fields or derive identity from a client-supplied argument.
-`getTraeContext()` is reserved for trusted Seshat identity.
+## 数据与采集
 
-Managed login reads platform credentials, enabled state and registered origins
-from the environment. `SESHAT_ENABLED=false` resolves to `{ enabled: false }`;
-Runtime checks that flag and does not mount platform Web/MCP authentication.
-Public endpoints remain accessible, and business permission checks still apply.
-Optional `trae.login` settings select shared session storage,
-scopes, session lifetime or a business-user adapter; encrypted cookies are the
-default when no shared store is supplied. Runtime uses the host request's PPE
-value for Seshat and same-origin HTTP reads: when present, set `x-tt-env` to that
-value and `x-use-ppe` to `1`; otherwise omit both headers.
-Host-issued MCP requests use the host route.
-The host fills missing PPE headers on HTTPS requests without domain filtering.
-Explicit headers take precedence case-insensitively, including empty values and `0`.
+- **数据来源**：优先读取 TRAE 托管数据库；未绑定或读取失败时回退到构建期种子快照（`persistence` 字段可判断当前是否持久化）。
+- **自动更新**：实例启动后每 5 分钟做一次水位自检，请求进入时也会检查数据是否过期并在后台补采；实例回收后由下次请求兜底，锁与水位保存在数据库中，避免重复采集。
+- **手动更新**：界面「立即采集」、HTTP `POST /api/collector/refresh` 或 MCP `refresh_data` 触发；`dryRun: true` 只演练不写入。
+- **来源标注**：厂商、模型与时间线记录带官方来源，榜单带指标、来源与快照日期；回答与展示时引用这些来源，不编造分数或日期。
 
-The default storage returns initial state for anonymous reads and rejects anonymous writes.
-It hashes verified subjects into separate files, bounds reads, and atomically replaces
-validated JSON. `trae.dataDirectory` comes from `TRAE_APP_DATA_DIR`, with a local
-`.trae-app-data` default in development. Production writes require an explicitly
-configured directory or a replacement database adapter. A writable directory alone
-does not guarantee durability across deployments.
+## 开发与检查
 
-## Build And Release
+```sh
+npm install          # 安装依赖并生成 package-lock.json（需保留以用于发布）
+npm run lint         # ESLint 检查
+npm run typecheck    # TypeScript 类型检查
+npm run check        # lint + typecheck + trae-app 静态检查
+```
 
-`dist/server.mjs` is generated. Emitted modules preserve the declared source roles.
-Kit owns the standard bindings and routes; business extensions remain optional.
-The CLI compiles `web/main.ts` for both surfaces, with explicit surface selection,
-and writes banner context only into the normal Web page. The hosted platform
-loads the banner separately; local builds do not mount it. Preserve
-`<!-- TRAE_PAGE_ENTRY -->`.
-Keep existing tool names, `ui://` resource URI and Global metadata stable.
+约束与约定：
 
-Edit `.mcp.json`, `capabilities.json` and `plugin.json` under `package/`.
-Other files under `package/`, `dist/` and `plugin/` are generated.
+- 不要启动本地监听服务（`npm run dev`、`npm start` 等），开发验证统一通过云端部署与 Preview。
+- 保持 `skills/aihub/SKILL.md` 的 `name`、`mcp-servers` 与 `package/.mcp.json` 的服务 key（`aihub`）一致。
+- 保持已有工具名称、`ui://` 资源 URI 与 Global 元数据稳定；新增业务能力优先扩展 `defineApp.tools` 并补齐输入输出结构。
+- 相对 TypeScript 导入使用 `.js` 后缀，保持 `trae-app.structure.json` v1 契约。
 
-Builds create `dist/package/index.json` and `dist/package/<sha256>.zip`.
-The server serves these files unchanged; it never packages files or rewrites
-MCP URLs from the request Host. Hosted release ZIPs retain
-`https://${traeapp.hostname}/__trae_mcp` for host-side domain injection.
-App Dev uses its build-time local address. Missing artifacts return 404;
-rebuild the application to regenerate them.
+## 构建与交付
 
-Release preparation requires a current `package-lock.json` without local/workspace
-dependencies. Local preparation bundles compiled entries and their runtime dependencies,
-preserving constructor metadata and shared DI tokens. Root `build.sh` copies the complete
-runtime to deployment `dist/`; it does not install dependencies.
-`dist/run.sh` listens on `0.0.0.0`, reads `PORT` and defaults to 8000.
-The command prepares `source/` and `upload/package.zip`, but does not upload or publish.
-Use the registered cloud App ID for `--app-id`. Without it, the web banner
-does not show an Open in TRAE button.
+构建与发布通过 TRAE App Developer Kit 完成，托管运行环境为 Node.js 20：
 
-API, Web and MCP share one Express app and one listening port. Keep MCP tools, Global
-metadata, UI resource identity, login endpoints and project/deployment v1 fields stable.
-Existing projects retain their declared entry paths and working build contracts.
+```sh
+npm exec -- trae-app prepare-release NEW_OUTPUT --app-id APP_ID
+```
+
+该命令完成编译、结构检查并生成 FunctionWeb 部署源，不直接上传或发布；后续由 Developer Kit 上传部署源、部署并回读版本状态。`dist/`、`plugin/` 与 `package/` 下除 `.mcp.json`、`capabilities.json`、`plugin.json` 外的文件均为构建生成物，不要手动修改。应用名称、简介、分类、标签与使用指南维护在 `trae-app.release.json`。

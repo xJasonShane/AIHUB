@@ -21,6 +21,14 @@ export const initial: AppState = {
   persistence: false,
 };
 
+export const modelScoreSchema = z.object({
+  categoryId: z.string(),
+  category: z.string(),
+  unit: z.string(),
+  score: z.number().nullable(),
+  rank: z.number().nullable(),
+});
+
 export const vendorSchema = z.object({
   slug: z.string(),
   name: z.string(),
@@ -145,13 +153,7 @@ export const modelDetailSchema = z.object({
   model: modelSchema,
   vendor: vendorSchema.optional(),
   events: z.array(timelineEventSchema),
-  scores: z.array(z.object({
-    categoryId: z.string(),
-    category: z.string(),
-    unit: z.string(),
-    score: z.number().nullable(),
-    rank: z.number().nullable(),
-  })),
+  scores: z.array(modelScoreSchema),
 });
 
 export const timelineResultSchema = z.object({
@@ -181,10 +183,18 @@ export const leaderboardResultSchema = z.object({
   })),
 });
 
+export const selfCheckSchema = z.object({
+  intervalSeconds: z.number(),
+  startedAt: z.string().nullable(),
+  lastCheckAt: z.string().nullable(),
+  nextCheckAt: z.string().nullable(),
+});
+
 export const collectorStatusSchema = z.object({
   persistence: z.boolean(),
   running: z.boolean(),
   updatedAt: z.string(),
+  selfCheck: selfCheckSchema.optional(),
   lastRun: z.object({
     runId: z.string(),
     startedAt: z.string(),
@@ -225,4 +235,74 @@ export const refreshResultSchema = z.object({
   notes: z.array(z.string()),
   failures: z.array(z.string()),
   message: z.string(),
+});
+
+export const searchModelsResultSchema = z.object({
+  total: z.number(),
+  models: z.array(z.object({
+    slug: z.string(),
+    name: z.string(),
+    vendor: z.string(),
+    vendorName: z.string(),
+    releaseDate: z.string(),
+    summary: z.string(),
+    officialUrl: z.string(),
+  })),
+});
+
+export const compareModelsResultSchema = z.object({
+  updatedAt: z.string(),
+  models: z.array(z.object({
+    slug: z.string(),
+    name: z.string(),
+    vendor: z.string(),
+    vendorName: z.string(),
+    releaseDate: z.string(),
+    category: z.string().nullable(),
+    releaseType: z.string().nullable(),
+    openWeights: z.boolean(),
+    summary: z.string(),
+    specs: z.record(z.string(), z.string()),
+    officialUrl: z.string(),
+    sourceName: z.string(),
+    scores: z.array(modelScoreSchema),
+  })),
+  missing: z.array(z.string()),
+});
+
+export const workshopResultSchema = z.object({
+  updatedAt: z.string(),
+  note: z.string(),
+  categories: z.array(z.object({
+    id: z.string(),
+    name: z.string(),
+    summary: z.string().optional(),
+    itemCount: z.number(),
+  })),
+  total: z.number(),
+  items: z.array(z.object({
+    id: z.string(),
+    name: z.string(),
+    url: z.string(),
+    category: z.string(),
+    categoryName: z.string(),
+    summary: z.string().optional(),
+    tags: z.array(z.string()).optional(),
+    logo: z.string().optional(),
+  })),
+});
+
+export const siteDataSchema = z.object({
+  updatedAt: z.string(),
+  note: z.string(),
+  vendors: z.array(vendorSchema),
+  models: z.array(modelSchema),
+  timeline: z.array(timelineEventSchema),
+  categories: z.array(leaderboardCategorySchema),
+});
+
+export const startRefreshResultSchema = z.object({
+  started: z.boolean(),
+  running: z.boolean(),
+  runId: z.string().optional(),
 });
