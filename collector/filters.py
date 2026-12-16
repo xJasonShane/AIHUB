@@ -1,0 +1,179 @@
+"""模型相关性筛选：识别非模型产物与非模型公告，避免污染模型清单。
+
+三类噪声：
+1. 同源产物：推测解码头（EAGLE / DFlash / DSpark 等）、量化或精度副本、部署框架变体；
+2. 非生成式模型：向量、重排、分类、语言识别、时序预测，以及基准 / 数据集仓库；
+3. 非模型公告：产品、功能、钱包、账号等发布，标题里没有真正的模型名。
+"""
+
+from __future__ import annotations
+
+import re
+
+# 推测解码 / 草稿模型：通常是与基础模型配套的解码头或训练产物，不是独立模型
+SPECULATIVE = re.compile(
+    r"(^|[-_ .])(eagle\d*|dflash|dspark|medusa|draft|mtp)([-_ .]|$|\d)", re.I
+)
+
+# 量化 / 精度 / 部署变体：与原始权重同名的副本
+VARIANT = re.compile(
+    r"(^|[-_ .])(gguf|awq|gptq|int4|int8|fp8|fp16|bf16|fp4|nvfp4|w4a16|w8a16|mlx|onnx|"
+    r"quant\w*|vllm|trt|tensorrt|npu|openvino)([-_ .]|$)",
+    re.I,
+)
+
+# 非生成式模型：向量、重排、分类、语言识别、时序预测
+NON_GENERATIVE = re.compile(
+    r"(^|[-_ .])(embed|embedding|rerank|reranker|classifier|lidstral|timestral|cls)([-_ .]|$|\d)",
+    re.I,
+)
+
+# 基准 / 评测 / 数据集仓库
+BENCHMARK = re.compile(r"(bench|leaderboard|\beval\b|dataset)", re.I)
+
+# 模型名以这些「产品 / 功能」词结尾时，说明抓到的是产品公告而不是模型
+PRODUCT_TAIL = {
+    "agent",
+    "agents",
+    "app",
+    "apps",
+    "wallet",
+    "studio",
+    "platform",
+    "subscription",
+    "plan",
+    "site",
+    "web",
+    "mobile",
+    "feature",
+    "update",
+    "updates",
+    "changelog",
+}
+
+# 名称里出现这些「句子词」时，说明抓到的是标题片段而不是模型名
+SENTENCE_TOKENS = {
+    "is",
+    "are",
+    "was",
+    "were",
+    "now",
+    "available",
+    "here",
+    "today",
+    "new",
+    "the",
+    "our",
+    "its",
+    "can",
+    "will",
+    "has",
+    "have",
+    "when",
+    "where",
+    "how",
+}
+
+# 大会 / 活动名称（例如「Ignite 2026」「Google I/O 2026」）不是模型
+EVENT_NAME = re.compile(
+    r"(^|\s)(ignite|build|wwdc|google i/o|gdc|computex|\bces\b|devday|developer day|keynote)\s*\d{4}$",
+    re.I,
+)
+
+# 模型名中不应出现的连接词（出现即说明是描述性短语）
+CONNECTOR_TOKENS = {
+    "for",
+    "with",
+    "in",
+    "the",
+    "on",
+    "to",
+    "of",
+    "at",
+    "and",
+    "from",
+    "by",
+    "into",
+    "via",
+    "api",
+    "sdk",
+    "app",
+    "platform",
+    "service",
+    "cloud",
+    "studio",
+}
+
+TITLE_SEPARATOR = re.compile(r"^\s*(.+?)\s*(?:[|:：]|–|—)\s*\S")
+MODEL_TOKEN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.\-+_/]*$")
+
+
+def is_artifact_name(name: str | None) -> bool:
+    """是否为「不是独立模型」的产物：解码头、量化 / 部署副本、基准 / 数据集仓库。"""
+    text = (name or "").strip()
+    if not text:
+        return False
+    return bool(
+        SPECULATIVE.search(text)
+        or VARIANT.search(text)
+        or NON_GENERATIVE.search(text)
+        or BENCHMARK.search(text)
+    )
+
+
+def is_product_name(name: str | None) -> bool:
+    """是否为产品 / 功能名称（例如「Gemini agent」「ChatGPT Wallet」「Ignite 2026」）。"""
+    tokens = [token for token in re.split(r"[\s]+", (name or "").strip()) if token]
+    if not tokens:
+        return False
+    tail = tokens[-1].lower().strip(".,:;!?）)")
+    if tail in PRODUCT_TAIL:
+        return True
+    if EVENT_NAME.search((name or "").strip()):
+        return True
+    # 「Runway Praxis-1 Is Now Available」这类标题片段不是模型名
+    return len(tokens) >= 2 and any(
+        token.lower().strip(".,:;") in SENTENCE_TOKENS for token in tokens
+    )
+
+
+def is_non_model_name(name: str | None) -> bool:
+    return is_artifact_name(name) or is_product_name(name)
+
+
+def _clean_lead(text: str) -> str:
+    return text.strip(" .,;:-_·|")
+
+
+def model_name_from_title(title: str) -> str | None:
+    """把「模型名: 副标题」这类标题的开头识别成模型名。
+
+    仅在开头片段本身像模型标识时才返回：包含版本号、由字母数字与常见分隔符组成、
+    不含连接词，且不是产品名或非模型产物。
+    """
+    match = TITLE_SEPARATOR.match(title or "")
+    lead = _clean_lead(match.group(1)) if match else ""
+    if not lead or len(lead) > 60:
+        return None
+    if not lead[0].isalpha():
+        return None
+    tokens = [token for token in re.split(r"\s+", lead) if token]
+    if not tokens or len(tokens) > 5:
+        return None
+    if any(not MODEL_TOKEN.match(token) for token in tokens):
+        return None
+    key = lead.lower()
+    if any(token.lower().strip(".,:;") in CONNECTOR_TOKENS for token in tokens):
+        return None
+    # 必须是「带版本号」的标识，或至少像「名称-版本」这样的连写
+    if not re.search(r"\d", lead):
+        return None
+    if is_non_model_name(lead):
+        return None
+    if key.startswith(("how ", "why ", "what ", "meet ", "introducing ")):
+        return None
+    return lead
+
+
+def looks_like_model_title(title: str) -> bool:
+    return bool(model_name_from_title(title))

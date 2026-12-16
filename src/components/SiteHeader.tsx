@@ -7,6 +7,7 @@ import {
   Moon,
   Sun,
   Trophy,
+  Wrench,
   X,
 } from 'lucide-react';
 
@@ -20,6 +21,7 @@ const NAV_ITEMS = [
   { href: '/vendors.html', label: '厂商', icon: Building2 },
   { href: '/timeline.html', label: '模型时间线', icon: History },
   { href: '/leaderboard.html', label: '模型排行榜', icon: Trophy },
+  { href: '/workshop.html', label: 'AI 工坊', icon: Wrench },
 ];
 
 function normalizePath(path: string): string {

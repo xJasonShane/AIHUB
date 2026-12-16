@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from collector import config, dedupe, extract, pipeline, sources, store, utils, validate
+from collector import config, dedupe, extract, filters, pipeline, sources, store, utils, validate
 from collector.extract import Candidate, PageInfo
 from collector.http_client import FetchError
 
@@ -499,6 +499,36 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(second.changes, [])
         self.assertEqual(second.totals()["duplicates"], 1)
         self.assertEqual((self.data / "models.json").read_text(encoding="utf-8"), before)
+
+
+class FiltersTest(unittest.TestCase):
+    def test_model_name_from_title(self):
+        self.assertEqual(
+            filters.model_name_from_title(
+                "DeepSeek-V4.1-Flash-1214: More Autonomy, Less Effort | DeepSeek API Docs"
+            ),
+            "DeepSeek-V4.1-Flash-1214",
+        )
+        self.assertEqual(filters.model_name_from_title("GPT-6.3 Astra: faster and cheaper"), "GPT-6.3 Astra")
+        self.assertIsNone(filters.model_name_from_title("Praxis-1 Is Now Available | Runway"))
+        self.assertIsNone(filters.model_name_from_title("Change Log | DeepSeek API Docs"))
+
+    def test_non_model_names(self):
+        for name in (
+            "eagle3_qwen3_8b_ttt7",
+            "dflash_qwen3_14b_block7",
+            "GLM-5.3-BF16",
+            "North-Mini-Code-1.0-w4a16",
+            "stable-diffusion-3.5-medium_m1.0_npu",
+            "Timestral-123M",
+            "EdgeBench",
+            "Gemini agent",
+            "ChatGPT Wallet",
+            "Ignite 2026",
+        ):
+            self.assertTrue(filters.is_non_model_name(name), name)
+        for name in ("DeepSeek-V4.1-Flash-1214", "GPT-6.3 Astra", "NVIDIA Nemotron 3.5 Super VL"):
+            self.assertFalse(filters.is_non_model_name(name), name)
 
 
 class SourcesTest(unittest.TestCase):

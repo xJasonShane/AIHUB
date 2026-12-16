@@ -1,6 +1,7 @@
 /** 信息源发现：RSS/Atom、Sitemap、新闻/更新日志页面、GitHub、Hugging Face。 */
 
 import type { SourcesFile } from '../../shared/types.js';
+import { isArtifactName, looksLikeModelTitle } from './filters.js';
 import { FetchError, HttpClient } from './http.js';
 import type { CollectorSettings } from './settings.js';
 import type { DiscoveredItem, Source } from './types.js';
@@ -11,6 +12,32 @@ import {
   normalizeUrl,
   parseDate,
 } from './utils.js';
+
+/** 非生成式 pipeline 任务：向量、重排、分类、时序等，不属于大模型发布 */
+const NON_GENERATIVE_TAGS = new Set([
+  'feature-extraction',
+  'image-feature-extraction',
+  'sentence-similarity',
+  'reranking',
+  'text-classification',
+  'token-classification',
+  'zero-shot-classification',
+  'image-classification',
+  'video-classification',
+  'object-detection',
+  'image-segmentation',
+  'depth-estimation',
+  'keypoint-detection',
+  'mask-generation',
+  'time-series-forecasting',
+  'tabular-classification',
+  'tabular-regression',
+  'graph-ml',
+  'reinforcement-learning',
+  'audio-classification',
+  'voice-activity-detection',
+  'robotics',
+]);
 
 const RELEASE_KEYWORDS =
   /(发布|推出|上线|开源|开放权重|开放|正式|亮相|登场|announce|introduc|launch|releas|unveil|debut|open[- ]?weights?|now available|general availability|\bGA\b)/i;
@@ -143,6 +170,11 @@ export function isReleaseCandidate(title: string, summary: string | null, hints:
   }
   if (BLACKLIST.test(text) || NON_MODEL_TITLE.test(title)) {
     return false;
+  }
+  // 标题本身以「模型名: 副标题」形式给出时（例如「DeepSeek-V4.1-Flash-1214: More
+  // Autonomy, Less Effort」），即使没有发布动词也按发布公告处理。
+  if (looksLikeModelTitle(title)) {
+    return true;
   }
   if (!RELEASE_KEYWORDS.test(text)) {
     return false;
@@ -321,6 +353,7 @@ interface HuggingFaceModel {
   id?: string;
   modelId?: string;
   createdAt?: string;
+  pipeline_tag?: string;
 }
 
 async function discoverHuggingface(
@@ -345,11 +378,19 @@ async function discoverHuggingface(
     if (!modelId) {
       continue;
     }
+    // 向量、重排、分类、时序等非生成式任务不算大模型
+    if (NON_GENERATIVE_TAGS.has((model.pipeline_tag ?? '').toLowerCase())) {
+      continue;
+    }
+    const name = modelId.split('/').pop() ?? modelId;
+    if (isArtifactName(name)) {
+      continue;
+    }
     items.push({
       sourceId: source.id,
       vendor: source.vendor,
       url: `https://huggingface.co/${modelId}`,
-      title: modelId.split('/').pop() ?? modelId,
+      title: name,
       publishedAt: parseDate(model.createdAt),
       summary: null,
       origin: 'huggingface',

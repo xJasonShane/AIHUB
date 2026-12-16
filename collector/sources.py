@@ -11,8 +11,35 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 from .config import Settings
+from .filters import is_artifact_name, looks_like_model_title
 from .http_client import FetchError, HttpClient
 from .utils import clean_text, cutoff_iso, host_allowed, normalize_url, parse_date
+
+# 非生成式 pipeline 任务：向量、重排、分类、时序等，不属于大模型发布
+NON_GENERATIVE_TAGS = {
+    "feature-extraction",
+    "image-feature-extraction",
+    "sentence-similarity",
+    "reranking",
+    "text-classification",
+    "token-classification",
+    "zero-shot-classification",
+    "image-classification",
+    "video-classification",
+    "object-detection",
+    "image-segmentation",
+    "depth-estimation",
+    "keypoint-detection",
+    "mask-generation",
+    "time-series-forecasting",
+    "tabular-classification",
+    "tabular-regression",
+    "graph-ml",
+    "reinforcement-learning",
+    "audio-classification",
+    "voice-activity-detection",
+    "robotics",
+}
 
 RELEASE_KEYWORDS = re.compile(
     r"(发布|推出|上线|开源|开放权重|开放|正式|亮相|登场|announce|introduc|launch|releas|unveil|"
@@ -197,12 +224,18 @@ def extract_links(html: str, base_url: str) -> list[str]:
 
 
 def is_release_candidate(title: str, summary: str | None, hints: set[str]) -> bool:
-    """规则过滤：必须是「发布类」标题，且包含版本号或已知模型名。"""
+    """规则过滤：必须是「发布类」标题，且包含版本号或已知模型名。
+
+    标题本身以「模型名: 副标题」形式给出时（例如「DeepSeek-V4.1-Flash-1214: More
+    Autonomy, Less Effort」），即使没有发布动词也按发布公告处理。
+    """
     text = f"{title} {summary or ''}"
     if not title.strip():
         return False
     if BLACKLIST.search(text) or NON_MODEL_TITLE.search(title):
         return False
+    if looks_like_model_title(title):
+        return True
     if not RELEASE_KEYWORDS.search(text):
         return False
     if re.search(r"\d", title):
@@ -354,12 +387,18 @@ def _discover_huggingface(
         model_id = model.get("id") or model.get("modelId")
         if not model_id:
             continue
+        # 向量、重排、分类、时序等非生成式任务不算大模型
+        if str(model.get("pipeline_tag") or "").lower() in NON_GENERATIVE_TAGS:
+            continue
+        name = model_id.split("/")[-1]
+        if is_artifact_name(name):
+            continue
         items.append(
             DiscoveredItem(
                 source_id=source.id,
                 vendor=source.vendor,
                 url=f"https://huggingface.co/{model_id}",
-                title=model_id.split("/")[-1],
+                title=name,
                 published_at=parse_date(model.get("createdAt")),
                 origin="huggingface",
             )

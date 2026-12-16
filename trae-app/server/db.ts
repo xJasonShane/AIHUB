@@ -145,3 +145,22 @@ export async function updateRows(
   });
   await ensureOk(response, '数据库更新');
 }
+
+/** 带返回值的条件更新：用于跨实例抢占（命中 0 行说明条件不满足）。 */
+export async function updateRowsReturning(
+  table: string,
+  filter: string,
+  values: Record<string, unknown>,
+): Promise<Record<string, unknown>[]> {
+  const response = await request(`/rest/v1/${table}?${filter}`, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      Prefer: 'return=representation',
+    },
+    body: JSON.stringify(values),
+  });
+  await ensureOk(response, '数据库更新');
+  const data = (await response.json()) as unknown;
+  return Array.isArray(data) ? (data as Record<string, unknown>[]) : [];
+}

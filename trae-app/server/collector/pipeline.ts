@@ -14,6 +14,7 @@ import {
   aiExtract,
 } from './extract.js';
 import { Deduplicator, type EventRecord, type ModelRecord } from './dedupe.js';
+import { isNonModelName } from './filters.js';
 import { aiEnabled, loadSettings, type CollectorSettings } from './settings.js';
 import {
   discover,
@@ -31,8 +32,11 @@ import type {
 import {
   readBundle,
   readCollectorState,
+  readLastReport,
   readPending,
   recordRun,
+  claimCollectorLock,
+  releaseCollectorLock,
   saveCollectorState,
   saveDatasets,
   saveLastReport,
@@ -205,6 +209,10 @@ async function processItem(context: ProcessContext, source: Source, item: Discov
       explicitName = null;
     }
   }
+  if (explicitName && isNonModelName(explicitName)) {
+    result.rejected += 1;
+    return;
+  }
   if (explicitName && !/\d/.test(explicitName) && ![...context.hints].some((hint) => hint.length >= 3 && explicitName!.toLowerCase().includes(hint))) {
     result.rejected += 1;
     return;
@@ -285,6 +293,11 @@ async function processItem(context: ProcessContext, source: Source, item: Discov
     log(`[reject] ${item.url} 未能从标题识别模型名：${title}`);
     return;
   }
+  // 解码头、量化 / 部署副本、产品或功能名称都不是独立模型，直接拒绝
+  if (candidate.modelName && isNonModelName(candidate.modelName)) {
+    result.rejected += 1;
+    return;
+  }
   if (item.origin === 'huggingface') {
     candidate.releaseType = '开放权重';
   }
@@ -341,6 +354,10 @@ async function processItem(context: ProcessContext, source: Source, item: Discov
   if (!candidate.modelName) {
     result.rejected += 1;
     result.errors.push(`${item.url}: 未能确认模型名称`);
+    return;
+  }
+  if (isNonModelName(candidate.modelName)) {
+    result.rejected += 1;
     return;
   }
 
@@ -411,6 +428,67 @@ export async function runCollection(options: RunOptions = {}): Promise<Collectio
     runningRunId = '';
   });
   return running;
+}
+
+/** 采集失败（部分源失败）后缩短重试窗口；6h 既能让坏源当天恢复，又不会频繁打扰官方站点。 */
+const AUTO_REFRESH_RETRY_HOURS = 6;
+/** 同一实例内的最小检查间隔，避免每个请求都读一次库。 */
+const AUTO_REFRESH_COOLDOWN_MS = 5 * 60_000;
+/** 锁的过期时间：实例崩溃后最多这么久会被其他实例接手。 */
+const AUTO_REFRESH_LOCK_TTL_MS = 30 * 60_000;
+
+let nextFreshnessCheckAt = 0;
+
+export interface AutoRefreshOptions {
+  runTimeoutSeconds?: number;
+  log?: (message: string) => void;
+}
+
+/**
+ * 请求驱动的补齐采集：距上次采集结束超过阈值时在后台补跑一次。
+ * 用于没有外部定时器的部署，保证有流量时数据每天自动更新；
+ * 多实例并发触发由数据库锁去重，抢不到锁的实例直接返回。
+ */
+export async function ensureFreshCollection(options: AutoRefreshOptions = {}): Promise<boolean> {
+  if (isCollecting()) {
+    return false;
+  }
+  const now = Date.now();
+  if (now < nextFreshnessCheckAt) {
+    return false;
+  }
+  nextFreshnessCheckAt = now + AUTO_REFRESH_COOLDOWN_MS;
+
+  const settings = loadSettings();
+  const lastReport = await readLastReport().catch(() => null);
+  if (lastReport?.finishedAt) {
+    const last = Date.parse(lastReport.finishedAt);
+    const failed = Number(lastReport.totals?.failedSources ?? 0) > 0;
+    const windowHours = failed
+      ? Math.min(settings.autoRefreshHours, AUTO_REFRESH_RETRY_HOURS)
+      : settings.autoRefreshHours;
+    if (Number.isFinite(last) && now - last < windowHours * 3600_000) {
+      return false;
+    }
+  }
+
+  const claimed = await claimCollectorLock(randomUUID(), AUTO_REFRESH_LOCK_TTL_MS).catch(
+    () => false,
+  );
+  if (!claimed) {
+    return false;
+  }
+
+  const log = options.log ?? ((message: string) => console.log(`[aihub] ${message}`));
+  log(`距上次采集已超过 ${settings.autoRefreshHours} 小时，触发自动补采`);
+  runCollection({ runTimeoutSeconds: options.runTimeoutSeconds ?? 900, log: options.log })
+    .catch((error: unknown) => {
+      log(`自动补采失败: ${error instanceof Error ? error.message : String(error)}`);
+    })
+    .finally(() => {
+      void releaseCollectorLock();
+    });
+  return true;
 }
 
 async function execute(options: RunOptions, runId: string): Promise<CollectionOutcome> {

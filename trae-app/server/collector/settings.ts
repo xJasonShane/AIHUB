@@ -8,6 +8,7 @@ export interface CollectorSettings {
   runTimeout: number;
   lookbackDays: number;
   staleHours: number;
+  autoRefreshHours: number;
   maxResponseBytes: number;
   respectRobots: boolean;
   aiApiBase: string;
@@ -40,6 +41,7 @@ export function loadSettings(overrides: Partial<CollectorSettings> = {}): Collec
     runTimeout: envInt('AIHUB_RUN_TIMEOUT', 600),
     lookbackDays: envInt('AIHUB_LOOKBACK_DAYS', 180),
     staleHours: envInt('AIHUB_STALE_HOURS', 72),
+    autoRefreshHours: envInt('AIHUB_AUTO_REFRESH_HOURS', 20),
     maxResponseBytes: envInt('AIHUB_MAX_RESPONSE_BYTES', 4_000_000),
     respectRobots: process.env.AIHUB_RESPECT_ROBOTS !== '0',
     aiApiBase: (process.env.AI_API_BASE || '').replace(/\/+$/, ''),

@@ -85,3 +85,26 @@ export interface Leaderboard {
 export interface RankedEntry extends LeaderboardEntry {
   rank: number | null;
 }
+
+export interface WorkshopCategory {
+  id: string;
+  name: string;
+  summary?: string;
+}
+
+export interface WorkshopItem {
+  id: string;
+  name: string;
+  url: string;
+  category: string;
+  summary?: string;
+  tags?: string[];
+  logo?: string;
+}
+
+export interface Workshop {
+  updatedAt: string;
+  note: string;
+  categories: WorkshopCategory[];
+  items: WorkshopItem[];
+}

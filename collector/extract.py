@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 from html.parser import HTMLParser
 
 from .config import Settings
+from .filters import CONNECTOR_TOKENS, is_non_model_name, model_name_from_title
 from .utils import clean_text, normalize_name, parse_date
 
 CATEGORIES = ("文本", "推理", "编程", "图像", "视频", "语音", "音频", "多模态")
@@ -61,29 +62,7 @@ STOP_TOKENS = {
     "us",
 }
 
-# 模型名中不应出现的连接词 / 平台词：出现即说明抓到的是功能或平台名称
-CONNECTOR_TOKENS = {
-    "for",
-    "with",
-    "in",
-    "the",
-    "on",
-    "to",
-    "of",
-    "at",
-    "and",
-    "from",
-    "by",
-    "into",
-    "via",
-    "api",
-    "sdk",
-    "app",
-    "platform",
-    "service",
-    "cloud",
-    "studio",
-}
+# 模型名中不应出现的连接词 / 平台词见 filters.CONNECTOR_TOKENS（出现即说明抓到的是功能或平台名称）
 
 VERB_DESC_NAME = re.compile(
     r"(?:正式发布|正式推出|发布|推出|上线|开源|开放|亮相|宣布|登场)"
@@ -302,6 +281,13 @@ def extract_name(title: str, page_text: str, hints: set[str], vendor_name: str) 
     """
     haystack = normalize_name(page_text)
     vendor_key = normalize_name(vendor_name)
+
+    # 「DeepSeek-V4.1-Flash-1214: More Autonomy, Less Effort」这类标题没有发布动词，
+    # 模型名就是分隔符前的开头片段。
+    lead = model_name_from_title(title)
+    if lead and normalize_name(lead) in haystack:
+        return lead
+
     for pattern in (EN_VERB_NAME, VERB_DESC_NAME, NAME_BEFORE):
         for match in pattern.finditer(title):
             name = _clean_name(match.group(1))
@@ -320,6 +306,8 @@ def extract_name(title: str, page_text: str, hints: set[str], vendor_name: str) 
             ):
                 continue
             if key not in haystack:
+                continue
+            if is_non_model_name(name):
                 continue
             return name
     return None

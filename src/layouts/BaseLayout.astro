@@ -35,6 +35,12 @@ const footerLinks = [
     label: '模型排行榜',
     desc: '公开榜单评分、来源与快照日期',
   },
+  {
+    href: '/workshop.html',
+    index: '04',
+    label: 'AI 工坊',
+    desc: '分类整理的 AI 工具与站点导航',
+  },
 ];
 ---
 
@@ -65,7 +71,7 @@ const footerLinks = [
 
     <footer class="mt-16 border-t-[1.5px] border-line bg-surface">
       <div class="mx-auto w-full max-w-[1400px] px-4 py-8 sm:px-8">
-        <div class="grid gap-4 sm:grid-cols-3">
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {
             footerLinks.map((link) => (
               <a href={link.href} class="nb-box nb-lift group flex flex-col gap-1.5 p-4">

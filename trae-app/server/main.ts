@@ -1,4 +1,3 @@
-import { timingSafeEqual } from 'node:crypto';
 import type { Request, Response } from 'express';
 import { defineApp } from '@byted-trae/trae-app-kit';
 import { z } from 'zod';
@@ -15,15 +14,30 @@ import {
   listVendors,
   searchModels,
 } from './analytics.js';
-import { isCollecting, currentRunId, runCollection } from './collector/pipeline.js';
+import { ensureFreshCollection, isCollecting, currentRunId, runCollection } from './collector/pipeline.js';
 import { initial, stateSchema } from '../shared/schema.js';
 
 const toolInput = z.object({});
 
+/** 进程内自巡检的唤醒间隔：每次只比对数据水位，未过期不做任何采集。 */
+const SELF_CHECK_INTERVAL_MS = 5 * 60_000;
+
 let lastRefreshAt = 0;
+/** 自巡检引擎在本实例里的启动与最近唤醒时间，用于确认引擎在线（按实例计）。 */
+let selfCheckStartedAt = 0;
+let selfCheckAt = 0;
 
 function asResult(value: unknown): Record<string, unknown> {
   return value as Record<string, unknown>;
+}
+
+function selfCheckSnapshot(): Record<string, unknown> {
+  return {
+    intervalSeconds: Math.round(SELF_CHECK_INTERVAL_MS / 1000),
+    startedAt: selfCheckStartedAt ? new Date(selfCheckStartedAt).toISOString() : null,
+    lastCheckAt: selfCheckAt ? new Date(selfCheckAt).toISOString() : null,
+    nextCheckAt: selfCheckAt ? new Date(selfCheckAt + SELF_CHECK_INTERVAL_MS).toISOString() : null,
+  };
 }
 
 function queryValue(request: Request, key: string): string | undefined {
@@ -37,21 +51,6 @@ function queryValue(request: Request, key: string): string | undefined {
 function queryNumber(request: Request, key: string): number | undefined {
   const value = Number.parseInt(queryValue(request, key) ?? '', 10);
   return Number.isFinite(value) ? value : undefined;
-}
-
-function safeEqual(left: string, right: string): boolean {
-  const a = Buffer.from(left);
-  const b = Buffer.from(right);
-  return a.length === b.length && timingSafeEqual(a, b);
-}
-
-function syncKeyValid(request: Request): boolean {
-  const expected = process.env.AIHUB_SYNC_KEY ?? '';
-  if (!expected) {
-    return false;
-  }
-  const provided = request.get('x-aihub-key') ?? '';
-  return provided.length > 0 && safeEqual(provided, expected);
 }
 
 async function handleJson(response: Response, loader: () => Promise<unknown>): Promise<void> {
@@ -77,6 +76,21 @@ export default defineApp({
       login: { enabled: false },
       browserAuthPaths: [],
     },
+  },
+  // 服务端内部自巡检：实例存活时每 5 分钟按数据水位自检一次，不需要外部定时器或访问流量；
+  // 实例被回收后由启动补采与请求兜底接手，水位与实例锁都在数据库里，重启不会重复采集。
+  setup(runtime) {
+    selfCheckStartedAt = Date.now();
+    const check = (): void => {
+      selfCheckAt = Date.now();
+      void ensureFreshCollection();
+    };
+    runtime.onReady(check);
+    const timer = setInterval(check, SELF_CHECK_INTERVAL_MS);
+    timer.unref();
+    runtime.onClose(() => {
+      clearInterval(timer);
+    });
   },
   ui: {
     title: 'AIHUB 模型情报台',
@@ -196,12 +210,12 @@ export default defineApp({
       },
     },
     collector_status: {
-      description: '查看自动采集状态：最近一次运行统计、各信息源最近成功时间、待重试数量。',
+      description: '查看自动采集状态：最近一次运行统计、各信息源最近成功时间、待重试数量与自巡检引擎状态。',
       input: toolInput,
       annotations: { readOnlyHint: true, destructiveHint: false },
       output: z.object({}).passthrough(),
       async run() {
-        return asResult(await getCollectorStatus());
+        return asResult({ ...(await getCollectorStatus()), selfCheck: selfCheckSnapshot() });
       },
     },
     refresh_data: {
@@ -258,6 +272,12 @@ export default defineApp({
   },
 
   routes(app) {
+    // 没有外部定时器时的兜底：任意请求进来时检查数据是否过期，过期就后台补采（不阻塞响应）。
+    app.use((_request, _response, next) => {
+      void ensureFreshCollection();
+      next();
+    });
+
     app.get('/api/overview', (_request, response) => handleJson(response, () => getOverview()));
     app.get('/api/vendors', (_request, response) => handleJson(response, () => listVendors()));
     app.get('/api/vendor', (request, response) =>
@@ -301,7 +321,10 @@ export default defineApp({
       }),
     );
     app.get('/api/collector/status', (_request, response) =>
-      handleJson(response, () => getCollectorStatus()),
+      handleJson(response, async () => ({
+        ...(await getCollectorStatus()),
+        selfCheck: selfCheckSnapshot(),
+      })),
     );
     app.get('/api/state', (_request, response) => handleJson(response, () => buildState()));
     app.get('/api/site-data', (_request, response) => handleJson(response, () => getSiteData()));
@@ -320,20 +343,6 @@ export default defineApp({
       const vendor = typeof body.vendor === 'string' ? body.vendor : null;
       const dryRun = body.dryRun === true;
       runCollection({ vendorFilter: vendor, dryRun, runTimeoutSeconds: 900 }).catch(() => undefined);
-      response.status(202).json({ started: true, running: true });
-    });
-
-    app.post('/api/cron/collect', (request, response) => {
-      if (!syncKeyValid(request)) {
-        response.status(401).json({ error: 'unauthorized' });
-        return;
-      }
-      if (isCollecting()) {
-        response.status(202).json({ started: false, running: true, runId: currentRunId() });
-        return;
-      }
-      const vendor = queryValue(request, 'vendor') ?? null;
-      runCollection({ vendorFilter: vendor, runTimeoutSeconds: 900 }).catch(() => undefined);
       response.status(202).json({ started: true, running: true });
     });
   },

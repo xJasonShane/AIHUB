@@ -8,7 +8,8 @@ import type {
   TimelineEvent,
   Vendor,
 } from '../shared/types.js';
-import { getDatabase, insertRows, queryRows, upsertRows } from './db.js';
+import { getDatabase, insertRows, queryRows, updateRows, updateRowsReturning, upsertRows } from './db.js';
+import { isNonModelName } from './collector/filters.js';
 import {
   benchmarksSeed,
   modelsSeed,
@@ -17,6 +18,17 @@ import {
   timelineSeed,
   vendorsSeed,
 } from './seed/data.js';
+
+/** 历史 Hugging Face 组织仓库遗留的非通用模型（机器人、基因组、检索、尺寸副本），按 slug 一次性清理。 */
+const LEGACY_NON_MODEL_SLUGS = new Set([
+  'egohand-v2-ea',
+  'nv-kermt-70m-v2-1',
+  'codonfm-encodon-5b-v1',
+  'codonfm-encodon-5b-cdwt-v1',
+  'alpamayo2-edge-robotics',
+  'asenavln-4b',
+  'nvidia-nemotron-3-5-bolt-e2b-2gb',
+]);
 
 export type DatasetKey =
   | 'vendors'
@@ -138,9 +150,13 @@ function bundleFromRows(rows: DatasetRow[]): DatasetBundle {
   };
 }
 
+/** 模型筛选规则版本：规则升级后需要重新清理库内历史数据，因此计入种子指纹。 */
+const MODEL_FILTER_VERSION = 2;
+
 /** 种子内容指纹：任一快照数据变化都会触发一次合并回填。 */
 function seedFingerprint(): string {
   return [
+    MODEL_FILTER_VERSION,
     vendorsSeed.length,
     modelsSeed.length,
     timelineSeed.length,
@@ -155,15 +171,28 @@ async function backfillFromSeed(existing: Map<string, DatasetRow>): Promise<void
   const dbModels: Model[] = Array.isArray(existing.get('models')?.payload)
     ? (existing.get('models')!.payload as Model[])
     : [];
-  const dbModelSlugs = new Set(dbModels.map((model) => model.slug));
-  const mergedModels = [...dbModels, ...modelsSeed.filter((model) => !dbModelSlugs.has(model.slug))];
+  // 历史采集曾把解码头、量化 / 部署副本、产品公告写进模型清单；回填时按当前规则清掉
+  const removedSlugs = new Set(
+    dbModels
+      .filter((model) => isNonModelName(model.name) || LEGACY_NON_MODEL_SLUGS.has(model.slug))
+      .map((model) => model.slug),
+  );
+  const retainedModels = dbModels.filter((model) => !removedSlugs.has(model.slug));
+  const dbModelSlugs = new Set(retainedModels.map((model) => model.slug));
+  const mergedModels = [
+    ...retainedModels,
+    ...modelsSeed.filter((model) => !dbModelSlugs.has(model.slug)),
+  ];
 
   const dbEvents: TimelineEvent[] = Array.isArray(existing.get('timeline')?.payload)
     ? (existing.get('timeline')!.payload as TimelineEvent[])
     : [];
-  const dbEventIds = new Set(dbEvents.map((event) => event.id));
+  const retainedEvents = dbEvents.filter(
+    (event) => !(event.modelSlug && removedSlugs.has(event.modelSlug)),
+  );
+  const dbEventIds = new Set(retainedEvents.map((event) => event.id));
   const mergedTimeline = [
-    ...dbEvents,
+    ...retainedEvents,
     ...timelineSeed.filter((event) => !dbEventIds.has(event.id)),
   ];
 
@@ -351,4 +380,49 @@ export async function readLock(): Promise<CollectorLock | null> {
 
 export async function writeLock(lock: CollectorLock | null): Promise<void> {
   await saveDatasetValue('collector_lock', lock);
+}
+
+/** 释放态锁的 updated_at：让下一次抢占条件（updated_at < cutoff）立即成立。 */
+const LOCK_RELEASED_AT = '1970-01-01T00:00:00.000Z';
+
+/**
+ * 跨实例抢占采集锁：条件更新过期锁行，抢不到返回 false。
+ * 依赖 updated_at 做比较交换，多个实例同时触发时只有一个能拿到。
+ */
+export async function claimCollectorLock(runId: string, ttlMs: number): Promise<boolean> {
+  if (!getDatabase()) {
+    return false;
+  }
+  const now = new Date().toISOString();
+  const cutoff = new Date(Date.now() - ttlMs).toISOString();
+  const lock: CollectorLock = { runId, acquiredAt: now };
+  const claimed = await updateRowsReturning(
+    'datasets',
+    `key=eq.collector_lock&updated_at=lt.${encodeURIComponent(cutoff)}`,
+    { payload: lock, updated_at: now },
+  );
+  if (claimed.length > 0) {
+    return true;
+  }
+  try {
+    await insertRows('datasets', [{ key: 'collector_lock', payload: lock, updated_at: now }]);
+    return true;
+  } catch {
+    // 锁行已存在且未过期，交由持锁实例执行。
+    return false;
+  }
+}
+
+export async function releaseCollectorLock(): Promise<void> {
+  if (!getDatabase()) {
+    return;
+  }
+  try {
+    await updateRows('datasets', 'key=eq.collector_lock', {
+      payload: null,
+      updated_at: LOCK_RELEASED_AT,
+    });
+  } catch {
+    // 释放失败只影响下一次抢占时机，由 TTL 兜底。
+  }
 }

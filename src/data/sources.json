@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-15",
   "defaults": {
     "intervalHours": 6
   },
@@ -81,6 +81,18 @@
       "enabled": true,
       "allowedHosts": ["api-docs.deepseek.com", "deepseek.com", "www.deepseek.com", "github.com", "huggingface.co"],
       "notes": "官方 API 文档更新日志"
+    },
+    {
+      "id": "deepseek-github",
+      "vendor": "deepseek",
+      "name": "DeepSeek 官方 GitHub",
+      "url": "https://github.com/deepseek-ai",
+      "type": "github",
+      "intervalHours": 12,
+      "enabled": true,
+      "org": "deepseek-ai",
+      "allowedHosts": ["github.com", "api.github.com", "deepseek.com", "huggingface.co"],
+      "notes": "官方组织的开放权重仓库与 Releases，补充更新日志未覆盖的发布"
     },
     {
       "id": "qwen-blog",

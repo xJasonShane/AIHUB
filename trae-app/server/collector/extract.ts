@@ -1,6 +1,7 @@
 /** 从官方公告页面提取结构化候选：规则提取始终可用，AI 提取为可选增强。 */
 
 import { aiEnabled, type CollectorSettings } from './settings.js';
+import { CONNECTOR_TOKENS, isNonModelName, modelNameFromTitle } from './filters.js';
 import { CATEGORIES, RELEASE_TYPES, type Candidate, type PageInfo } from './types.js';
 import { cleanText, normalizeName, parseDate, todayIso } from './utils.js';
 
@@ -9,11 +10,6 @@ const STOP_TOKENS = new Set([
   'in', 'on', 'to', 'of', 'at', 'from', 'by', 'model', 'models', 'family', 'series', 'release',
   'releases', 'launch', 'launches', 'launched', 'announcing', 'introducing', 'open', 'weights',
   'api', 'preview', 'early', 'access', 'general', 'availability', 'its', 'their', 'today', 'we', 'us',
-]);
-
-const CONNECTOR_TOKENS = new Set([
-  'for', 'with', 'in', 'the', 'on', 'to', 'of', 'at', 'and', 'from', 'by', 'into', 'via', 'api',
-  'sdk', 'app', 'platform', 'service', 'cloud', 'studio',
 ]);
 
 const VERB_DESC_NAME =
@@ -204,6 +200,14 @@ export function extractName(
   const normalizedTitle = normalizeDashes(title);
   const haystack = normalizeName(pageText);
   const vendorKey = normalizeName(vendorName);
+
+  // 「DeepSeek-V4.1-Flash-1214: More Autonomy, Less Effort」这类标题没有发布动词，
+  // 模型名就是分隔符前的开头片段。
+  const lead = modelNameFromTitle(normalizedTitle);
+  if (lead && haystack.includes(normalizeName(lead))) {
+    return lead;
+  }
+
   for (const pattern of [EN_VERB_NAME, VERB_DESC_NAME, NAME_BEFORE]) {
     const global = new RegExp(pattern.source, pattern.flags.includes('g') ? pattern.flags : `${pattern.flags}g`);
     let match = global.exec(normalizedTitle);
@@ -211,7 +215,7 @@ export function extractName(
       const name = cleanName(match[1]);
       if (name.length >= 3) {
         const tokens = name.toLowerCase().split(/\s+/).map((token) => token.replace(/[.,:;]/g, ''));
-        if (!tokens.some((token) => CONNECTOR_TOKENS.has(token))) {
+        if (!tokens.some((token) => CONNECTOR_TOKENS.has(token)) && !isNonModelName(name)) {
           const key = normalizeName(name);
           const remainder = vendorKey && key.includes(vendorKey) ? key.replace(vendorKey, '') : key;
           const hasVersion = /\d/.test(remainder);
@@ -221,7 +225,7 @@ export function extractName(
           }
         }
       }
-      match = global.exec(title);
+      match = global.exec(normalizedTitle);
     }
   }
   return null;

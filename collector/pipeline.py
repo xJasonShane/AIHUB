@@ -25,6 +25,7 @@ from .extract import (
     parse_page,
     rule_summary,
 )
+from .filters import is_non_model_name
 from .http_client import HttpClient
 from .report import RunReport, SourceResult
 from .sources import (
@@ -195,6 +196,9 @@ def _process_item(
         explicit_name = item.title.strip()
     elif item.origin == "github-repo":
         explicit_name = urllib.parse.urlsplit(item.url).path.strip("/").split("/")[-1]
+    if explicit_name and is_non_model_name(explicit_name):
+        result.rejected += 1
+        return
     if explicit_name and not re.search(r"\d", explicit_name) and not any(
         hint in explicit_name.lower() for hint in hints if len(hint) >= 3
     ):
@@ -269,6 +273,11 @@ def _process_item(
         result.rejected += 1
         return
 
+    # 解码头、量化 / 部署副本、产品或功能名称都不是独立模型，直接拒绝
+    if candidate.model_name and is_non_model_name(candidate.model_name):
+        result.rejected += 1
+        return
+
     if item.origin == "huggingface":
         # Hugging Face 模型仓库即权重发布
         candidate.release_type = "开放权重"
@@ -318,6 +327,9 @@ def _process_item(
     if not candidate.model_name:
         result.rejected += 1
         result.errors.append(f"{item.url}: 未能确认模型名称")
+        return
+    if is_non_model_name(candidate.model_name):
+        result.rejected += 1
         return
 
     # 7) 字段与来源校验

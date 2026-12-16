@@ -1,0 +1,612 @@
+{
+  "runId": "20261215T075032Z-c7b42c",
+  "startedAt": "2026-12-15T07:50:32Z",
+  "finishedAt": "2026-12-15T08:05:15Z",
+  "stats": {
+    "sources": 44,
+    "failedSources": 2,
+    "skippedSources": 0,
+    "discovered": 236,
+    "candidates": 18,
+    "added": 31,
+    "updated": 1,
+    "duplicates": 32,
+    "rejected": 147,
+    "pending": 0,
+    "changes": 32
+  },
+  "changes": [
+    {
+      "file": "src/data/models.json",
+      "action": "updated",
+      "key": "gpt-6-astra",
+      "before": {
+        "slug": "gpt-6-astra",
+        "name": "GPT-6 Astra",
+        "vendor": "openai",
+        "releaseDate": "2026-09-03",
+        "summary": "GPT-6 世代的旗舰模型，OpenAI 称其为当时最智能、最对齐的模型，在计算机使用、编码、网络安全与科学任务上达到前沿水平。",
+        "highlights": [
+          "GPT-6 世代首个发布的模型",
+          "覆盖计算机使用、编码、网络安全与科学",
+          "后续被 GPT-6.2 Astra 取代旗舰位置"
+        ],
+        "officialUrl": "https://openai.com/index/gpt-6-astra/",
+        "sourceName": "OpenAI 官方发布文章",
+        "category": "文本",
+        "series": "GPT-6"
+      },
+      "after": {
+        "slug": "gpt-6-astra",
+        "name": "GPT-6 Astra",
+        "vendor": "openai",
+        "releaseDate": "2026-09-03",
+        "summary": "GPT-6 世代的旗舰模型，OpenAI 称其为当时最智能、最对齐的模型，在计算机使用、编码、网络安全与科学任务上达到前沿水平。",
+        "highlights": [
+          "GPT-6 世代首个发布的模型",
+          "覆盖计算机使用、编码、网络安全与科学",
+          "后续被 GPT-6.2 Astra 取代旗舰位置"
+        ],
+        "officialUrl": "https://openai.com/index/gpt-6-astra/",
+        "sourceName": "OpenAI 官方发布文章",
+        "category": "文本",
+        "series": "GPT-6",
+        "releaseType": "正式发布"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "openai-gpt-6-astra-the-next-generation-in-intelligence-for-work",
+      "before": null,
+      "after": {
+        "id": "openai-gpt-6-astra-the-next-generation-in-intelligence-for-work",
+        "name": "GPT-6 Astra: The next generation in intelligence for work",
+        "vendor": "openai",
+        "date": "2026-09-09",
+        "type": "正式发布",
+        "summary": "OpenAI 于 2026-09-09 发布 GPT-6 Astra，官方公告标题为《GPT-6 Astra: The next generation in intelligence for work》。",
+        "sourceName": "OpenAI 官方新闻",
+        "sourceUrl": "https://openai.com/index/gpt-6-astra-next-generation-work",
+        "modelSlug": "gpt-6-astra"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "qwen-image-2-1",
+      "before": null,
+      "after": {
+        "slug": "qwen-image-2-1",
+        "name": "Qwen-Image-2.1",
+        "vendor": "alibaba",
+        "series": "Qwen",
+        "category": "图像",
+        "releaseDate": "2026-09-14",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "阿里巴巴（通义千问 Qwen） 于 2026-09-14 在官方 GitHub 组织发布 Qwen-Image-2.1。",
+        "highlights": [],
+        "officialUrl": "https://github.com/QwenLM/Qwen-Image-2.1",
+        "sourceName": "Qwen 官方 GitHub"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "alibaba-qwen-image-2-1",
+      "before": null,
+      "after": {
+        "id": "alibaba-qwen-image-2-1",
+        "name": "Qwen-Image-2.1",
+        "vendor": "alibaba",
+        "date": "2026-09-14",
+        "type": "开放权重",
+        "summary": "阿里巴巴（通义千问 Qwen） 于 2026-09-14 在官方 GitHub 组织发布 Qwen-Image-2.1。",
+        "sourceName": "Qwen 官方 GitHub",
+        "sourceUrl": "https://github.com/QwenLM/Qwen-Image-2.1",
+        "modelSlug": "qwen-image-2-1"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "moonshot-kimi-k3",
+      "before": null,
+      "after": {
+        "id": "moonshot-kimi-k3",
+        "name": "Kimi-K3",
+        "vendor": "moonshot",
+        "date": "2026-07-27",
+        "type": "正式发布",
+        "summary": "Moonshot AI（月之暗面 Kimi） 于 2026-07-27 在官方 GitHub 组织发布 Kimi-K3。",
+        "sourceName": "Moonshot AI 官方 GitHub",
+        "sourceUrl": "https://github.com/MoonshotAI/Kimi-K3",
+        "modelSlug": "kimi-k3"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "minimax-minimax-m4-the-intelligence-frontier-under-compute-constrain",
+      "before": null,
+      "after": {
+        "id": "minimax-minimax-m4-the-intelligence-frontier-under-compute-constrain",
+        "name": "MiniMax M4: The Intelligence Frontier Under Compute Constraints - MiniMax Research | MiniMax",
+        "vendor": "minimax",
+        "date": "2026-12-04",
+        "type": "正式发布",
+        "summary": "MiniMax 于 2026-12-04 发布 MiniMax M4，官方公告标题为《MiniMax M4: The Intelligence Frontier Under Compute Constraints - MiniMax Research | MiniMax》。",
+        "sourceName": "MiniMax 官方新闻",
+        "sourceUrl": "https://www.minimax.io/blog/m4",
+        "modelSlug": "minimax-m4"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "minimax-minimax-m3-1-flash-redefining-agent-performance-and-cost-min",
+      "before": null,
+      "after": {
+        "id": "minimax-minimax-m3-1-flash-redefining-agent-performance-and-cost-min",
+        "name": "MiniMax M3.1 Flash: Redefining Agent Performance and Cost - MiniMax Research | MiniMax",
+        "vendor": "minimax",
+        "date": "2026-10-19",
+        "type": "正式发布",
+        "summary": "MiniMax 于 2026-10-19 发布 MiniMax M3.1 Flash，官方公告标题为《MiniMax M3.1 Flash: Redefining Agent Performance and Cost - MiniMax Research | MiniMax》。",
+        "sourceName": "MiniMax 官方新闻",
+        "sourceUrl": "https://www.minimax.io/blog/minimax-m31f",
+        "modelSlug": "minimax-m3-1-flash"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "minimax-h3",
+      "before": null,
+      "after": {
+        "slug": "minimax-h3",
+        "name": "MiniMax H3",
+        "vendor": "minimax",
+        "series": "MiniMax",
+        "releaseDate": "2026-07-31",
+        "releaseType": "正式发布",
+        "summary": "MiniMax 于 2026-07-31 发布 MiniMax H3，官方公告标题为《MiniMax H3: An Open Model Breaking the Boundaries Between Tasks and Modalities - MiniMax Research | MiniMax》。",
+        "highlights": [],
+        "officialUrl": "https://www.minimax.io/blog/minimax-h3",
+        "sourceName": "MiniMax 官方新闻"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "minimax-minimax-h3-an-open-model-breaking-the-boundaries-between-tas",
+      "before": null,
+      "after": {
+        "id": "minimax-minimax-h3-an-open-model-breaking-the-boundaries-between-tas",
+        "name": "MiniMax H3: An Open Model Breaking the Boundaries Between Tasks and Modalities - MiniMax Research | MiniMax",
+        "vendor": "minimax",
+        "date": "2026-07-31",
+        "type": "正式发布",
+        "summary": "MiniMax 于 2026-07-31 发布 MiniMax H3，官方公告标题为《MiniMax H3: An Open Model Breaking the Boundaries Between Tasks and Modalities - MiniMax Research | MiniMax》。",
+        "sourceName": "MiniMax 官方新闻",
+        "sourceUrl": "https://www.minimax.io/blog/minimax-h3",
+        "modelSlug": "minimax-h3"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "minimax-h3-image",
+      "before": null,
+      "after": {
+        "slug": "minimax-h3-image",
+        "name": "MiniMax H3-Image",
+        "vendor": "minimax",
+        "series": "MiniMax",
+        "category": "图像",
+        "releaseDate": "2026-11-10",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "MiniMax 于 2026-11-10 发布 MiniMax H3-Image，官方公告标题为《MiniMax H3-Image: Bringing 4K Image Generation into the 10-Second Era - MiniMax Research | MiniMax》。",
+        "highlights": [],
+        "officialUrl": "https://www.minimax.io/blog/minimax-h3-image",
+        "sourceName": "MiniMax 官方新闻"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "minimax-minimax-h3-image-bringing-4k-image-generation-into-the-10-se",
+      "before": null,
+      "after": {
+        "id": "minimax-minimax-h3-image-bringing-4k-image-generation-into-the-10-se",
+        "name": "MiniMax H3-Image: Bringing 4K Image Generation into the 10-Second Era - MiniMax Research | MiniMax",
+        "vendor": "minimax",
+        "date": "2026-11-10",
+        "type": "开放权重",
+        "summary": "MiniMax 于 2026-11-10 发布 MiniMax H3-Image，官方公告标题为《MiniMax H3-Image: Bringing 4K Image Generation into the 10-Second Era - MiniMax Research | MiniMax》。",
+        "sourceName": "MiniMax 官方新闻",
+        "sourceUrl": "https://www.minimax.io/blog/minimax-h3-image",
+        "modelSlug": "minimax-h3-image"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "minimax-speech-2-8",
+      "before": null,
+      "after": {
+        "slug": "minimax-speech-2-8",
+        "name": "MiniMax Speech 2.8",
+        "vendor": "minimax",
+        "series": "MiniMax Speech",
+        "releaseDate": "2026-01-23",
+        "releaseType": "正式发布",
+        "summary": "MiniMax 于 2026-01-23 发布 MiniMax Speech 2.8，官方公告标题为《MiniMax Speech 2.8: Breathing life into AI voice - MiniMax News | MiniMax》。",
+        "highlights": [],
+        "officialUrl": "https://www.minimax.io/news/minimax-speech-28",
+        "sourceName": "MiniMax 官方新闻"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "minimax-minimax-speech-2-8-breathing-life-into-ai-voice-minimax-news",
+      "before": null,
+      "after": {
+        "id": "minimax-minimax-speech-2-8-breathing-life-into-ai-voice-minimax-news",
+        "name": "MiniMax Speech 2.8: Breathing life into AI voice - MiniMax News | MiniMax",
+        "vendor": "minimax",
+        "date": "2026-01-23",
+        "type": "正式发布",
+        "summary": "MiniMax 于 2026-01-23 发布 MiniMax Speech 2.8，官方公告标题为《MiniMax Speech 2.8: Breathing life into AI voice - MiniMax News | MiniMax》。",
+        "sourceName": "MiniMax 官方新闻",
+        "sourceUrl": "https://www.minimax.io/news/minimax-speech-28",
+        "modelSlug": "minimax-speech-2-8"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "minimax-m3",
+      "before": null,
+      "after": {
+        "slug": "minimax-m3",
+        "name": "MiniMax M3",
+        "vendor": "minimax",
+        "series": "MiniMax",
+        "category": "编程",
+        "releaseDate": "2026-05-31",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "MiniMax 于 2026-05-31 发布 MiniMax M3，官方公告标题为《MiniMax M3: Frontier Coding, 1M Context, Native Multimodality — All in One Model - MiniMax Research | MiniMax》。",
+        "highlights": [],
+        "officialUrl": "https://www.minimax.io/blog/minimax-m3",
+        "sourceName": "MiniMax 官方新闻"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "minimax-minimax-m3-frontier-coding-1m-context-native-multimodality-a",
+      "before": null,
+      "after": {
+        "id": "minimax-minimax-m3-frontier-coding-1m-context-native-multimodality-a",
+        "name": "MiniMax M3: Frontier Coding, 1M Context, Native Multimodality — All in One Model - MiniMax Research | MiniMax",
+        "vendor": "minimax",
+        "date": "2026-05-31",
+        "type": "开放权重",
+        "summary": "MiniMax 于 2026-05-31 发布 MiniMax M3，官方公告标题为《MiniMax M3: Frontier Coding, 1M Context, Native Multimodality — All in One Model - MiniMax Research | MiniMax》。",
+        "sourceName": "MiniMax 官方新闻",
+        "sourceUrl": "https://www.minimax.io/blog/minimax-m3",
+        "modelSlug": "minimax-m3"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "minimax-music-3-0",
+      "before": null,
+      "after": {
+        "slug": "minimax-music-3-0",
+        "name": "MiniMax Music 3.0",
+        "vendor": "minimax",
+        "series": "MiniMax Music",
+        "category": "音频",
+        "releaseDate": "2026-08-13",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "MiniMax 于 2026-08-13 发布 MiniMax Music 3.0，官方公告标题为《MiniMax Music 3.0: Next-Generation Open-Weights, Production-Ready & Versatile Music Model - MiniMax Research | MiniMax》。",
+        "highlights": [],
+        "officialUrl": "https://www.minimax.io/blog/minimax-music-3-0-next-generation-open-weights-production-ready-versatile-music-model",
+        "sourceName": "MiniMax 官方新闻"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "minimax-minimax-music-3-0-next-generation-open-weights-production-re",
+      "before": null,
+      "after": {
+        "id": "minimax-minimax-music-3-0-next-generation-open-weights-production-re",
+        "name": "MiniMax Music 3.0: Next-Generation Open-Weights, Production-Ready & Versatile Music Model - MiniMax Research | MiniMax",
+        "vendor": "minimax",
+        "date": "2026-08-13",
+        "type": "开放权重",
+        "summary": "MiniMax 于 2026-08-13 发布 MiniMax Music 3.0，官方公告标题为《MiniMax Music 3.0: Next-Generation Open-Weights, Production-Ready & Versatile Music Model - MiniMax Research | MiniMax》。",
+        "sourceName": "MiniMax 官方新闻",
+        "sourceUrl": "https://www.minimax.io/blog/minimax-music-3-0-next-generation-open-weights-production-ready-versatile-music-model",
+        "modelSlug": "minimax-music-3-0"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "hy-embodied-apexio-1-0",
+      "before": null,
+      "after": {
+        "slug": "hy-embodied-apexio-1-0",
+        "name": "Hy-Embodied-Apexio-1.0",
+        "vendor": "tencent",
+        "series": "Hy",
+        "releaseDate": "2026-11-27",
+        "releaseType": "正式发布",
+        "summary": "腾讯（混元 Hunyuan） 于 2026-11-27 在官方 GitHub 组织发布 Hy-Embodied-Apexio-1.0。",
+        "highlights": [],
+        "officialUrl": "https://github.com/Tencent-Hunyuan/Hy-Embodied-Apexio-1.0",
+        "sourceName": "腾讯混元官方 GitHub"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "tencent-hy-embodied-apexio-1-0",
+      "before": null,
+      "after": {
+        "id": "tencent-hy-embodied-apexio-1-0",
+        "name": "Hy-Embodied-Apexio-1.0",
+        "vendor": "tencent",
+        "date": "2026-11-27",
+        "type": "正式发布",
+        "summary": "腾讯（混元 Hunyuan） 于 2026-11-27 在官方 GitHub 组织发布 Hy-Embodied-Apexio-1.0。",
+        "sourceName": "腾讯混元官方 GitHub",
+        "sourceUrl": "https://github.com/Tencent-Hunyuan/Hy-Embodied-Apexio-1.0",
+        "modelSlug": "hy-embodied-apexio-1-0"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "mai-transcribe-2-5",
+      "before": null,
+      "after": {
+        "slug": "mai-transcribe-2-5",
+        "name": "MAI Transcribe 2.5",
+        "vendor": "microsoft",
+        "series": "MAI",
+        "category": "语音",
+        "releaseDate": "2026-12-03",
+        "releaseType": "正式发布",
+        "summary": "Microsoft 于 2026-12-03 发布 MAI Transcribe 2.5，官方公告标题为《MAI Transcribe 2.5: The new frontier of speech recognition | Microsoft AI》。",
+        "highlights": [],
+        "officialUrl": "https://microsoft.ai/news/mai-transcribe-2-5/",
+        "sourceName": "Microsoft AI 官方新闻"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "microsoft-mai-transcribe-2-5-the-new-frontier-of-speech-recognition-mi",
+      "before": null,
+      "after": {
+        "id": "microsoft-mai-transcribe-2-5-the-new-frontier-of-speech-recognition-mi",
+        "name": "MAI Transcribe 2.5: The new frontier of speech recognition | Microsoft AI",
+        "vendor": "microsoft",
+        "date": "2026-12-03",
+        "type": "正式发布",
+        "summary": "Microsoft 于 2026-12-03 发布 MAI Transcribe 2.5，官方公告标题为《MAI Transcribe 2.5: The new frontier of speech recognition | Microsoft AI》。",
+        "sourceName": "Microsoft AI 官方新闻",
+        "sourceUrl": "https://microsoft.ai/news/mai-transcribe-2-5/",
+        "modelSlug": "mai-transcribe-2-5"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "mai-image-2-7",
+      "before": null,
+      "after": {
+        "slug": "mai-image-2-7",
+        "name": "MAI Image 2.7",
+        "vendor": "microsoft",
+        "series": "MAI Image",
+        "category": "图像",
+        "releaseDate": "2026-11-17",
+        "releaseType": "正式发布",
+        "summary": "Microsoft 于 2026-11-17 发布 MAI Image 2.7，官方公告标题为《MAI Image 2.7: Frontier quality at a fraction of the cost | Microsoft AI》。",
+        "highlights": [],
+        "officialUrl": "https://microsoft.ai/news/introducing-mai-image-2-7/",
+        "sourceName": "Microsoft AI 官方新闻"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "microsoft-mai-image-2-7-frontier-quality-at-a-fraction-of-the-cost-mic",
+      "before": null,
+      "after": {
+        "id": "microsoft-mai-image-2-7-frontier-quality-at-a-fraction-of-the-cost-mic",
+        "name": "MAI Image 2.7: Frontier quality at a fraction of the cost | Microsoft AI",
+        "vendor": "microsoft",
+        "date": "2026-11-17",
+        "type": "正式发布",
+        "summary": "Microsoft 于 2026-11-17 发布 MAI Image 2.7，官方公告标题为《MAI Image 2.7: Frontier quality at a fraction of the cost | Microsoft AI》。",
+        "sourceName": "Microsoft AI 官方新闻",
+        "sourceUrl": "https://microsoft.ai/news/introducing-mai-image-2-7/",
+        "modelSlug": "mai-image-2-7"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "mai-realtime-1",
+      "before": null,
+      "after": {
+        "slug": "mai-realtime-1",
+        "name": "MAI Realtime 1",
+        "vendor": "microsoft",
+        "series": "MAI Realtime",
+        "category": "音频",
+        "releaseDate": "2026-11-17",
+        "releaseType": "正式发布",
+        "summary": "Microsoft 于 2026-11-17 发布 MAI Realtime 1，官方公告标题为《MAI Realtime 1: Leading voice AI at $0.01 per audio minute | Microsoft AI》。",
+        "highlights": [],
+        "officialUrl": "https://microsoft.ai/news/introducing-mai-realtime-1/",
+        "sourceName": "Microsoft AI 官方新闻"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "microsoft-mai-realtime-1-leading-voice-ai-at-0-01-per-audio-minute-mic",
+      "before": null,
+      "after": {
+        "id": "microsoft-mai-realtime-1-leading-voice-ai-at-0-01-per-audio-minute-mic",
+        "name": "MAI Realtime 1: Leading voice AI at $0.01 per audio minute | Microsoft AI",
+        "vendor": "microsoft",
+        "date": "2026-11-17",
+        "type": "正式发布",
+        "summary": "Microsoft 于 2026-11-17 发布 MAI Realtime 1，官方公告标题为《MAI Realtime 1: Leading voice AI at $0.01 per audio minute | Microsoft AI》。",
+        "sourceName": "Microsoft AI 官方新闻",
+        "sourceUrl": "https://microsoft.ai/news/introducing-mai-realtime-1/",
+        "modelSlug": "mai-realtime-1"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "mai-cyber-2-flash",
+      "before": null,
+      "after": {
+        "slug": "mai-cyber-2-flash",
+        "name": "MAI Cyber 2 Flash",
+        "vendor": "microsoft",
+        "series": "MAI Cyber",
+        "releaseDate": "2026-11-17",
+        "releaseType": "正式发布",
+        "summary": "Microsoft 于 2026-11-17 发布 MAI Cyber 2 Flash，官方公告标题为《MAI Cyber 2 Flash: Leading security. Lower cost | Microsoft AI》。",
+        "highlights": [],
+        "officialUrl": "https://microsoft.ai/news/introducing-mai-cyber-2-flash/",
+        "sourceName": "Microsoft AI 官方新闻"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "microsoft-mai-cyber-2-flash-leading-security-lower-cost-microsoft-ai",
+      "before": null,
+      "after": {
+        "id": "microsoft-mai-cyber-2-flash-leading-security-lower-cost-microsoft-ai",
+        "name": "MAI Cyber 2 Flash: Leading security. Lower cost | Microsoft AI",
+        "vendor": "microsoft",
+        "date": "2026-11-17",
+        "type": "正式发布",
+        "summary": "Microsoft 于 2026-11-17 发布 MAI Cyber 2 Flash，官方公告标题为《MAI Cyber 2 Flash: Leading security. Lower cost | Microsoft AI》。",
+        "sourceName": "Microsoft AI 官方新闻",
+        "sourceUrl": "https://microsoft.ai/news/introducing-mai-cyber-2-flash/",
+        "modelSlug": "mai-cyber-2-flash"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "cohere-cohere-transcribe-2-0-robust-speech-recognition-with-timesta",
+      "before": null,
+      "after": {
+        "id": "cohere-cohere-transcribe-2-0-robust-speech-recognition-with-timesta",
+        "name": "Cohere Transcribe 2.0: robust speech recognition with timestamps",
+        "vendor": "cohere",
+        "date": "2026-12-07",
+        "type": "正式发布",
+        "summary": "Cohere 于 2026-12-07 发布 Cohere Transcribe 2.0，官方公告标题为《Cohere Transcribe 2.0: robust speech recognition with timestamps》。",
+        "sourceName": "Cohere 官方更新日志",
+        "sourceUrl": "https://cohere.com/research/papers/cohere-transcribe-2-0-robust-speech-recognition-with-timestamps-2026-12-07",
+        "modelSlug": "cohere-transcribe-2-0"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "flux-3-action",
+      "before": null,
+      "after": {
+        "slug": "flux-3-action",
+        "name": "FLUX 3 Action",
+        "vendor": "black-forest-labs",
+        "series": "FLUX",
+        "category": "图像",
+        "releaseDate": "2026-09-22",
+        "releaseType": "开放权重",
+        "openWeights": true,
+        "summary": "Black Forest Labs 于 2026-09-22 发布 FLUX 3 Action，官方公告标题为《FLUX 3 Action: A 7B World Action Model for Robot Control | Black Forest Labs》。",
+        "highlights": [],
+        "officialUrl": "https://bfl.ai/blog/flux-3-action",
+        "sourceName": "Black Forest Labs 官方博客"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "black-forest-labs-flux-3-action-a-7b-world-action-model-for-robot-control-blac",
+      "before": null,
+      "after": {
+        "id": "black-forest-labs-flux-3-action-a-7b-world-action-model-for-robot-control-blac",
+        "name": "FLUX 3 Action: A 7B World Action Model for Robot Control | Black Forest Labs",
+        "vendor": "black-forest-labs",
+        "date": "2026-09-22",
+        "type": "开放权重",
+        "summary": "Black Forest Labs 于 2026-09-22 发布 FLUX 3 Action，官方公告标题为《FLUX 3 Action: A 7B World Action Model for Robot Control | Black Forest Labs》。",
+        "sourceName": "Black Forest Labs 官方博客",
+        "sourceUrl": "https://bfl.ai/blog/flux-3-action",
+        "modelSlug": "flux-3-action"
+      }
+    },
+    {
+      "file": "src/data/models.json",
+      "action": "added",
+      "key": "flux-3-x-mimic",
+      "before": null,
+      "after": {
+        "slug": "flux-3-x-mimic",
+        "name": "FLUX 3 x mimic",
+        "vendor": "black-forest-labs",
+        "series": "FLUX",
+        "category": "视频",
+        "releaseDate": "2026-07-23",
+        "releaseType": "正式发布",
+        "summary": "Black Forest Labs 于 2026-07-23 发布 FLUX 3 x mimic，官方公告标题为《FLUX 3 x mimic: The Next Generation of Video-Action Models | Black Forest Labs》。",
+        "highlights": [],
+        "officialUrl": "https://bfl.ai/blog/flux-3-mimic",
+        "sourceName": "Black Forest Labs 官方博客"
+      }
+    },
+    {
+      "file": "src/data/timeline.json",
+      "action": "added",
+      "key": "black-forest-labs-flux-3-x-mimic-the-next-generation-of-video-action-models-bl",
+      "before": null,
+      "after": {
+        "id": "black-forest-labs-flux-3-x-mimic-the-next-generation-of-video-action-models-bl",
+        "name": "FLUX 3 x mimic: The Next Generation of Video-Action Models | Black Forest Labs",
+        "vendor": "black-forest-labs",
+        "date": "2026-07-23",
+        "type": "正式发布",
+        "summary": "Black Forest Labs 于 2026-07-23 发布 FLUX 3 x mimic，官方公告标题为《FLUX 3 x mimic: The Next Generation of Video-Action Models | Black Forest Labs》。",
+        "sourceName": "Black Forest Labs 官方博客",
+        "sourceUrl": "https://bfl.ai/blog/flux-3-mimic",
+        "modelSlug": "flux-3-x-mimic"
+      }
+    }
+  ]
+}
