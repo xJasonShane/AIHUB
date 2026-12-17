@@ -21,7 +21,7 @@ export function createUiState(route: Route, dark: boolean): UiState {
     vendorOpenOnly: false,
     timelineVendor: 'all',
     timelineOrder: 'desc',
-    leaderboardCategory: '',
+    leaderboardCategory: route.name === 'leaderboard' ? route.category ?? '' : '',
     leaderboardQuery: '',
   };
 }

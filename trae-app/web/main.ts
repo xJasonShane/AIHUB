@@ -25,11 +25,55 @@ try {
   // 存储不可用时保持浅色主题
 }
 
+interface OpenViewPayload {
+  view?: string;
+  slug?: string;
+  category?: string;
+}
+
+let pendingRoute: Route | null = null;
+
+function routeFromView(payload: OpenViewPayload): Route | null {
+  switch (payload.view) {
+    case 'home':
+      return { name: 'home' };
+    case 'vendors':
+      return { name: 'vendors' };
+    case 'vendor':
+      return payload.slug ? { name: 'vendor', slug: payload.slug } : null;
+    case 'model':
+      return payload.slug ? { name: 'model', slug: payload.slug } : null;
+    case 'timeline':
+      return { name: 'timeline' };
+    case 'leaderboard':
+      return payload.category
+        ? { name: 'leaderboard', category: payload.category }
+        : { name: 'leaderboard' };
+    default:
+      return null;
+  }
+}
+
 const app = mountApp({
   name: 'aihub',
   state: stateSchema,
   render() {
     // 界面由站点数据驱动，连接成功只用于触发初次读取。
+  },
+  onResult(result) {
+    if (result.isError) {
+      return;
+    }
+    const payload = (result.structuredContent ?? {}) as OpenViewPayload;
+    const route = routeFromView(payload);
+    if (!route) {
+      return;
+    }
+    if (!state) {
+      pendingRoute = route;
+      return;
+    }
+    navigate(route, true);
   },
 });
 
@@ -240,6 +284,9 @@ function applyHistory(route: Route, push: boolean): void {
 function navigate(route: Route, push: boolean): void {
   if (!state) return;
   state.route = route;
+  if (route.name === 'leaderboard') {
+    state.leaderboardCategory = route.category ?? '';
+  }
   state.menuOpen = false;
   applyHistory(route, push);
   renderShell();
@@ -273,8 +320,10 @@ async function load(): Promise<void> {
       tool: 'get_site_data',
     });
     setSiteData(payload ?? {});
+    const initialRoute = pendingRoute ?? parseRoute(window.location.search);
+    pendingRoute = null;
     state = createUiState(
-      parseRoute(window.location.search),
+      initialRoute,
       document.documentElement.classList.contains('dark'),
     );
     applyHistory(state.route, false);
@@ -288,6 +337,9 @@ function onPopState(): void {
   if (!state) return;
   const stored = (window.history.state as { route?: Route } | null)?.route;
   state.route = stored?.name ? stored : parseRoute(window.location.search);
+  if (state.route.name === 'leaderboard') {
+    state.leaderboardCategory = state.route.category ?? '';
+  }
   state.menuOpen = false;
   renderShell();
 }
@@ -354,10 +406,16 @@ function handleAction(action: string, el: HTMLElement): void {
       state.timelineOrder = state.timelineOrder === 'desc' ? 'asc' : 'desc';
       renderShell();
       return;
-    case 'lb-tab':
-      state.leaderboardCategory = el.dataset.id ?? '';
+    case 'lb-tab': {
+      const category = el.dataset.id ?? '';
+      state.leaderboardCategory = category;
+      state.route = category
+        ? { name: 'leaderboard', category }
+        : { name: 'leaderboard' };
+      applyHistory(state.route, false);
       renderShell();
       return;
+    }
     case 'band-prev':
     case 'band-next': {
       const scroller = root?.querySelector<HTMLElement>('[data-band-scroller]');

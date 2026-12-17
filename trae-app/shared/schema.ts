@@ -309,3 +309,12 @@ export const startRefreshResultSchema = z.object({
   running: z.boolean(),
   runId: z.string().optional(),
 });
+
+export const openViewResultSchema = z.object({
+  view: z.string(),
+  slug: z.string().optional(),
+  category: z.string().optional(),
+  title: z.string(),
+  href: z.string(),
+  message: z.string(),
+});

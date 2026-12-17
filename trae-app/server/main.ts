@@ -13,9 +13,39 @@ import {
   getVendorDetail,
   listModels,
   listVendors,
+  MODEL_CATEGORIES,
+  normalizeLeaderboardCategory,
+  normalizeModelCategory,
+  resolveVendorSlug,
   searchModels,
+  suggestModels,
+  suggestVendors,
 } from './analytics.js';
 import { ensureFreshCollection, isCollecting, currentRunId, runCollection } from './collector/pipeline.js';
+import {
+  collectorStatusMessage,
+  compareModelsMessage,
+  type CollectorStatusResult,
+  type CompareModelsResult,
+  type ModelDetailResult,
+  type ModelListResult,
+  modelDetailMessage,
+  modelListMessage,
+  type OverviewResult,
+  overviewMessage,
+  type RefreshResult,
+  refreshResultMessage,
+  type SearchModelsResult,
+  type TimelineResult,
+  type VendorDetailResult,
+  type VendorListResult,
+  searchModelsMessage,
+  timelineMessage,
+  vendorDetailMessage,
+  vendorListMessage,
+  type LeaderboardResult,
+  leaderboardMessage,
+} from './messages.js';
 import {
   collectorStatusSchema,
   compareModelsResultSchema,
@@ -23,6 +53,7 @@ import {
   leaderboardResultSchema,
   modelDetailSchema,
   modelListSchema,
+  openViewResultSchema,
   overviewSchema,
   refreshResultSchema,
   searchModelsResultSchema,
@@ -60,6 +91,10 @@ function asResult(value: unknown): Record<string, unknown> {
   return value as Record<string, unknown>;
 }
 
+function withMessage<T>(formatter: (data: T) => string): (result: Record<string, unknown>) => string {
+  return (result) => formatter(result as unknown as T);
+}
+
 function selfCheckSnapshot(): Record<string, unknown> {
   return {
     intervalSeconds: Math.round(SELF_CHECK_INTERVAL_MS / 1000),
@@ -93,6 +128,63 @@ async function handleJson(response: Response, loader: () => Promise<unknown>): P
   } catch (error) {
     response.status(500).json({ error: error instanceof Error ? error.message : 'internal_error' });
   }
+}
+
+async function vendorNotFoundMessage(input: string): Promise<string> {
+  const suggestions = await suggestVendors(input);
+  const hint = suggestions.length > 0
+    ? `你可能想找：${suggestions.map((item) => `${item.name}（${item.slug}）`).join('、')}。`
+    : '请先调用 list_vendors 查看可用厂商 slug。';
+  return `未找到厂商「${input}」。${hint}`;
+}
+
+async function modelNotFoundMessage(input: string): Promise<string> {
+  const suggestions = await suggestModels(input);
+  const hint = suggestions.length > 0
+    ? `你可能想找：${suggestions.map((item) => `${item.name}（${item.slug}）`).join('、')}。`
+    : '请先调用 search_models 搜索模型 slug。';
+  return `未找到模型「${input}」。${hint}`;
+}
+
+const LEADERBOARD_CATEGORY_IDS = [
+  'overall',
+  'coding',
+  'reasoning',
+  'math',
+  'arena',
+  'agentic',
+  'multimodal',
+  'image',
+  'video',
+];
+
+const VIEW_ALIASES: Record<string, string> = {
+  home: 'home',
+  首页: 'home',
+  overview: 'home',
+  vendors: 'vendors',
+  厂商: 'vendors',
+  厂商列表: 'vendors',
+  vendor: 'vendor',
+  厂商详情: 'vendor',
+  model: 'model',
+  模型: 'model',
+  模型详情: 'model',
+  timeline: 'timeline',
+  时间线: 'timeline',
+  模型时间线: 'timeline',
+  leaderboard: 'leaderboard',
+  排行榜: 'leaderboard',
+  榜单: 'leaderboard',
+  模型排行榜: 'leaderboard',
+};
+
+function normalizeView(input: string): string | undefined {
+  return VIEW_ALIASES[input.trim().toLowerCase()];
+}
+
+function leaderboardCategoryNotFoundMessage(input: string): string {
+  return `未找到榜单分类「${input}」。可用分类 id：${LEADERBOARD_CATEGORY_IDS.join('、')}，也可直接使用中文名称（综合、编程、推理、数学、对话偏好、智能体编程、多模态理解、图像生成、视频生成）。`;
 }
 
 export default defineApp({
@@ -136,53 +228,68 @@ export default defineApp({
 
   tools: {
     get_overview: {
-      description: '获取 AIHUB 概览：厂商/模型/时间线统计、最近 8 条发布、综合榜前五；适合回答整体情况与最近动态。',
+      description: '获取 AIHUB 整体概览：厂商/模型/时间线统计、最近 8 条发布、综合榜前五与各厂商概况；适合回答「整体情况 / 最近有什么发布 / 收录了多少厂商和模型」。',
       input: toolInput,
       annotations: readOnlyAnnotations,
       output: overviewSchema,
+      message: withMessage<OverviewResult>(overviewMessage),
       async run() {
         return asResult(await getOverview());
       },
     },
     list_vendors: {
-      description: '列出全部 AI 厂商及其模型数量、最近发布日期与综合榜最佳成绩；可再用返回的 slug 调用 get_vendor。',
+      description: '列出全部 AI 厂商（slug、名称、地区、模型数量、最近发布日期、综合榜最佳成绩）；不确定厂商 slug 时先调用它，或直接用中文名/别称调用 get_vendor。',
       input: toolInput,
       annotations: readOnlyAnnotations,
       output: vendorListSchema,
+      message: withMessage<VendorListResult>(vendorListMessage),
       async run() {
         return asResult(await listVendors());
       },
     },
     get_vendor: {
-      description: '按厂商 slug 查询厂商详情，包括厂商资料、模型列表、时间线记录与榜单成绩；slug 未知时先调用 list_vendors。',
+      description: '查询某厂商的完整档案：厂商资料、旗下模型列表、时间线记录与榜单成绩。slug 参数同时支持厂商 slug、英文名或中文名/别称（如 openai、OpenAI、阿里、通义千问、Kimi）。',
       input: z.object({
-        slug: z.string().min(1).describe('厂商 slug，例如 openai、anthropic、deepseek；未知时先调用 list_vendors'),
+        slug: z.string().min(1).describe('厂商 slug 或名称，例如 openai、anthropic、deepseek、阿里、通义千问；不确定时先调用 list_vendors'),
       }),
       annotations: readOnlyAnnotations,
       output: vendorDetailSchema,
+      message: withMessage<VendorDetailResult>(vendorDetailMessage),
       async run(input) {
         const detail = await getVendorDetail(String(input.slug));
         if (!detail) {
-          throw new Error(`未找到厂商: ${String(input.slug)}。请先调用 list_vendors 确认厂商 slug。`);
+          throw new Error(await vendorNotFoundMessage(String(input.slug)));
         }
         return asResult(detail);
       },
     },
     list_models: {
-      description: '查询模型列表，可按厂商 slug、模型类别和关键词过滤，按发布日期倒序；返回 total 与 models。',
+      description: '按条件筛选模型列表，按发布日期倒序返回 total 与 models；vendor 支持厂商 slug 或中文名，category 支持中文类别或英文别名（text/code/image/video 等）。',
       input: z.object({
-        vendor: z.string().optional().describe('厂商 slug（可选），例如 openai'),
-        category: z.string().optional().describe('模型类别（可选）：文本、推理、编程、图像、视频、语音、音频、多模态'),
-        query: z.string().optional().describe('关键词（可选），匹配模型名称、厂商、系列与简介'),
+        vendor: z.string().optional().describe('厂商 slug 或名称（可选），例如 openai、阿里、通义千问'),
+        category: z.string().optional().describe('模型类别（可选）：文本、推理、编程、图像、视频、语音、音频、多模态（也接受 text/coding/image 等英文别名）'),
+        query: z.string().optional().describe('关键词（可选），匹配模型名称、厂商名称、系列、简介与要点'),
         limit: z.number().int().min(1).max(400).optional().describe('返回数量上限，默认 60，最大 400'),
       }),
       annotations: readOnlyAnnotations,
       output: modelListSchema,
+      message: withMessage<ModelListResult>(modelListMessage),
       async run(input) {
+        const vendorInput = input.vendor ? String(input.vendor) : undefined;
+        if (vendorInput) {
+          const resolvedVendor = await resolveVendorSlug(vendorInput);
+          if (!resolvedVendor) {
+            throw new Error(await vendorNotFoundMessage(vendorInput));
+          }
+        }
+        const categoryInput = input.category ? String(input.category) : undefined;
+        if (categoryInput && !normalizeModelCategory(categoryInput)) {
+          throw new Error(`不支持的模型类别「${categoryInput}」。可选类别：${MODEL_CATEGORIES.join('、')}。`);
+        }
         return asResult(
           await listModels({
-            vendor: input.vendor ? String(input.vendor) : undefined,
-            category: input.category ? String(input.category) : undefined,
+            vendor: vendorInput,
+            category: categoryInput,
             query: input.query ? String(input.query) : undefined,
             limit: typeof input.limit === 'number' ? input.limit : undefined,
           }),
@@ -190,48 +297,58 @@ export default defineApp({
       },
     },
     get_model: {
-      description: '按模型 slug 查询模型详情、发布时间线、所属厂商与各榜单得分；slug 未知时先调用 search_models。',
+      description: '查询某个模型的详情：基础信息、关键参数、所属厂商、相关时间线与各榜单得分/排名。slug 参数同时支持模型 slug 或完整模型名称（如 GPT-6.2 Astra）。',
       input: z.object({
-        slug: z.string().min(1).describe('模型 slug，例如 gpt-5；不确定时先调用 search_models'),
+        slug: z.string().min(1).describe('模型 slug 或名称，例如 gpt-6-2-astra、GPT-6.2 Astra；不确定时先调用 search_models'),
       }),
       annotations: readOnlyAnnotations,
       output: modelDetailSchema,
+      message: withMessage<ModelDetailResult>(modelDetailMessage),
       async run(input) {
         const detail = await getModelDetail(String(input.slug));
         if (!detail) {
-          throw new Error(`未找到模型: ${String(input.slug)}。请先调用 search_models 搜索模型 slug。`);
+          throw new Error(await modelNotFoundMessage(String(input.slug)));
         }
         return asResult(detail);
       },
     },
     compare_models: {
-      description: '对比 2–8 个模型的基础信息、关键参数与各榜单得分/排名；未找到的 slug 会放入 missing。',
+      description: '一次对比 2–8 个模型的基础信息、关键参数与各榜单得分/排名；slugs 支持模型 slug 或完整模型名称，未找到的条目会放入 missing。',
       input: z.object({
         slugs: z
-          .array(z.string().min(1).describe('模型 slug'))
+          .array(z.string().min(1).describe('模型 slug 或完整模型名称'))
           .min(2)
           .max(8)
-          .describe('要对比的 2–8 个模型 slug，不确定时先用 search_models 获取'),
+          .describe('要对比的 2–8 个模型（slug 或名称），不确定时先用 search_models 获取'),
       }),
       annotations: readOnlyAnnotations,
       output: compareModelsResultSchema,
+      message: withMessage<CompareModelsResult>(compareModelsMessage),
       async run(input) {
         return asResult(await compareModels((input.slugs as string[]).map((slug) => String(slug))));
       },
     },
     get_timeline: {
-      description: '查询模型发布时间线，可按厂商 slug 或年份过滤，按日期倒序返回 total 与 events。',
+      description: '查询模型发布时间线，可按厂商（slug 或名称）或四位年份过滤，按日期倒序返回 total 与 events。',
       input: z.object({
-        vendor: z.string().optional().describe('厂商 slug（可选），例如 openai'),
+        vendor: z.string().optional().describe('厂商 slug 或名称（可选），例如 openai、阿里'),
         year: z.string().optional().describe('四位年份（可选），例如 2026'),
         limit: z.number().int().min(1).max(500).optional().describe('返回数量上限，默认 200，最大 500'),
       }),
       annotations: readOnlyAnnotations,
       output: timelineResultSchema,
+      message: withMessage<TimelineResult>(timelineMessage),
       async run(input) {
+        const vendorInput = input.vendor ? String(input.vendor) : undefined;
+        if (vendorInput) {
+          const resolvedVendor = await resolveVendorSlug(vendorInput);
+          if (!resolvedVendor) {
+            throw new Error(await vendorNotFoundMessage(vendorInput));
+          }
+        }
         return asResult(
           await getTimeline({
-            vendor: input.vendor ? String(input.vendor) : undefined,
+            vendor: vendorInput,
             year: input.year ? String(input.year) : undefined,
             limit: typeof input.limit === 'number' ? input.limit : undefined,
           }),
@@ -239,27 +356,33 @@ export default defineApp({
       },
     },
     get_leaderboard: {
-      description: '获取评测榜单，可指定分类 id（如 overall、coding）；省略时返回全部分类，含排名、分数、指标与来源。',
+      description: '获取评测榜单，可指定分类 id 或中文名（如 overall、coding、综合、编程）；省略时返回全部分类，含排名、分数、指标、来源与快照日期。',
       input: z.object({
         category: z
           .string()
           .optional()
-          .describe('榜单分类 id（可选）：overall、coding、reasoning、math、arena、agentic、multimodal、image、video'),
+          .describe('榜单分类（可选）：overall/综合、coding/编程、reasoning/推理、math/数学、arena/对话偏好、agentic/智能体编程、multimodal/多模态理解、image/图像生成、video/视频生成'),
       }),
       annotations: readOnlyAnnotations,
       output: leaderboardResultSchema,
+      message: withMessage<LeaderboardResult>(leaderboardMessage),
       async run(input) {
-        return asResult(await getLeaderboard(input.category ? String(input.category) : undefined));
+        const categoryInput = input.category ? String(input.category) : undefined;
+        if (categoryInput && !normalizeLeaderboardCategory(categoryInput)) {
+          throw new Error(leaderboardCategoryNotFoundMessage(categoryInput));
+        }
+        return asResult(await getLeaderboard(categoryInput));
       },
     },
     search_models: {
-      description: '按关键词搜索模型，返回匹配的 slug、名称、厂商、发布日期、简介与官方来源；用于查找模型 slug。',
+      description: '按关键词搜索模型，匹配名称、厂商名称、系列、简介与要点；返回匹配的 slug、名称、厂商、发布日期、简介与官方来源，用于确认模型 slug。',
       input: z.object({
-        query: z.string().min(1).describe('搜索关键词，例如 GPT、Claude、Qwen'),
+        query: z.string().min(1).describe('搜索关键词，例如 GPT、Claude、Qwen、通义'),
         limit: z.number().int().min(1).max(50).optional().describe('返回数量上限，默认 12，最大 50'),
       }),
       annotations: readOnlyAnnotations,
       output: searchModelsResultSchema,
+      message: withMessage<SearchModelsResult>(searchModelsMessage),
       async run(input) {
         return asResult(
           await searchModels(String(input.query), typeof input.limit === 'number' ? input.limit : 12),
@@ -267,12 +390,110 @@ export default defineApp({
       },
     },
     collector_status: {
-      description: '查看自动采集状态：最近一次运行统计、各信息源最近成功时间与失败次数、待重试数量及自巡检时间。',
+      description: '查看自动采集状态：是否正在运行、最近一次运行统计、各信息源最近成功时间与失败次数、待重试数量及自巡检时间。',
       input: toolInput,
       annotations: readOnlyAnnotations,
       output: collectorStatusSchema,
+      message: withMessage<CollectorStatusResult>(collectorStatusMessage),
       async run() {
         return asResult({ ...(await getCollectorStatus()), selfCheck: selfCheckSnapshot() });
+      },
+    },
+    open_view: {
+      description: '在 TRAE 应用界面中打开指定页面，适合 Agent 给出结论后用户想直接查看页面（首页、厂商目录、某厂商详情、某模型详情、模型时间线、排行榜指定分类）。',
+      input: z.object({
+        view: z.string().min(1).describe('要打开的页面：home/首页、vendors/厂商、vendor/厂商详情、model/模型详情、timeline/时间线、leaderboard/排行榜'),
+        slug: z.string().optional().describe('厂商或模型 slug/名称；view 为 vendor 或 model 时必填'),
+        category: z.string().optional().describe('排行榜分类 id 或中文名（可选），例如 coding、综合；view 为 leaderboard 时使用'),
+      }),
+      ui: true,
+      annotations: readOnlyAnnotations,
+      output: openViewResultSchema,
+      async run(input) {
+        const view = normalizeView(String(input.view));
+        if (!view) {
+          throw new Error('不支持的页面视图。可用值：home（首页）、vendors（厂商）、vendor（厂商详情）、model（模型详情）、timeline（时间线）、leaderboard（排行榜）。');
+        }
+        const slugInput = input.slug ? String(input.slug) : '';
+        if (view === 'vendor') {
+          if (!slugInput) {
+            throw new Error('打开厂商详情需要提供 slug（厂商 slug 或名称）。');
+          }
+          const detail = await getVendorDetail(slugInput);
+          if (!detail) {
+            throw new Error(await vendorNotFoundMessage(slugInput));
+          }
+          const slug = detail.vendor.slug;
+          return asResult({
+            view,
+            slug,
+            title: detail.vendor.name,
+            href: `?page=vendor&slug=${encodeURIComponent(slug)}`,
+            message: `已打开厂商「${detail.vendor.name}」页面。`,
+          });
+        }
+        if (view === 'model') {
+          if (!slugInput) {
+            throw new Error('打开模型详情需要提供 slug（模型 slug 或名称）。');
+          }
+          const detail = await getModelDetail(slugInput);
+          if (!detail) {
+            throw new Error(await modelNotFoundMessage(slugInput));
+          }
+          const slug = detail.model.slug;
+          return asResult({
+            view,
+            slug,
+            title: detail.model.name,
+            href: `?page=model&slug=${encodeURIComponent(slug)}`,
+            message: `已打开模型「${detail.model.name}」页面。`,
+          });
+        }
+        if (view === 'leaderboard') {
+          let category = '';
+          if (input.category) {
+            const normalized = normalizeLeaderboardCategory(String(input.category));
+            if (!normalized) {
+              throw new Error(leaderboardCategoryNotFoundMessage(String(input.category)));
+            }
+            category = normalized;
+          }
+          const board = await getLeaderboard(category || undefined);
+          const active = category ? board.categories[0] : undefined;
+          if (category && !active) {
+            throw new Error(leaderboardCategoryNotFoundMessage(category));
+          }
+          const title = active ? `${active.name}榜` : '模型排行榜';
+          return asResult({
+            view,
+            category: category || undefined,
+            title,
+            href: category ? `?page=leaderboard&category=${encodeURIComponent(category)}` : '?page=leaderboard',
+            message: category ? `已打开排行榜「${active?.name ?? category}」分类页面。` : '已打开模型排行榜页面。',
+          });
+        }
+        if (view === 'vendors') {
+          return asResult({
+            view,
+            title: '厂商目录',
+            href: '?page=vendors',
+            message: '已打开厂商目录页面。',
+          });
+        }
+        if (view === 'timeline') {
+          return asResult({
+            view,
+            title: '模型时间线',
+            href: '?page=timeline',
+            message: '已打开模型时间线页面。',
+          });
+        }
+        return asResult({
+          view: 'home',
+          title: 'AIHUB 模型情报台',
+          href: '?page=home',
+          message: '已打开 AIHUB 首页。',
+        });
       },
     },
     get_site_data: {
@@ -286,16 +507,28 @@ export default defineApp({
       },
     },
     refresh_data: {
-      description: '同步从官方信息源采集并更新数据（可指定厂商 slug，或 dryRun 只演练不写入）；耗时可能较长，返回写入统计与失败列表。',
+      description: '同步从官方信息源采集并更新数据（可指定厂商 slug/名称，或 dryRun 只演练不写入）；耗时可能较长，仅在用户明确要求更新数据时调用，返回写入统计、失败列表与榜单刷新结果。',
       input: z.object({
-        vendor: z.string().optional().describe('只采集该厂商 slug（可选），例如 openai'),
+        vendor: z.string().optional().describe('只采集该厂商（slug 或名称，可选），例如 openai、阿里'),
         dryRun: z.boolean().optional().describe('true 时只演练不写入，默认 false'),
       }),
       annotations: syncWriteAnnotations,
       output: refreshResultSchema,
+      message: withMessage<RefreshResult>(refreshResultMessage),
       async run(input) {
+        if (isCollecting()) {
+          throw new Error(`已有采集任务正在运行（runId: ${currentRunId() ?? '未知'}），请先通过 collector_status 查看进度，完成后再试。`);
+        }
+        let vendorFilter: string | null = null;
+        if (input.vendor) {
+          const vendorInput = String(input.vendor);
+          vendorFilter = await resolveVendorSlug(vendorInput);
+          if (!vendorFilter) {
+            throw new Error(await vendorNotFoundMessage(vendorInput));
+          }
+        }
         const outcome = await runCollection({
-          vendorFilter: input.vendor ? String(input.vendor) : null,
+          vendorFilter,
           dryRun: Boolean(input.dryRun),
           runTimeoutSeconds: 240,
         });
@@ -321,7 +554,7 @@ export default defineApp({
     start_refresh: {
       description: '在后台启动一次数据采集，立即返回；进度与结果通过采集状态查看。',
       input: z.object({
-        vendor: z.string().optional().describe('只采集该厂商 slug（可选）'),
+        vendor: z.string().optional().describe('只采集该厂商（slug 或名称，可选）'),
         dryRun: z.boolean().optional().describe('true 时只演练不写入，默认 false'),
       }),
       visibility: ['app'],
@@ -331,8 +564,9 @@ export default defineApp({
         if (isCollecting()) {
           return asResult({ started: false, running: true, runId: currentRunId() });
         }
+        const vendorFilter = input.vendor ? await resolveVendorSlug(String(input.vendor)) : null;
         runCollection({
-          vendorFilter: input.vendor ? String(input.vendor) : null,
+          vendorFilter,
           dryRun: Boolean(input.dryRun),
           runTimeoutSeconds: 900,
         }).catch(() => undefined);
