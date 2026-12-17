@@ -13,7 +13,6 @@ import {
   getVendorDetail,
   listModels,
   listVendors,
-  listWorkshop,
   searchModels,
 } from './analytics.js';
 import { ensureFreshCollection, isCollecting, currentRunId, runCollection } from './collector/pipeline.js';
@@ -33,7 +32,6 @@ import {
   timelineResultSchema,
   vendorDetailSchema,
   vendorListSchema,
-  workshopResultSchema,
 } from '../shared/schema.js';
 
 const toolInput = z.object({});
@@ -252,23 +250,6 @@ export default defineApp({
       output: leaderboardResultSchema,
       async run(input) {
         return asResult(await getLeaderboard(input.category ? String(input.category) : undefined));
-      },
-    },
-    list_workshop: {
-      description: '查询 AI 工坊站点导航目录，可按分类 id 或关键词过滤，返回分类与站点的名称、链接和标签。',
-      input: z.object({
-        category: z.string().optional().describe('分类 id（可选），当前为 model-vendors（AI 模型厂商）'),
-        query: z.string().optional().describe('关键词（可选），匹配站点名、网址、标签与分类名'),
-      }),
-      annotations: readOnlyAnnotations,
-      output: workshopResultSchema,
-      async run(input) {
-        return asResult(
-          listWorkshop({
-            category: input.category ? String(input.category) : undefined,
-            query: input.query ? String(input.query) : undefined,
-          }),
-        );
       },
     },
     search_models: {

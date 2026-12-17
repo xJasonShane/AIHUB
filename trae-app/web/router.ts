@@ -1,4 +1,4 @@
-export type RouteName = 'home' | 'vendors' | 'vendor' | 'model' | 'timeline' | 'leaderboard' | 'workshop';
+export type RouteName = 'home' | 'vendors' | 'vendor' | 'model' | 'timeline' | 'leaderboard';
 
 export type Route =
   | { name: 'home' }
@@ -6,8 +6,7 @@ export type Route =
   | { name: 'vendor'; slug: string }
   | { name: 'model'; slug: string }
   | { name: 'timeline' }
-  | { name: 'leaderboard' }
-  | { name: 'workshop' };
+  | { name: 'leaderboard' };
 
 export function routeHref(route: Route): string {
   const params = new URLSearchParams();
@@ -33,8 +32,6 @@ export function parseRoute(search: string): Route {
       return { name: 'timeline' };
     case 'leaderboard':
       return { name: 'leaderboard' };
-    case 'workshop':
-      return { name: 'workshop' };
     default:
       return { name: 'home' };
   }

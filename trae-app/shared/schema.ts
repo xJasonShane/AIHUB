@@ -295,28 +295,6 @@ export const compareModelsResultSchema = z.object({
   missing: z.array(z.string()),
 });
 
-export const workshopResultSchema = z.object({
-  updatedAt: z.string(),
-  note: z.string(),
-  categories: z.array(z.object({
-    id: z.string(),
-    name: z.string(),
-    summary: z.string().optional(),
-    itemCount: z.number(),
-  })),
-  total: z.number(),
-  items: z.array(z.object({
-    id: z.string(),
-    name: z.string(),
-    url: z.string(),
-    category: z.string(),
-    categoryName: z.string(),
-    summary: z.string().optional(),
-    tags: z.array(z.string()).optional(),
-    logo: z.string().optional(),
-  })),
-});
-
 export const siteDataSchema = z.object({
   updatedAt: z.string(),
   note: z.string(),

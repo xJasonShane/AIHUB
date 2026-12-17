@@ -16,7 +16,6 @@ import {
   type DatasetBundle,
 } from './repository.js';
 import { isCollecting } from './collector/pipeline.js';
-import { workshop } from '../shared/workshop.js';
 
 const VENDOR_LEADERBOARD_NAMES: Record<string, string[]> = {
   openai: ['OpenAI'],
@@ -381,36 +380,6 @@ export async function compareModels(slugs: string[]) {
     });
   }
   return { updatedAt: bundle.updatedAt, models, missing };
-}
-
-export function listWorkshop(options: { category?: string; query?: string }) {
-  const category = (options.category ?? '').trim();
-  const query = (options.query ?? '').trim().toLowerCase();
-  const categoryNames = new Map(workshop.categories.map((item) => [item.id, item.name]));
-  const items = workshop.items.filter((item) => {
-    if (category && item.category !== category) {
-      return false;
-    }
-    if (!query) {
-      return true;
-    }
-    return `${item.name} ${item.url} ${item.summary ?? ''} ${(item.tags ?? []).join(' ')} ${categoryNames.get(item.category) ?? item.category}`
-      .toLowerCase()
-      .includes(query);
-  });
-  return {
-    updatedAt: workshop.updatedAt,
-    note: workshop.note,
-    categories: workshop.categories.map((item) => ({
-      ...item,
-      itemCount: workshop.items.filter((entry) => entry.category === item.id).length,
-    })),
-    total: items.length,
-    items: items.map((item) => ({
-      ...item,
-      categoryName: categoryNames.get(item.category) ?? item.category,
-    })),
-  };
 }
 
 /** 供原站 SSR 读取的整站数据：字段与 src/data 保持一致。 */

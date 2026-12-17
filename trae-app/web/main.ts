@@ -10,7 +10,6 @@ import { renderModel } from './pages/model.js';
 import { renderTimeline } from './pages/timeline.js';
 import { renderVendor } from './pages/vendor.js';
 import { renderVendors } from './pages/vendors.js';
-import { renderWorkshop } from './pages/workshop.js';
 import { parseRoute, routeHref, type Route } from './router.js';
 import { createUiState, type UiState } from './state.js';
 
@@ -42,14 +41,12 @@ const NAV_ITEMS: Array<{ key: string; href: string; label: string; icon: string 
   { key: 'vendors', href: '?page=vendors', label: '厂商', icon: 'building' },
   { key: 'timeline', href: '?page=timeline', label: '模型时间线', icon: 'history' },
   { key: 'leaderboard', href: '?page=leaderboard', label: '模型排行榜', icon: 'trophy' },
-  { key: 'workshop', href: '?page=workshop', label: 'AI 工坊', icon: 'wrench' },
 ];
 
 const FOOTER_LINKS = [
   { href: '?page=timeline', index: '01', label: '模型时间线', desc: '按年份归档的模型发布记录' },
   { href: '?page=vendors', index: '02', label: '厂商目录', desc: '厂商资料、旗下模型与榜单成绩' },
   { href: '?page=leaderboard', index: '03', label: '模型排行榜', desc: '公开榜单评分、来源与快照日期' },
-  { href: '?page=workshop', index: '04', label: 'AI 工坊', desc: '分类整理的 AI 工具与站点导航' },
 ];
 
 function navActive(route: Route, key: string): boolean {
@@ -128,7 +125,7 @@ function buildFooter(): string {
   return (
     '<footer class="mt-16 border-t-[1.5px] border-line bg-surface">' +
     '<div class="mx-auto w-full max-w-[1400px] px-4 py-8 sm:px-8">' +
-    `<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">${links}</div>` +
+    `<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">${links}</div>` +
     `<p class="mt-6 text-xs leading-relaxed text-ink-faint">AIHUB 第一阶段 MVP · 数据保存在本地 JSON 文件中，页面与数据分离，便于后续扩展。数据快照：${escapeHtml(getSite().updatedAt)}。</p>` +
     '</div></footer>'
   );
@@ -149,8 +146,6 @@ function renderPageHtml(ui: UiState): string {
       return renderTimeline(ui);
     case 'leaderboard':
       return renderLeaderboard(ui);
-    case 'workshop':
-      return renderWorkshop(ui);
     default:
       return renderHome();
   }
@@ -170,8 +165,6 @@ function pageTitle(route: Route): string {
       return '模型时间线';
     case 'leaderboard':
       return '模型排行榜';
-    case 'workshop':
-      return 'AI 工坊';
     default:
       return 'AI 模型信息平台';
   }
@@ -363,10 +356,6 @@ function handleAction(action: string, el: HTMLElement): void {
       return;
     case 'lb-tab':
       state.leaderboardCategory = el.dataset.id ?? '';
-      renderShell();
-      return;
-    case 'workshop-tab':
-      state.workshopCategory = el.dataset.id ?? 'all';
       renderShell();
       return;
     case 'band-prev':

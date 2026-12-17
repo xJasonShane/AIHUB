@@ -10,7 +10,6 @@ export interface UiState {
   timelineOrder: 'desc' | 'asc';
   leaderboardCategory: string;
   leaderboardQuery: string;
-  workshopCategory: string;
 }
 
 export function createUiState(route: Route, dark: boolean): UiState {
@@ -24,6 +23,5 @@ export function createUiState(route: Route, dark: boolean): UiState {
     timelineOrder: 'desc',
     leaderboardCategory: '',
     leaderboardQuery: '',
-    workshopCategory: 'all',
   };
 }

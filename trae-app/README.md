@@ -8,7 +8,6 @@ AIHUB 是一个供用户与 Agent 共用的 AI 模型情报应用：端内界面
 - **厂商目录**：厂商资料、旗下模型、时间线与榜单成绩。
 - **模型时间线**：按年份归档的模型发布记录。
 - **模型排行榜**：综合、编程、推理、数学、对话偏好、智能体编程、多模态、图像生成、视频生成等分类榜单及来源说明。
-- **AI 工坊**：分类整理的 AI 站点导航（官方在线对话与官网/仓库入口）。
 - **自动采集**：查看采集状态与信息源健康度，手动触发采集或演练。
 
 ## MCP 工具
@@ -25,7 +24,6 @@ AIHUB 是一个供用户与 Agent 共用的 AI 模型情报应用：端内界面
 | `compare_models` | 模型 + 端内 | 一次对比 2–8 个模型的基础信息、参数与榜单得分 |
 | `get_timeline` | 模型 + 端内 | 按厂商或年份查询发布时间线 |
 | `get_leaderboard` | 模型 + 端内 | 榜单排名、分数、指标与来源 |
-| `list_workshop` | 模型 + 端内 | AI 工坊站点导航（可按分类或关键词过滤） |
 | `collector_status` | 模型 + 端内 | 采集运行状态、信息源健康度与自巡检信息 |
 | `refresh_data` | 模型 + 端内 | 触发官方信息源采集（支持 `vendor`、`dryRun`） |
 | `get_site_data` | 仅端内 | 界面渲染所需的完整数据集 |
@@ -50,14 +48,13 @@ AIHUB 是一个供用户与 Agent 共用的 AI 模型情报应用：端内界面
 
 ```text
 server/main.ts              # defineApp：工具、HTTP 路由、自巡检 setup
-server/analytics.ts         # 只读数据服务（概览、厂商、模型、时间线、榜单、对比、工坊）
+server/analytics.ts         # 只读数据服务（概览、厂商、模型、时间线、榜单、对比）
 server/repository.ts        # 数据仓储：TRAE 托管数据库优先，回退构建期种子
 server/collector/           # 官方信息源采集流水线（发现、过滤、去重、写入）
 server/seed/data.ts         # 构建期种子快照
 shared/schema.ts            # 共享状态、工具输入/输出与数据 Zod 结构
-shared/workshop.ts          # AI 工坊静态导航目录
 web/                        # mountApp 端内与端外共用页面（TypeScript 渲染）
-web/pages/                  # 首页、厂商、模型、时间线、榜单、工坊视图
+web/pages/                  # 首页、厂商、模型、时间线、榜单视图
 skills/aihub/SKILL.md       # Agent 业务调用指引
 package/                    # 能力包声明（.mcp.json、capabilities.json、plugin.json）
 scripts/build.mjs           # 构建入口（委托 trae-app CLI）
