@@ -14,18 +14,28 @@ import {
   aiExtract,
 } from './extract.js';
 import { Deduplicator, type EventRecord, type ModelRecord } from './dedupe.js';
-import { isNonModelName } from './filters.js';
+import { isModelRepo, isNonModelName } from './filters.js';
+import {
+  appendRun,
+  buildRunRecord,
+  computeHealth,
+  type CollectorRunRecord,
+} from './health.js';
 import { aiEnabled, loadSettings, type CollectorSettings } from './settings.js';
+import { buildChineseTitle } from './naming.js';
+import { refreshLeaderboard, type LeaderboardRefreshResult } from './leaderboard.js';
 import {
   discover,
   hasModelIndicator,
   isReleaseCandidate,
   loadSources,
+  noiseFilterReason,
 } from './sources.js';
 import type { Candidate, Change, DiscoveredItem, Source } from './types.js';
 import { validateCandidate } from './validate.js';
 import type {
   CollectorState,
+  CollectorStateEntry,
   PendingRecord,
   StoredReport,
 } from '../repository.js';
@@ -59,7 +69,10 @@ export interface SourceResult {
   vendor: string;
   name: string;
   status: 'ok' | 'error' | 'skipped';
+  /** 原始发现条目数（列表过滤前） */
   discovered: number;
+  /** 通过列表级准入、进入抓取流程的条目数 */
+  admitted: number;
   fetched: number;
   candidates: number;
   added: number;
@@ -67,6 +80,12 @@ export interface SourceResult {
   duplicates: number;
   rejected: number;
   pending: number;
+  /** 首次导入时原文已超过 48h 的历史条目 */
+  archived: number;
+  /** 缺少可信发布日期的条目 */
+  undated: number;
+  /** 各过滤阶段拦截计数 */
+  filtered: Record<string, number>;
   errors: string[];
   warnings: string[];
   startedAt: string;
@@ -85,6 +104,11 @@ export interface CollectionOutcome {
   persisted: boolean;
   changes: number;
   persistenceNote: string;
+  leaderboard?: {
+    changed: boolean;
+    updatedAt: string;
+    categories: LeaderboardRefreshResult['categories'];
+  };
 }
 
 export interface RunOptions {
@@ -131,6 +155,18 @@ function buildHints(models: Model[], vendors: Vendor[]): Set<string> {
   return new Set([...hints].filter((hint) => !vendorKeys.has(normalizeName(hint))));
 }
 
+function ensureStateEntry(state: CollectorState, source: Source): CollectorStateEntry {
+  const entry = state.sources[source.id] ?? {
+    vendor: source.vendor,
+    lastCheckedAt: null,
+    lastSuccessAt: null,
+    lastError: null,
+    consecutiveFailures: 0,
+  };
+  state.sources[source.id] = entry;
+  return entry;
+}
+
 function updateState(state: CollectorState, result: SourceResult): void {
   const entry = state.sources[result.sourceId] ?? {
     vendor: result.vendor,
@@ -139,6 +175,7 @@ function updateState(state: CollectorState, result: SourceResult): void {
     lastError: null,
     consecutiveFailures: 0,
   };
+  entry.vendor = result.vendor;
   entry.lastCheckedAt = result.finishedAt;
   if (result.status === 'ok') {
     entry.lastSuccessAt = result.finishedAt;
@@ -148,6 +185,22 @@ function updateState(state: CollectorState, result: SourceResult): void {
     entry.lastError = result.errors.slice(0, 3).join('; ').slice(0, 500);
     entry.consecutiveFailures += 1;
   }
+  const record: CollectorRunRecord = buildRunRecord({
+    status: result.status,
+    discovered: result.discovered,
+    admitted: result.admitted,
+    fetched: result.fetched,
+    candidates: result.candidates,
+    rejected: result.rejected,
+    undated: result.undated,
+    errors: result.errors,
+    finishedAt: result.finishedAt,
+  });
+  entry.runs = appendRun(entry.runs, record);
+  const health = computeHealth({ consecutiveFailures: entry.consecutiveFailures, runs: entry.runs });
+  entry.health = health.status;
+  entry.issues = health.issues;
+  entry.lastFiltered = { ...result.filtered };
   state.sources[result.sourceId] = entry;
 }
 
@@ -175,6 +228,65 @@ function staleSources(state: CollectorState, sources: Source[], staleHours: numb
   return stale;
 }
 
+function problemSources(state: CollectorState, sources: Source[]): Array<Record<string, unknown>> {
+  const problems: Array<Record<string, unknown>> = [];
+  for (const source of sources) {
+    if (!source.enabled) {
+      continue;
+    }
+    const entry = state.sources[source.id];
+    if (!entry || !entry.lastCheckedAt) {
+      continue;
+    }
+    const health = computeHealth({ consecutiveFailures: entry.consecutiveFailures, runs: entry.runs });
+    if (health.issues.length === 0) {
+      continue;
+    }
+    problems.push({
+      sourceId: source.id,
+      vendor: source.vendor,
+      issues: health.issues,
+      runs7d: health.runs7d,
+      failures7d: health.failures7d,
+      unusable7d: health.unusable7d,
+      undated7d: health.undated7d,
+      lastError: entry.lastError,
+    });
+  }
+  return problems;
+}
+
+/** 后续轮次的旧文边界：首次导入前 48 小时对应日期（YYYY-MM-DD）。 */
+function floorDateOf(initializedAt: string | null | undefined): string | null {
+  if (!initializedAt) {
+    return null;
+  }
+  const moment = new Date(initializedAt);
+  if (Number.isNaN(moment.getTime())) {
+    return null;
+  }
+  moment.setUTCDate(moment.getUTCDate() - 2);
+  return moment.toISOString().slice(0, 10);
+}
+
+/** 首次导入时原文已发布超过 48 小时的条目按历史归档（照常入库，仅计数）。 */
+function isArchivedItem(item: DiscoveredItem, firstImport: boolean): boolean {
+  if (!firstImport || !item.publishedAt) {
+    return false;
+  }
+  const cutoff = new Date();
+  cutoff.setUTCDate(cutoff.getUTCDate() - 2);
+  return item.publishedAt < cutoff.toISOString().slice(0, 10);
+}
+
+function rejectStage(result: SourceResult, stage: string, undated = false): void {
+  result.rejected += 1;
+  result.filtered[stage] = (result.filtered[stage] ?? 0) + 1;
+  if (undated) {
+    result.undated += 1;
+  }
+}
+
 interface ProcessContext {
   client: HttpClient;
   settings: CollectorSettings;
@@ -187,6 +299,8 @@ interface ProcessContext {
   changes: Change[];
   log: (message: string) => void;
   allowedHosts: string[];
+  firstImport: boolean;
+  floorDate: string | null;
 }
 
 async function processItem(context: ProcessContext, source: Source, item: DiscoveredItem): Promise<void> {
@@ -197,6 +311,21 @@ async function processItem(context: ProcessContext, source: Source, item: Discov
   if (!pending.has(key) && deduper.hasEventForUrl(source.vendor, item.url)) {
     result.duplicates += 1;
     return;
+  }
+
+  // 旧文规则：首次导入之后只处理首次导入前 48 小时以来发布的条目（待重试记录不拦截）
+  if (
+    !pending.has(key)
+    && !context.firstImport
+    && context.floorDate
+    && item.publishedAt
+    && item.publishedAt < context.floorDate
+  ) {
+    rejectStage(result, 'before_first_import');
+    return;
+  }
+  if (isArchivedItem(item, context.firstImport)) {
+    result.archived += 1;
   }
 
   let explicitName: string | null = null;
@@ -210,42 +339,69 @@ async function processItem(context: ProcessContext, source: Source, item: Discov
     }
   }
   if (explicitName && isNonModelName(explicitName)) {
-    result.rejected += 1;
+    rejectStage(result, 'non_model');
     return;
   }
-  if (explicitName && !/\d/.test(explicitName) && ![...context.hints].some((hint) => hint.length >= 3 && explicitName!.toLowerCase().includes(hint))) {
-    result.rejected += 1;
+  if (item.origin === 'github-repo') {
+    if (explicitName && !isModelRepo(explicitName, item.summary ?? '')) {
+      rejectStage(result, 'non_model');
+      return;
+    }
+  } else if (explicitName && !/\d/.test(explicitName) && ![...context.hints].some((hint) => hint.length >= 3 && explicitName!.toLowerCase().includes(hint))) {
+    rejectStage(result, 'non_model');
     return;
   }
 
-  const response = await client.get(item.url, 'text/html,*/*');
-  const page = parsePage(response.url, response.text);
-  result.fetched += 1;
+  let page;
+  if (item.origin === 'github-repo' && item.publishedAt) {
+    // GitHub API 已返回仓库名称、描述与创建日期：直接使用官方元数据，避免逐仓库抓页与限流
+    page = {
+      url: item.url,
+      title: item.title || explicitName || '',
+      description: item.summary || '',
+      publishedAt: item.publishedAt,
+      text: `${item.title} ${item.summary ?? ''}`.trim(),
+    };
+    result.fetched += 1;
+  } else {
+    const response = await client.get(item.url, 'text/html,*/*');
+    page = parsePage(response.url, response.text);
+    result.fetched += 1;
+  }
 
   let title = item.title || page.title;
   const date = item.publishedAt ?? page.publishedAt;
   const dateSource = item.publishedAt ? 'source' : 'page';
   if (!title) {
-    result.rejected += 1;
+    rejectStage(result, 'missing_title');
     result.errors.push(`${item.url}: 页面缺少标题`);
+    return;
+  }
+  // 页面标题 / 描述确定后再做一次信源级噪声词过滤（HTML 列表与 Sitemap 在列表阶段拿不到标题）
+  if (noiseFilterReason(source, title, page.description || item.summary || '') === 'noise') {
+    rejectStage(result, 'noise');
     return;
   }
   if (item.origin === 'huggingface') {
     if (HF_BLACKLIST.test(item.title)) {
-      result.rejected += 1;
+      rejectStage(result, 'non_model');
       return;
     }
+  } else if (item.origin === 'github-repo') {
+    // 官方 GitHub 模型仓库本身即发布产物，已在发现阶段按模型仓库规则筛选
   } else if (!isReleaseCandidate(title, page.description || item.summary, context.hints)) {
-    result.rejected += 1;
+    rejectStage(result, 'release_keyword');
     return;
   }
   if (!date) {
-    result.rejected += 1;
+    rejectStage(result, 'missing_date', true);
     result.errors.push(`${item.url}: 无法确认官方发布日期`);
     return;
   }
-  if (!aiEnabled(settings) && !hasModelIndicator(page.text)) {
-    result.rejected += 1;
+  // 官方 RSS / API 条目自带标题与摘要，前端渲染页面（正文抓不到）时可作为补充证据
+  const evidenceText = [page.text, title, page.description || '', item.summary || ''].filter(Boolean).join(' ');
+  if (!aiEnabled(settings) && item.origin !== 'github-repo' && !hasModelIndicator(evidenceText)) {
+    rejectStage(result, 'no_model_indicator');
     return;
   }
 
@@ -268,18 +424,30 @@ async function processItem(context: ProcessContext, source: Source, item: Discov
     origin: item.origin,
   });
   if (!candidate && aiEnabled(settings)) {
+    const releaseType = inferReleaseType(title, page.description);
+    const displayTitle = buildChineseTitle({
+      vendor: source.vendor,
+      originalTitle: title,
+      modelName: null,
+      releaseType,
+      openWeights: item.origin === 'github-repo' || item.origin === 'huggingface',
+      origin: item.origin,
+      vendorName,
+    });
     candidate = {
       vendor: source.vendor,
       sourceId: source.id,
       url: item.url,
       officialTitle: title.slice(0, 160),
+      displayTitle,
+      origin: item.origin,
       sourceName: source.name,
       modelName: null,
       series: null,
       releaseDate: date,
-      releaseType: inferReleaseType(title, page.description),
+      releaseType,
       category: inferCategory(title),
-      summary: ruleSummary(vendorName, title.slice(0, 120), date, null, item.origin),
+      summary: ruleSummary(vendorName, title.slice(0, 120), date, null, item.origin, displayTitle),
       highlights: [],
       specs: {},
       specsSource: null,
@@ -288,17 +456,17 @@ async function processItem(context: ProcessContext, source: Source, item: Discov
     };
   }
   if (!candidate) {
-    result.rejected += 1;
+    rejectStage(result, 'no_model_name');
     // 记录被规则过滤掉的发布类公告标题，便于排查漏抓
     log(`[reject] ${item.url} 未能从标题识别模型名：${title}`);
     return;
   }
   // 解码头、量化 / 部署副本、产品或功能名称都不是独立模型，直接拒绝
   if (candidate.modelName && isNonModelName(candidate.modelName)) {
-    result.rejected += 1;
+    rejectStage(result, 'non_model');
     return;
   }
-  if (item.origin === 'huggingface') {
+  if (item.origin === 'huggingface' || item.origin === 'github-repo') {
     candidate.releaseType = '开放权重';
   }
 
@@ -314,7 +482,7 @@ async function processItem(context: ProcessContext, source: Source, item: Discov
       const applied = applyAi(candidate, aiData, page);
       result.warnings.push(...applied.warnings);
       if (!applied.candidate) {
-        result.rejected += 1;
+        rejectStage(result, 'ai_rejected');
         pending.delete(key);
         return;
       }
@@ -352,23 +520,26 @@ async function processItem(context: ProcessContext, source: Source, item: Discov
   }
 
   if (!candidate.modelName) {
-    result.rejected += 1;
+    rejectStage(result, 'no_model_name');
     result.errors.push(`${item.url}: 未能确认模型名称`);
     return;
   }
   if (isNonModelName(candidate.modelName)) {
-    result.rejected += 1;
+    rejectStage(result, 'non_model');
     return;
   }
 
-  const validation = validateCandidateInternal(candidate, context, page.text);
+  const validation = validateCandidateInternal(candidate, context, evidenceText);
   if (!validation.ok) {
-    result.rejected += 1;
+    rejectStage(result, 'validation');
     result.errors.push(`${item.url}: ${validation.errors.join('; ')}`);
     return;
   }
 
   result.candidates += 1;
+  const existingModelSlug = candidate.modelName
+    ? deduper.findModelSlug(candidate.vendor, candidate.modelName)
+    : null;
   const modelChange = deduper.planModel(candidate);
   if (modelChange) {
     changes.push(modelChange);
@@ -381,6 +552,11 @@ async function processItem(context: ProcessContext, source: Source, item: Discov
   const modelSlug = candidate.modelName
     ? deduper.findModelSlug(candidate.vendor, candidate.modelName)
     : null;
+  // 既有模型已有一条时间线发布记录时，新的多来源（GitHub / 官网博客 / 新闻）回灌不再生成重复事件
+  if (existingModelSlug && modelSlug && deduper.hasEventForModel(modelSlug)) {
+    pending.delete(key);
+    return;
+  }
   const eventChange = deduper.planEvent(candidate, modelSlug);
   if (eventChange) {
     changes.push(eventChange);
@@ -404,6 +580,7 @@ function emptyResult(source: Source): SourceResult {
     name: source.name,
     status: 'ok',
     discovered: 0,
+    admitted: 0,
     fetched: 0,
     candidates: 0,
     added: 0,
@@ -411,6 +588,9 @@ function emptyResult(source: Source): SourceResult {
     duplicates: 0,
     rejected: 0,
     pending: 0,
+    archived: 0,
+    undated: 0,
+    filtered: {},
     errors: [],
     warnings: [],
     startedAt: nowIso(),
@@ -541,11 +721,30 @@ async function execute(options: RunOptions, runId: string): Promise<CollectionOu
       resultsBySource.set(source.id, result);
       return;
     }
+    if (source.configErrors.length > 0) {
+      result.status = 'error';
+      result.errors.push(`信息源配置无效: ${source.configErrors.join('; ')}`);
+      result.finishedAt = nowIso();
+      updateState(state, result);
+      results.push(result);
+      resultsBySource.set(source.id, result);
+      persistState();
+      log(`[${source.id}] 配置无效：${source.configErrors.join('; ')}`);
+      return;
+    }
+    const entry = ensureStateEntry(state, source);
+    const firstImport = !entry.initializedAt;
+    const floorDate = firstImport ? null : floorDateOf(entry.initializedAt);
     const sourceDeadline = Date.now() + settings.sourceTimeout * 1000;
     log(`[${source.id}] 开始采集 ${source.url}`);
     try {
-      const items = await discover(client, source, settings, hints);
-      result.discovered = items.length;
+      const outcome = await discover(client, source, settings, hints, { firstImport });
+      result.discovered = outcome.raw;
+      result.admitted = outcome.items.length;
+      result.filtered = { ...outcome.filtered };
+      if (firstImport) {
+        entry.initializedAt = result.startedAt;
+      }
       const context: ProcessContext = {
         client,
         settings,
@@ -558,10 +757,12 @@ async function execute(options: RunOptions, runId: string): Promise<CollectionOu
         changes,
         log,
         allowedHosts: source.allowedHosts,
+        firstImport,
+        floorDate,
       };
-      for (const item of items) {
+      for (const item of outcome.items) {
         if (Date.now() > sourceDeadline || Date.now() > runDeadline) {
-          result.warnings.push(`超出时间预算，剩余 ${items.length} 条未处理`);
+          result.warnings.push(`超出时间预算，剩余 ${outcome.items.length} 条未处理`);
           break;
         }
         try {
@@ -580,9 +781,10 @@ async function execute(options: RunOptions, runId: string): Promise<CollectionOu
     resultsBySource.set(source.id, result);
     persistState();
     log(
-      `[${source.id}] 状态=${result.status} 发现=${result.discovered} 候选=${result.candidates} ` +
-        `新增=${result.added} 更新=${result.updated} 去重=${result.duplicates} ` +
-        `拒绝=${result.rejected} 待重试=${result.pending} 错误=${result.errors.length}` +
+      `[${source.id}] 状态=${result.status} 发现=${result.discovered} 准入=${result.admitted} ` +
+        `候选=${result.candidates} 新增=${result.added} 更新=${result.updated} ` +
+        `去重=${result.duplicates} 拒绝=${result.rejected} 归档=${result.archived} ` +
+        `待重试=${result.pending} 错误=${result.errors.length}` +
         (result.errors.length > 0 ? ` 首个错误：${result.errors[0].slice(0, 200)}` : ''),
     );
   };
@@ -632,7 +834,9 @@ async function execute(options: RunOptions, runId: string): Promise<CollectionOu
       changes,
       log,
       allowedHosts: source.allowedHosts,
-    } as ProcessContext;
+      firstImport: false,
+      floorDate: null,
+    };
     try {
       await processItem(context, source, {
         sourceId: source.id,
@@ -648,37 +852,75 @@ async function execute(options: RunOptions, runId: string): Promise<CollectionOu
     }
   }
 
+  let leaderboardOutcome: LeaderboardRefreshResult | null = null;
+  try {
+    leaderboardOutcome = await refreshLeaderboard({
+      rankings: bundle.rankings,
+      benchmarks: bundle.benchmarks,
+      models,
+      client,
+      today: new Date().toISOString().slice(0, 10),
+      log,
+    });
+  } catch (error) {
+    log(`[leaderboard] 刷新失败，保留现有快照：${error instanceof Error ? error.message : String(error)}`);
+  }
+
   const finishedAt = nowIso();
   const totals = {
     sources: results.length,
     failedSources: results.filter((item) => item.status === 'error').length,
     skippedSources: results.filter((item) => item.status === 'skipped').length,
     discovered: results.reduce((sum, item) => sum + item.discovered, 0),
+    admitted: results.reduce((sum, item) => sum + item.admitted, 0),
     candidates: results.reduce((sum, item) => sum + item.candidates, 0),
     added: results.reduce((sum, item) => sum + item.added, 0),
     updated: results.reduce((sum, item) => sum + item.updated, 0),
     duplicates: results.reduce((sum, item) => sum + item.duplicates, 0),
     rejected: results.reduce((sum, item) => sum + item.rejected, 0),
+    archived: results.reduce((sum, item) => sum + item.archived, 0),
+    undated: results.reduce((sum, item) => sum + item.undated, 0),
     pending: results.reduce((sum, item) => sum + item.pending, 0),
     changes: changes.length,
+    leaderboardUpdated: leaderboardOutcome
+      ? leaderboardOutcome.categories.filter((item) => item.status === 'updated').length
+      : 0,
   };
 
+  const leaderboardChanged = Boolean(leaderboardOutcome?.changed);
+  const hasWritableChanges = changes.length > 0 || leaderboardChanged;
   let persisted = false;
   let persistenceNote = '';
-  if (changes.length > 0 && !settings.dryRun) {
+  if (hasWritableChanges && !settings.dryRun) {
     try {
-      await saveDatasets({ models, timeline });
+      await saveDatasets({
+        ...(changes.length > 0 ? { models, timeline } : {}),
+        ...(leaderboardChanged && leaderboardOutcome
+          ? {
+              rankings: leaderboardOutcome.rankings,
+              benchmarks: leaderboardOutcome.benchmarks,
+            }
+          : {}),
+      });
       persisted = true;
     } catch (error) {
       persistenceNote = error instanceof Error ? error.message : '写入失败';
     }
-  } else if (changes.length > 0 && settings.dryRun) {
+  } else if (hasWritableChanges && settings.dryRun) {
     persistenceNote = 'dry-run 未写入';
   } else {
     persistenceNote = '没有需要写入的变更';
   }
 
   const stale = staleSources(state, allSources, settings.staleHours);
+  const problems = problemSources(state, allSources);
+  const leaderboardSummary = leaderboardOutcome
+    ? {
+        changed: leaderboardOutcome.changed,
+        updatedAt: leaderboardOutcome.updatedAt,
+        categories: leaderboardOutcome.categories,
+      }
+    : undefined;
   const report: StoredReport = {
     runId,
     startedAt,
@@ -691,6 +933,8 @@ async function execute(options: RunOptions, runId: string): Promise<CollectionOu
     sources: results.map((item) => ({ ...item })),
     notes: deduper.snapshotNotes(),
     staleSources: stale,
+    problemSources: problems,
+    leaderboard: leaderboardSummary,
     pendingCount: pending.size,
   };
 
@@ -715,5 +959,6 @@ async function execute(options: RunOptions, runId: string): Promise<CollectionOu
     persisted,
     changes: changes.length,
     persistenceNote,
+    leaderboard: leaderboardSummary,
   };
 }

@@ -62,6 +62,7 @@ export const modelSchema = z.object({
 export const timelineEventSchema = z.object({
   id: z.string(),
   name: z.string(),
+  originalTitle: z.string().optional(),
   vendor: z.string(),
   date: z.string(),
   summary: z.string(),
@@ -204,6 +205,17 @@ export const collectorStatusSchema = z.object({
     totals: z.record(z.string(), z.number()),
     status: z.string(),
     vendorFilter: z.string().nullable(),
+    leaderboard: z.object({
+      changed: z.boolean(),
+      updatedAt: z.string(),
+      categories: z.array(z.object({
+        id: z.string(),
+        status: z.string(),
+        snapshotDate: z.string(),
+        entries: z.number(),
+        message: z.string().optional(),
+      })),
+    }).optional(),
   }).nullable(),
   sources: z.array(z.object({
     id: z.string(),
@@ -214,6 +226,8 @@ export const collectorStatusSchema = z.object({
     lastCheckedAt: z.string().nullable(),
     consecutiveFailures: z.number(),
     lastError: z.string().nullable(),
+    health: z.string().optional(),
+    issues: z.array(z.string()).optional(),
   })),
   pending: z.number(),
   stale: z.array(z.object({
@@ -234,6 +248,17 @@ export const refreshResultSchema = z.object({
   totals: z.record(z.string(), z.number()),
   notes: z.array(z.string()),
   failures: z.array(z.string()),
+  leaderboard: z.object({
+    changed: z.boolean(),
+    updatedAt: z.string(),
+    categories: z.array(z.object({
+      id: z.string(),
+      status: z.string(),
+      snapshotDate: z.string(),
+      entries: z.number(),
+      message: z.string().optional(),
+    })),
+  }).optional(),
   message: z.string(),
 });
 

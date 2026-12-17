@@ -443,6 +443,8 @@ export async function getCollectorStatus() {  const [bundle, report, state, pend
       lastCheckedAt: entry?.lastCheckedAt ?? null,
       consecutiveFailures: entry?.consecutiveFailures ?? 0,
       lastError: entry?.lastError ?? null,
+      health: entry?.health ?? 'ok',
+      issues: entry?.issues ?? [],
     };
   });
   return {
@@ -459,6 +461,7 @@ export async function getCollectorStatus() {  const [bundle, report, state, pend
           totals: report.totals,
           status: report.status,
           vendorFilter: report.vendorFilter,
+          leaderboard: report.leaderboard,
         }
       : null,
     sources,

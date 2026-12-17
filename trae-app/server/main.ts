@@ -328,8 +328,11 @@ export default defineApp({
           totals: outcome.totals,
           notes: outcome.notes,
           failures: outcome.failures,
+          leaderboard: outcome.leaderboard,
           message: outcome.persisted
-            ? `已写入 ${outcome.changes} 条变更`
+            ? outcome.changes > 0
+              ? `已写入 ${outcome.changes} 条变更`
+              : '已更新排行榜快照'
             : outcome.persistenceNote,
         });
       },

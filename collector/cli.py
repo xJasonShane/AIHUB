@@ -86,14 +86,19 @@ def _cmd_status(args: argparse.Namespace) -> int:
     pending = load_pending()
     sources = load_sources(SOURCES_FILE)
     entries = state.get("sources", {})
-    print(f"{'信息源':34s} {'厂商':16s} {'启用':4s} {'最近成功':22s} 连续失败")
+    print(f"{'信息源':34s} {'厂商':16s} {'启用':4s} {'最近成功':22s} {'连续失败':8s} 健康")
     for source in sources:
         entry = entries.get(source.id, {})
+        issues = entry.get("issues") or []
+        health = entry.get("health") or "ok"
+        if source.config_errors:
+            health = "配置无效: " + "; ".join(source.config_errors)
         print(
             f"{source.id:34s} {source.vendor:16s} "
             f"{'是' if source.enabled else '否':4s} "
             f"{str(entry.get('lastSuccessAt') or '从未'):22s} "
-            f"{entry.get('consecutiveFailures', 0)}"
+            f"{str(entry.get('consecutiveFailures', 0)):8s} "
+            f"{health}{('（' + ', '.join(issues) + '）') if issues else ''}"
         )
     print(f"\n待重试记录：{len(pending)} 条")
     for record in pending[:20]:

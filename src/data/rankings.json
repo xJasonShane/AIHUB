@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-17",
   "note": "所有评分均来自公开榜单的快照，未做任何估算或补全；同一模型在不同来源、不同推理档位下的分数不可直接比较。",
   "categories": [
     {
@@ -10,7 +10,7 @@
       "available": true,
       "sourceName": "Artificial Analysis 模型排行榜",
       "sourceUrl": "https://artificialanalysis.ai/leaderboards/models",
-      "snapshotDate": "2026-12-11",
+      "snapshotDate": "2026-12-17",
       "note": "该指数聚合 9 项评测（知识工作、编码、科学与通用知识）。括号内为推理强度档位，同一模型不同档位分别计入；榜单会持续更新，分数以快照为准。仅收录可确认厂商归属的模型。"
     },
     {
@@ -21,7 +21,7 @@
       "available": true,
       "sourceName": "LiveBench 2.0 排行榜",
       "sourceUrl": "https://livebench.ai/",
-      "snapshotDate": "2026-11-06",
+      "snapshotDate": "2026-12-16",
       "note": "Coding 套件包含 24 个任务：在固定快照的大型生产代码库中修复真实缺陷。分数为单次运行的任务平均分，榜单版本为 2026-11-06。"
     },
     {
@@ -32,7 +32,7 @@
       "available": true,
       "sourceName": "LiveBench 2.0 排行榜",
       "sourceUrl": "https://livebench.ai/",
-      "snapshotDate": "2026-11-06",
+      "snapshotDate": "2026-12-16",
       "note": "Reasoning 套件包含 202 道单选题（逻辑、空间与心理理论），不使用工具，每题一次作答。分数为单次运行的任务平均分。"
     },
     {
@@ -43,7 +43,7 @@
       "available": true,
       "sourceName": "MathArena 模型列表",
       "sourceUrl": "https://matharena.ai/models",
-      "snapshotDate": "2026-12-11",
+      "snapshotDate": "2026-12-14",
       "note": "MathArena 由 ETH Zurich SRI Lab 与 INSAIT 创建。预期表现是基于多场数学竞赛结果的估计值，并非单一竞赛得分，括号内为 95% 置信区间。"
     },
     {

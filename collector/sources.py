@@ -7,11 +7,12 @@ import re
 import urllib.parse
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
+from datetime import datetime
 from html.parser import HTMLParser
 from pathlib import Path
 
 from .config import Settings
-from .filters import is_artifact_name, looks_like_model_title
+from .filters import is_artifact_name, is_model_repo, looks_like_model_title
 from .http_client import FetchError, HttpClient
 from .utils import clean_text, cutoff_iso, host_allowed, normalize_url, parse_date
 
@@ -48,8 +49,23 @@ RELEASE_KEYWORDS = re.compile(
 )
 
 BLACKLIST = re.compile(
-    r"(招聘|hiring|webinar|直播|回放|课程|报名|定价|价格|discount|政策|合规|赞助|合作|伙伴|活动|"
-    r"竞赛|比赛|award|recap|回顾|年报|财报|讲座|峰会|大会日程|newsletter)",
+    r"(招聘|hiring|careers?|jobs?|webinar|直播|回放|课程|报名|定价|价格|pricing|discount|coupon|"
+    r"促销|优惠|免费试用|free trial|政策|合规|赞助|sponsor|合作|伙伴|活动|会议|峰会|summit|conference|"
+    r"meetup|hackathon|竞赛|比赛|award|recap|回顾|年报|财报|讲座|大会日程|newsletter|podcast|播客|"
+    r"roadshow|training|certification|培训|认证|问卷|抽奖|招生)",
+    re.I,
+)
+
+# 明显不是「模型发布」的标题：教程、案例、商业动作、文档/安全公告等
+NON_RELEASE_TITLE = re.compile(
+    r"(\bhow to\b|\bhow i\b|\bhow we\b|\btutorial\b|\bstep[- ]by[- ]step\b|\bgetting started\b|"
+    r"\bquickstart\b|\bbest practices?\b|\bguide to\b|\bwalkthrough\b|\bcase study\b|"
+    r"\bcustomer stor|\btestimonial\b|\bsuccess story\b|\bpartnership\b|\bpartner with\b|"
+    r"\bacquir(?:e|es|ed|ing)\b|\bacquisition\b|\bfunding\b|\bvaluation\b|\bipo\b|\blayoff\b|"
+    r"\bappoints?\b|\bterms of service\b|\bprivacy policy\b|\bsecurity advisory\b|\bcve-\d|"
+    r"教程|使用指南|实操|入门|怎么用|如何用|手把手|最佳实践|案例|客户故事|合作伙伴|战略合作|联合发布|"
+    r"计划启动|公益|教育计划|融资|估值|收购|并购|上市|招聘|加入我们|活动|直播|报名|课程|优惠|促销|"
+    r"价格调整|计费|公告解读|论文解读)",
     re.I,
 )
 
@@ -100,6 +116,16 @@ class Source:
     repos: list[str] = field(default_factory=list)
     org: str | None = None
     notes: str = ""
+    tier: str = "T1"
+    allow_url_prefixes: list[str] = field(default_factory=list)
+    deny_url_prefixes: list[str] = field(default_factory=list)
+    allow_categories: list[str] = field(default_factory=list)
+    deny_categories: list[str] = field(default_factory=list)
+    noise_filter: dict[str, list[str]] = field(default_factory=dict)
+    published_after: str | None = None
+    backfill_limit: int | None = None
+    backfill_months: int | None = None
+    config_errors: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -111,6 +137,111 @@ class DiscoveredItem:
     published_at: str | None = None
     summary: str | None = None
     origin: str = ""
+    categories: list[str] = field(default_factory=list)
+
+
+@dataclass
+class DiscoveryOutcome:
+    items: list[DiscoveredItem] = field(default_factory=list)
+    raw: int = 0
+    filtered: dict[str, int] = field(default_factory=dict)
+
+
+# 每种信源支持的配置字段白名单：拼错或不适用于该类型的字段直接报错，不静默失效
+_COMMON_KEYS = {
+    "id",
+    "vendor",
+    "name",
+    "url",
+    "type",
+    "intervalHours",
+    "enabled",
+    "allowedHosts",
+    "notes",
+    "tier",
+    "allowUrlPrefixes",
+    "denyUrlPrefixes",
+    "ingestNoiseFilter",
+    "publishedAfter",
+    "backfill",
+}
+SOURCE_TYPE_KEYS: dict[str, set[str]] = {
+    "rss": _COMMON_KEYS | {"allowCategories", "denyCategories"},
+    "sitemap": _COMMON_KEYS | {"pathPatterns"},
+    "news": _COMMON_KEYS | {"pathPatterns"},
+    "changelog": _COMMON_KEYS | {"pathPatterns"},
+    "api": _COMMON_KEYS | {"pathPatterns"},
+    "github": _COMMON_KEYS | {"repos", "org"},
+    "huggingface": _COMMON_KEYS | {"org"},
+}
+NOISE_FILTER_KEYS = {"dropMarkersTitleOnly", "dropMarkers", "keepIfMatches"}
+BACKFILL_KEYS = {"limit", "months"}
+PUBLISHED_AFTER_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$")
+
+
+def _is_str_list(value) -> bool:
+    return isinstance(value, list) and all(isinstance(item, str) and item.strip() for item in value)
+
+
+def _is_positive_int(value) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and value >= 1
+
+
+def validate_source_raw(raw: dict) -> list[str]:
+    """校验单个信源配置，返回错误列表；空列表表示有效。"""
+    errors: list[str] = []
+    source_type = str(raw.get("type") or "")
+    allowed = SOURCE_TYPE_KEYS.get(source_type)
+    if allowed is None:
+        return [f"未知来源类型: {source_type or '空'}"]
+    unknown = sorted(set(raw.keys()) - allowed)
+    if unknown:
+        errors.append("不支持的配置项: " + ", ".join(unknown))
+
+    for key in ("allowUrlPrefixes", "denyUrlPrefixes", "allowCategories", "denyCategories", "allowedHosts", "pathPatterns"):
+        if key in raw and not _is_str_list(raw.get(key)):
+            errors.append(f"{key} 必须是字符串数组")
+    if "enabled" in raw and not isinstance(raw.get("enabled"), bool):
+        errors.append("enabled 必须是布尔值")
+    if "intervalHours" in raw and (not isinstance(raw.get("intervalHours"), (int, float)) or raw.get("intervalHours") <= 0):
+        errors.append("intervalHours 必须是正数")
+    if "tier" in raw and (not isinstance(raw.get("tier"), str) or not raw.get("tier").strip()):
+        errors.append("tier 必须是非空字符串")
+
+    noise = raw.get("ingestNoiseFilter")
+    if noise is not None:
+        if not isinstance(noise, dict):
+            errors.append("ingestNoiseFilter 必须是对象")
+        else:
+            bad = sorted(set(noise.keys()) - NOISE_FILTER_KEYS)
+            if bad:
+                errors.append("ingestNoiseFilter 不支持的配置项: " + ", ".join(bad))
+            for key, value in noise.items():
+                if key in NOISE_FILTER_KEYS and not _is_str_list(value):
+                    errors.append(f"ingestNoiseFilter.{key} 必须是字符串数组")
+
+    published_after = raw.get("publishedAfter")
+    if published_after is not None:
+        if not isinstance(published_after, str) or not PUBLISHED_AFTER_RE.match(published_after):
+            errors.append("publishedAfter 必须是完整的 UTC 时间（例如 2026-10-01T00:00:00Z）")
+        else:
+            try:
+                datetime.fromisoformat(published_after.replace("Z", "+00:00"))
+            except ValueError:
+                errors.append("publishedAfter 不是合法时间")
+
+    backfill = raw.get("backfill")
+    if backfill is not None:
+        if not isinstance(backfill, dict):
+            errors.append("backfill 必须是对象")
+        else:
+            bad = sorted(set(backfill.keys()) - BACKFILL_KEYS)
+            if bad:
+                errors.append("backfill 不支持的配置项: " + ", ".join(bad))
+            for key, value in backfill.items():
+                if key in BACKFILL_KEYS and not _is_positive_int(value):
+                    errors.append(f"backfill.{key} 必须是正整数")
+    return errors
 
 
 def load_sources(path: Path) -> list[Source]:
@@ -118,6 +249,14 @@ def load_sources(path: Path) -> list[Source]:
     defaults = data.get("defaults", {})
     sources: list[Source] = []
     for raw in data.get("sources", []):
+        errors = validate_source_raw(raw)
+        noise = raw.get("ingestNoiseFilter") if isinstance(raw.get("ingestNoiseFilter"), dict) else {}
+        noise_filter = {
+            key: [str(item) for item in value]
+            for key, value in noise.items()
+            if key in NOISE_FILTER_KEYS and isinstance(value, list)
+        }
+        backfill = raw.get("backfill") if isinstance(raw.get("backfill"), dict) else {}
         sources.append(
             Source(
                 id=raw["id"],
@@ -132,9 +271,63 @@ def load_sources(path: Path) -> list[Source]:
                 repos=list(raw.get("repos", [])),
                 org=raw.get("org"),
                 notes=raw.get("notes", ""),
+                tier=str(raw.get("tier") or "T1"),
+                allow_url_prefixes=list(raw.get("allowUrlPrefixes", []) or []),
+                deny_url_prefixes=list(raw.get("denyUrlPrefixes", []) or []),
+                allow_categories=list(raw.get("allowCategories", []) or []),
+                deny_categories=list(raw.get("denyCategories", []) or []),
+                noise_filter=noise_filter,
+                published_after=raw.get("publishedAfter"),
+                backfill_limit=int(backfill["limit"]) if _is_positive_int(backfill.get("limit")) else None,
+                backfill_months=int(backfill["months"]) if _is_positive_int(backfill.get("months")) else None,
+                config_errors=errors,
             )
         )
     return sources
+
+
+# ---------- 列表级准入过滤 ----------
+
+
+def matches_prefixes(url: str, allow: list[str], deny: list[str]) -> bool:
+    """deny 优先；allow 非空时只放行指定前缀。"""
+    if any(url.startswith(prefix) for prefix in deny):
+        return False
+    if allow and not any(url.startswith(prefix) for prefix in allow):
+        return False
+    return True
+
+
+def noise_filter_reason(
+    source: Source,
+    title: str,
+    excerpt: str = "",
+    categories: list[str] | None = None,
+) -> str | None:
+    """返回 'category' / 'noise' / None：信源级分类与噪声词过滤（大小写不敏感）。"""
+    cats = [str(item).lower() for item in (categories or [])]
+    if source.deny_categories and any(
+        item.lower() in cats for item in source.deny_categories
+    ):
+        return "category"
+    if source.allow_categories and not any(
+        item.lower() in cats for item in source.allow_categories
+    ):
+        return "category"
+    noise = source.noise_filter
+    if not noise:
+        return None
+
+    def has(text: str, words: list[str] | None) -> bool:
+        return any(word.lower() in text for word in (words or []))
+
+    title_text = (title or "").lower()
+    haystack = f"{title_text}\n{(excerpt or '').lower()}"
+    if has(haystack, noise.get("keepIfMatches")):
+        return None
+    if has(title_text, noise.get("dropMarkersTitleOnly")) or has(haystack, noise.get("dropMarkers")):
+        return "noise"
+    return None
 
 
 # ---------- 解析工具 ----------
@@ -164,6 +357,12 @@ def parse_feed(text: str) -> list[dict]:
                 rel = (child.get("rel") or "alternate").lower()
                 if href and rel == "alternate" and "url" not in data:
                     data["url"] = href
+            elif name == "category":
+                category = clean_text(child.text or child.get("term") or "", 80)
+                if category:
+                    categories = data.setdefault("categories", [])
+                    if category not in categories and len(categories) < 10:
+                        categories.append(category)
             elif name in ("pubdate", "published", "updated", "date") and "date" not in data:
                 data["date"] = (child.text or child.get("datetime") or "").strip()
             elif name in ("description", "summary", "content") and "summary" not in data:
@@ -232,7 +431,7 @@ def is_release_candidate(title: str, summary: str | None, hints: set[str]) -> bo
     text = f"{title} {summary or ''}"
     if not title.strip():
         return False
-    if BLACKLIST.search(text) or NON_MODEL_TITLE.search(title):
+    if BLACKLIST.search(text) or NON_MODEL_TITLE.search(title) or NON_RELEASE_TITLE.search(title):
         return False
     if looks_like_model_title(title):
         return True
@@ -264,6 +463,7 @@ def _discover_feed(client: HttpClient, source: Source, settings: Settings) -> li
                 published_at=parse_date(entry.get("date")),
                 summary=entry.get("summary"),
                 origin="rss",
+                categories=list(entry.get("categories", [])),
             )
         )
     return items
@@ -294,10 +494,17 @@ def _discover_sitemap(client: HttpClient, source: Source, settings: Settings) ->
 
 
 def _path_matches(url: str, patterns: list[str]) -> bool:
+    """路径匹配：/blog/ 同时匹配 /blog 与 /blog/xxx（兼容查询参数形式的文章链接）。"""
     if not patterns:
         return True
-    path = urllib.parse.urlsplit(url).path.lower()
-    return any(pattern.lower() in path for pattern in patterns)
+    path = urllib.parse.urlsplit(url).path.lower().rstrip("/") or "/"
+    for pattern in patterns:
+        base = pattern.lower().rstrip("/")
+        if not base:
+            continue
+        if path == base or path.startswith(base + "/"):
+            return True
+    return False
 
 
 def _discover_html(client: HttpClient, source: Source, settings: Settings) -> list[DiscoveredItem]:
@@ -329,28 +536,110 @@ def _discover_html(client: HttpClient, source: Source, settings: Settings) -> li
     ]
 
 
+def _github_org_repos_from_html(text: str, org: str) -> list[dict]:
+    """从 GitHub 组织仓库页内嵌 JSON 解析仓库列表（API 限流时的兜底）。"""
+    repos: list[dict] = []
+    pattern = re.compile(
+        r'"type":"Public","name":"((?:[^"\\]|\\.)*)","owner":"([^"]*)","isFork":(true|false),'
+        r'"description":(null|"(?:[^"\\]|\\.)*")'
+    )
+    for match in pattern.finditer(text or ""):
+        try:
+            name = json.loads(f'"{match.group(1)}"')
+            owner = match.group(2)
+            is_fork = match.group(3) == "true"
+            desc_raw = match.group(4)
+            description = None if desc_raw == "null" else json.loads(desc_raw)
+        except (ValueError, json.JSONDecodeError):
+            continue
+        if is_fork or not name or owner.lower() != org.lower():
+            continue
+        if name in (".github",) or name.endswith(".github.io"):
+            continue
+        repos.append({"name": name, "description": description})
+    return repos
+
+
+def _github_org_repos(client: HttpClient, source: Source, settings: Settings, headers) -> list[dict]:
+    org = source.org or ""
+    if not org:
+        return []
+    try:
+        data = client.get_json(
+            f"https://api.github.com/orgs/{org}/repos?sort=created&direction=desc&per_page=100",
+            extra_headers=headers,
+        )
+        if isinstance(data, list):
+            return [
+                {
+                    "name": repo.get("name") or "",
+                    "full_name": repo.get("full_name") or f"{org}/{repo.get('name') or ''}",
+                    "html_url": repo.get("html_url") or "",
+                    "description": repo.get("description"),
+                    "created_at": repo.get("created_at"),
+                }
+                for repo in data
+                if isinstance(repo, dict)
+            ]
+    except FetchError as exc:
+        # GitHub API 在共享出口 IP 上容易 403/429 限流：退回组织仓库页 HTML
+        message = str(exc)
+        if not any(code in message for code in ("403", "429")):
+            raise
+
+    repos: list[dict] = []
+    seen: set[str] = set()
+    for page in range(1, 4):
+        try:
+            response = client.get(
+                f"https://github.com/orgs/{org}/repositories?type=all&page={page}",
+                accept="text/html,*/*",
+            )
+        except FetchError:
+            if page == 1 and not repos:
+                raise
+            break
+        entries = _github_org_repos_from_html(response.text, org)
+        if not entries:
+            break
+        added = 0
+        for entry in entries:
+            name = entry["name"]
+            if not name or name in seen:
+                continue
+            seen.add(name)
+            added += 1
+            repos.append(
+                {
+                    "name": name,
+                    "full_name": f"{org}/{name}",
+                    "html_url": f"https://github.com/{org}/{name}",
+                    "description": entry.get("description"),
+                    "created_at": None,
+                }
+            )
+        if added == 0 or len(entries) < 25:
+            break
+    return repos
+
+
 def _discover_github(client: HttpClient, source: Source, settings: Settings) -> list[DiscoveredItem]:
     items: list[DiscoveredItem] = []
-    cutoff = cutoff_iso(settings.lookback_days)
     repos = list(source.repos)
     headers = {"Authorization": f"Bearer {settings.github_token}"} if settings.github_token else None
 
     if not repos and source.org:
-        data = client.get_json(
-            f"https://api.github.com/orgs/{source.org}/repos?sort=created&direction=desc&per_page=10",
-            extra_headers=headers,
-        )
-        for repo in data if isinstance(data, list) else []:
-            created = parse_date(repo.get("created_at"))
-            if not created or created < cutoff:
+        for repo in _github_org_repos(client, source, settings, headers):
+            if not repo.get("html_url"):
                 continue
+            full_name = repo.get("full_name") or f"{source.org}/{repo.get('name', '')}"
             items.append(
                 DiscoveredItem(
                     source_id=source.id,
                     vendor=source.vendor,
-                    url=repo.get("html_url", ""),
-                    title=f"{repo.get('full_name', '')}: {repo.get('description') or ''}".strip(),
-                    published_at=created,
+                    url=repo["html_url"],
+                    title=f"{full_name}: {repo.get('description') or ''}".strip(),
+                    published_at=parse_date(repo.get("created_at")),
                     summary=clean_text(repo.get("description"), 300),
                     origin="github-repo",
                 )
@@ -453,33 +742,69 @@ HANDLERS = {
 
 
 def discover(
-    client: HttpClient, source: Source, settings: Settings, hints: set[str]
-) -> list[DiscoveredItem]:
+    client: HttpClient,
+    source: Source,
+    settings: Settings,
+    hints: set[str],
+    *,
+    first_import: bool = False,
+) -> DiscoveryOutcome:
     handler = HANDLERS.get(source.type)
     if handler is None:
         raise FetchError(f"未知来源类型: {source.type}")
 
     raw_items = handler(client, source, settings)
-    cutoff = cutoff_iso(settings.lookback_days)
+    outcome = DiscoveryOutcome(raw=len(raw_items))
+    # 首次导入配置了 backfill.months 时，用更长的回看窗口回填历史模型仓库
+    if first_import and source.backfill_months:
+        cutoff = cutoff_iso(source.backfill_months * 30)
+    else:
+        cutoff = cutoff_iso(settings.lookback_days)
+    max_items = settings.max_items_per_source * 2
+    if first_import and source.backfill_limit:
+        max_items = source.backfill_limit
 
-    items: list[DiscoveredItem] = []
+    def bump(reason: str) -> None:
+        outcome.filtered[reason] = outcome.filtered.get(reason, 0) + 1
+
     seen: set[str] = set()
     for item in raw_items:
-        if item.published_at and item.published_at < cutoff:
-            continue
         key = normalize_url(item.url)
         if not key or key in seen:
+            bump("duplicate_url")
             continue
         seen.add(key)
+        # 列表级准入：前缀 → 分类/噪声词 → 固定起点 → 回看窗口
+        if not matches_prefixes(item.url, source.allow_url_prefixes, source.deny_url_prefixes):
+            bump("prefix")
+            continue
+        noise_reason = noise_filter_reason(source, item.title, item.summary or "", item.categories)
+        if noise_reason:
+            bump(noise_reason)
+            continue
+        if source.published_after and (
+            not item.published_at or item.published_at <= source.published_after[:10]
+        ):
+            bump("published_after")
+            continue
+        if item.published_at and item.published_at < cutoff:
+            bump("lookback")
+            continue
+        if item.origin == "github-repo":
+            repo_name = urllib.parse.urlsplit(item.url).path.strip("/").split("/")[-1]
+            if not is_model_repo(repo_name, item.summary or ""):
+                bump("non_model")
+                continue
         # 标题已知时（RSS/GitHub/HF）先用规则过滤，减少无谓抓取；
         # Hugging Face 模型与 GitHub 新仓库本身就是发布产物，不要求标题含「发布」字样。
-        if (
+        elif (
             item.title
-            and item.origin not in ("huggingface", "github-repo")
+            and item.origin != "huggingface"
             and not is_release_candidate(item.title, item.summary, hints)
         ):
+            bump("release_keyword")
             continue
-        items.append(item)
-        if len(items) >= settings.max_items_per_source * 2:
+        outcome.items.append(item)
+        if len(outcome.items) >= max_items:
             break
-    return items
+    return outcome

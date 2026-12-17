@@ -114,3 +114,61 @@ export function modelNameFromTitle(title: string): string | null {
 export function looksLikeModelTitle(title: string): boolean {
   return modelNameFromTitle(title) !== null;
 }
+
+// ---------- GitHub 官方组织仓库：识别模型仓库 ----------
+
+// 明显不是模型发布的仓库名：工具、SDK、基准、示例、基础设施
+const NON_MODEL_REPO_NAME =
+  /(^|[-_ ./])(bench|benchmark|evals?|evaluation|evalkit|leaderboard|cookbook|examples?|tutorial|guide|docs?|documentation|website|pages|blog|github\.io|sdk|cli|api|client|mcp|server|plugin|plugins|extension|extensions|skills?|prompts?|harness|kernel|kernels|gemm|mla|kda|flashmla|deepep|deepgemm|triton|infer|inference|serving|engine|framework|library|lib|tokenizer|verifier|demo|demos|console|ui|web|app|apps|agent|agents|agent-rs|prototype|recipe|cuda|cpp|desktop|workspace|marketplace|search|homebrew|repro|paper|papers|survey|deploy|deployment|runner|tools?|toolkit|utils?|config|checkpoint|training|posttrain|pretrain|finetune|researcher|vendor|provider|integration|integrations|awesome|code|build|tui|action|miniapps?)(?:[-_ ./]|$)/i;
+
+// 描述明确说明不是模型发布的仓库
+const NON_MODEL_REPO_DESC =
+  /(a benchmark|benchmark(ing)?\b|evaluation (suite|harness|repo|code)|evaluation repository|\bevaluation\b|command[- ]line|\bcli\b|\bsdk\b|mcp server|agent harness|coding agent|plugin|inference (engine|library|framework|repo)|serving engine|training framework|documentation|cookbook|technical report|code for paper|official implementation of (?:the )?paper|github page|website|curated list|reference (pytorch )?recipes|official python toolkit|monorepo|\bpoc\b|benchmark tool)/i;
+
+// 模型描述里常见的正向信号
+const MODEL_REPO_DESC =
+  /\b(model|models|llm|llms|language model|language models|foundation model|foundation models|vision-language|vision language|multimodal|multi-modal|moe|mixture-of-experts|omni|reasoning|coder|coding|audio|speech|asr|tts|voice|music|image|video|world model|ocr|prover|embodied|robotics|diffusion|weights|open-weight|open weight|open-source|agentic intelligence|text-to-image|text-to-video|generation model|large language|vlm|mllm|vla|autonomous driving|intelligence)\b/i;
+
+// 厂商 / 模型家族前缀（允许紧跟版本号，如 Qwen4、Seed1.5-VL、Step3）
+const MODEL_FAMILY_PREFIX =
+  /^(kimi|qwen|qwq|deepseek|glm|chatglm|cogview|cogvlm|cogagent|hunyuan|hy|minimax|step|stepfun|nextstep|seed|mimo|baichuan|yi|nemotron|phi|mai|grok|flux|gpt|claude|gemini|llama|mistral|mixtral|stable|sdxl|runway|inkling|bagel|ernie|pangu|openpangu|internlm|doubao)(?=[-_ .\d]|$)/i;
+
+// 名称中的模型形态词（允许出现在名称中任意边界位置，如 HunyuanOCR、Stable-DiffCoder）
+const MODEL_REPO_SUFFIX =
+  /(^|[-_ .])(vl|vlm|omni|audio|image|video|ocr|tts|asr|guard|coder|math|prover|chat|vision|speech|music|embodied|linear|dev|reasoner|thinking|preview|flash|pro|max|turbo|mini|lite|large|base|instruct|oss|vla|motion|world|edit|realtime|3d|v)(?=[-_ .]|$)/i;
+
+/** 判断官方 GitHub 组织里的仓库是否为模型发布仓库（而不是工具、基准或基础设施）。 */
+export function isModelRepo(name: string | null | undefined, description?: string | null): boolean {
+  const text = (name ?? '').trim();
+  if (!text) {
+    return false;
+  }
+  if (isNonModelName(text) || NON_MODEL_REPO_NAME.test(text)) {
+    return false;
+  }
+  const desc = (description ?? '').trim();
+  if (desc && NON_MODEL_REPO_DESC.test(desc)) {
+    return false;
+  }
+  const family = MODEL_FAMILY_PREFIX.exec(text);
+  const hasDigit = /\d/.test(text);
+  const hasSuffix = MODEL_REPO_SUFFIX.test(text);
+  const descPositive = Boolean(desc && MODEL_REPO_DESC.test(desc));
+  if (family) {
+    if (hasDigit || hasSuffix) {
+      return true;
+    }
+    if (descPositive && text.toLowerCase() === family[1].toLowerCase()) {
+      return true;
+    }
+    // 允许如 HunyuanOCR / Stable-DiffCoder 这类后缀连写
+    if (
+      descPositive
+      && /(ocr|vl|vlm|omni|audio|image|video|tts|asr|guard|coder|prover|thinking|linear|embodied|vision|speech|music|motion|world|oss|safeguard)/i.test(text)
+    ) {
+      return true;
+    }
+    return false;
+  }
+  return hasDigit && (hasSuffix || descPositive);
+}

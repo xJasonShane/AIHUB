@@ -177,3 +177,89 @@ def model_name_from_title(title: str) -> str | None:
 
 def looks_like_model_title(title: str) -> bool:
     return bool(model_name_from_title(title))
+
+
+# ---------- GitHub 官方组织仓库：识别模型仓库 ----------
+
+# 明显不是模型发布的仓库名：工具、SDK、基准、示例、基础设施
+NON_MODEL_REPO_NAME = re.compile(
+    r"(^|[-_ ./])("
+    r"bench|benchmark|evals?|evaluation|evalkit|leaderboard|cookbook|examples?|tutorial|guide|docs?|"
+    r"documentation|website|pages|blog|github\.io|sdk|cli|api|client|mcp|server|plugin|plugins|extension|"
+    r"extensions|skills?|prompts?|harness|kernel|kernels|gemm|mla|kda|flashmla|deepep|deepgemm|triton|"
+    r"infer|inference|serving|engine|framework|library|lib|tokenizer|verifier|demo|demos|console|ui|web|"
+    r"app|apps|agent|agents|agent-rs|prototype|recipe|cuda|cpp|desktop|workspace|marketplace|search|"
+    r"homebrew|repro|paper|papers|survey|deploy|deployment|runner|tools?|toolkit|utils?|config|checkpoint|"
+    r"training|posttrain|pretrain|finetune|researcher|vendor|provider|integration|integrations|awesome|"
+    r"code|build|tui|action|miniapps?"
+    r")(?:[-_ ./]|$)",
+    re.I,
+)
+
+# 描述明确说明不是模型发布的仓库
+NON_MODEL_REPO_DESC = re.compile(
+    r"(a benchmark|benchmark(ing)?\b|evaluation (suite|harness|repo|code)|evaluation repository|\bevaluation\b|"
+    r"command[- ]line|\bcli\b|\bsdk\b|mcp server|agent harness|coding agent|plugin|"
+    r"inference (engine|library|framework|repo)|serving engine|training framework|"
+    r"documentation|cookbook|technical report|code for paper|official implementation of (?:the )?paper|"
+    r"github page|website|curated list|reference (pytorch )?recipes|"
+    r"official python toolkit|monorepo|\bpoc\b|benchmark tool)",
+    re.I,
+)
+
+# 模型描述里常见的正向信号
+MODEL_REPO_DESC = re.compile(
+    r"\b(model|models|llm|llms|language model|language models|foundation model|foundation models|"
+    r"vision-language|vision language|multimodal|multi-modal|moe|mixture-of-experts|omni|reasoning|"
+    r"coder|coding|audio|speech|asr|tts|voice|music|image|video|world model|ocr|prover|embodied|"
+    r"robotics|diffusion|weights|open-weight|open weight|open-source|agentic intelligence|"
+    r"text-to-image|text-to-video|generation model|large language|vlm|mllm|vla|autonomous driving|"
+    r"intelligence)\b",
+    re.I,
+)
+
+# 厂商 / 模型家族前缀（允许紧跟版本号，如 Qwen4、Seed1.5-VL、Step3）
+MODEL_FAMILY_PREFIX = re.compile(
+    r"^(kimi|qwen|qwq|deepseek|glm|chatglm|cogview|cogvlm|cogagent|hunyuan|hy|minimax|step|stepfun|"
+    r"nextstep|seed|mimo|baichuan|yi|nemotron|phi|mai|grok|flux|gpt|claude|gemini|llama|mistral|"
+    r"mixtral|stable|sdxl|runway|inkling|bagel|ernie|pangu|openpangu|internlm|doubao)(?=[-_ .\d]|$)",
+    re.I,
+)
+
+# 名称中的模型形态词（允许出现在名称中任意边界位置，如 HunyuanOCR、Stable-DiffCoder）
+MODEL_REPO_SUFFIX = re.compile(
+    r"(^|[-_ .])(vl|vlm|omni|audio|image|video|ocr|tts|asr|guard|coder|math|prover|chat|vision|"
+    r"speech|music|embodied|linear|dev|reasoner|thinking|preview|flash|pro|max|turbo|mini|lite|large|"
+    r"base|instruct|oss|vla|motion|world|edit|realtime|3d|v)(?=[-_ .]|$)",
+    re.I,
+)
+
+
+def is_model_repo(name: str | None, description: str | None = None) -> bool:
+    """判断官方 GitHub 组织里的仓库是否为模型发布仓库（而不是工具、基准或基础设施）。"""
+    text = (name or "").strip()
+    if not text:
+        return False
+    if is_non_model_name(text) or NON_MODEL_REPO_NAME.search(text):
+        return False
+    desc = (description or "").strip()
+    if desc and NON_MODEL_REPO_DESC.search(desc):
+        return False
+    family = MODEL_FAMILY_PREFIX.match(text)
+    has_digit = bool(re.search(r"\d", text))
+    has_suffix = bool(MODEL_REPO_SUFFIX.search(text))
+    desc_positive = bool(desc and MODEL_REPO_DESC.search(desc))
+    if family:
+        if has_digit or has_suffix:
+            return True
+        if desc_positive and text.lower() == family.group(1).lower():
+            return True
+        # 允许如 HunyuanOCR / Stable-DiffCoder 这类后缀连写
+        if desc_positive and re.search(
+            r"(ocr|vl|vlm|omni|audio|image|video|tts|asr|guard|coder|prover|thinking|linear|embodied|"
+            r"vision|speech|music|motion|world|oss|safeguard)",
+            text.lower(),
+        ):
+            return True
+        return False
+    return bool(has_digit and (has_suffix or desc_positive))

@@ -37,7 +37,7 @@ export function loadSettings(overrides: Partial<CollectorSettings> = {}): Collec
     maxRetries: envInt('AIHUB_MAX_RETRIES', 2),
     hostDelay: envFloat('AIHUB_HOST_DELAY', 0.6),
     maxItemsPerSource: envInt('AIHUB_MAX_ITEMS', 5),
-    sourceTimeout: envInt('AIHUB_SOURCE_TIMEOUT', 40),
+    sourceTimeout: envInt('AIHUB_SOURCE_TIMEOUT', 120),
     runTimeout: envInt('AIHUB_RUN_TIMEOUT', 600),
     lookbackDays: envInt('AIHUB_LOOKBACK_DAYS', 180),
     staleHours: envInt('AIHUB_STALE_HOURS', 72),

@@ -10,6 +10,8 @@ import type {
 } from '../shared/types.js';
 import { getDatabase, insertRows, queryRows, updateRows, updateRowsReturning, upsertRows } from './db.js';
 import { isNonModelName } from './collector/filters.js';
+import type { CollectorRunRecord } from './collector/health.js';
+import { buildChineseTitle, cleanSummary, hasCjk } from './collector/naming.js';
 import {
   benchmarksSeed,
   modelsSeed,
@@ -19,7 +21,7 @@ import {
   vendorsSeed,
 } from './seed/data.js';
 
-/** 历史 Hugging Face 组织仓库遗留的非通用模型（机器人、基因组、检索、尺寸副本），按 slug 一次性清理。 */
+/** 历史采集遗留的非模型 / 日期不准确的条目，按 slug 清理；qwen3-coder 清理后由种子数据以官方博客日期重新写入。 */
 const LEGACY_NON_MODEL_SLUGS = new Set([
   'egohand-v2-ea',
   'nv-kermt-70m-v2-1',
@@ -28,6 +30,10 @@ const LEGACY_NON_MODEL_SLUGS = new Set([
   'alpamayo2-edge-robotics',
   'asenavln-4b',
   'nvidia-nemotron-3-5-bolt-e2b-2gb',
+  'sdp4bit',
+  'qwen3-8',
+  'qwen3-vl',
+  'qwen3-coder',
 ]);
 
 export type DatasetKey =
@@ -60,6 +66,13 @@ export interface CollectorStateEntry {
   lastSuccessAt: string | null;
   lastError: string | null;
   consecutiveFailures: number;
+  /** 首次成功发现时间：后续轮次只收该时间前 48 小时之后发布的条目 */
+  initializedAt?: string | null;
+  /** 最近 60 次运行记录，用于识别最近 7 天的健康问题 */
+  runs?: CollectorRunRecord[];
+  health?: string;
+  issues?: string[];
+  lastFiltered?: Record<string, number>;
 }
 
 export interface CollectorState {
@@ -150,8 +163,28 @@ function bundleFromRows(rows: DatasetRow[]): DatasetBundle {
   };
 }
 
-/** 模型筛选规则版本：规则升级后需要重新清理库内历史数据，因此计入种子指纹。 */
-const MODEL_FILTER_VERSION = 2;
+/** 模型筛选 / 标题中文化规则版本：规则升级后需要重新清理库内历史数据，因此计入种子指纹。 */
+const MODEL_FILTER_VERSION = 4;
+
+function hashText(text: string): string {
+  let hash = 2166136261;
+  for (let index = 0; index < text.length; index += 1) {
+    hash ^= text.charCodeAt(index);
+    hash = Math.imul(hash, 16777619);
+  }
+  return (hash >>> 0).toString(16);
+}
+
+let leaderboardSignatureCache = '';
+
+function leaderboardSignature(): string {
+  if (!leaderboardSignatureCache) {
+    leaderboardSignatureCache = hashText(
+      JSON.stringify(rankingsSeed) + JSON.stringify(benchmarksSeed),
+    );
+  }
+  return leaderboardSignatureCache;
+}
 
 /** 种子内容指纹：任一快照数据变化都会触发一次合并回填。 */
 function seedFingerprint(): string {
@@ -162,6 +195,7 @@ function seedFingerprint(): string {
     timelineSeed.length,
     rankingsSeed.categories.length,
     Object.keys(benchmarksSeed).length,
+    leaderboardSignature(),
     sourcesSeed.sources.length,
   ].join('-');
 }
@@ -179,10 +213,19 @@ async function backfillFromSeed(existing: Map<string, DatasetRow>): Promise<void
   );
   const retainedModels = dbModels.filter((model) => !removedSlugs.has(model.slug));
   const dbModelSlugs = new Set(retainedModels.map((model) => model.slug));
-  const mergedModels = [
+  const mergedModels: Model[] = [
     ...retainedModels,
     ...modelsSeed.filter((model) => !dbModelSlugs.has(model.slug)),
-  ];
+  ].map((model) => {
+    const copy = { ...model };
+    const summary = cleanSummary(copy.summary);
+    if (summary !== copy.summary) {
+      copy.summary = summary;
+    }
+    return copy;
+  });
+  const modelBySlug = new Map(mergedModels.map((model) => [model.slug, model]));
+  const seedEventById = new Map(timelineSeed.map((event) => [event.id, event]));
 
   const dbEvents: TimelineEvent[] = Array.isArray(existing.get('timeline')?.payload)
     ? (existing.get('timeline')!.payload as TimelineEvent[])
@@ -191,10 +234,45 @@ async function backfillFromSeed(existing: Map<string, DatasetRow>): Promise<void
     (event) => !(event.modelSlug && removedSlugs.has(event.modelSlug)),
   );
   const dbEventIds = new Set(retainedEvents.map((event) => event.id));
-  const mergedTimeline = [
+  const mergedTimeline: TimelineEvent[] = [
     ...retainedEvents,
     ...timelineSeed.filter((event) => !dbEventIds.has(event.id)),
-  ];
+  ].map((event) => {
+    const copy = { ...event };
+    const seedEvent = seedEventById.get(copy.id);
+    // 历史库内时间线标题为英文：按同一套中文标题规则迁移，并保留官方原题用于溯源与去重
+    if (!hasCjk(copy.name)) {
+      const original = copy.originalTitle || copy.name;
+      const model = copy.modelSlug ? modelBySlug.get(copy.modelSlug) : undefined;
+      const sourceName = model?.sourceName ?? '';
+      const origin = seedEvent && hasCjk(seedEvent.name)
+        ? ''
+        : sourceName.includes('GitHub')
+          ? 'github-repo'
+          : sourceName.includes('Hugging Face')
+            ? 'huggingface'
+            : '';
+      const generated = seedEvent && hasCjk(seedEvent.name)
+        ? seedEvent.name
+        : buildChineseTitle({
+            vendor: copy.vendor,
+            originalTitle: original,
+            modelName: model?.name ?? null,
+            releaseType: copy.type ?? model?.releaseType ?? null,
+            openWeights: Boolean(model?.openWeights) || copy.type === '开放权重',
+            origin,
+          });
+      copy.originalTitle = original;
+      copy.name = generated;
+    } else if (!copy.originalTitle && seedEvent?.originalTitle) {
+      copy.originalTitle = seedEvent.originalTitle;
+    }
+    const summary = cleanSummary(copy.summary);
+    if (summary !== copy.summary) {
+      copy.summary = summary;
+    }
+    return copy;
+  });
 
   const dbVendors: Vendor[] = Array.isArray(existing.get('vendors')?.payload)
     ? (existing.get('vendors')!.payload as Vendor[])
@@ -205,11 +283,70 @@ async function backfillFromSeed(existing: Map<string, DatasetRow>): Promise<void
     ...vendorsSeed.filter((vendor) => !dbVendorSlugs.has(vendor.slug)),
   ];
 
+  const dbRankings = existing.get('rankings')?.payload as LeaderboardFile | undefined;
+  const dbBenchmarks = existing.get('benchmarks')?.payload as
+    | Record<string, LeaderboardEntry[]>
+    | undefined;
+  const mergedLeaderboard = mergeLeaderboardFromSeed(dbRankings, dbBenchmarks);
+
   await saveDatasets({
     models: mergedModels,
     timeline: mergedTimeline,
     vendors: mergedVendors,
+    rankings: mergedLeaderboard.rankings,
+    benchmarks: mergedLeaderboard.benchmarks,
   });
+}
+
+/**
+ * 排行榜回填：库内采集器刷新过的分类（snapshotDate 更新）优先，其余分类采用新种子，
+ * 避免部署旧种子把线上更新的榜单数据覆盖回去。
+ */
+function mergeLeaderboardFromSeed(
+  dbRankings: LeaderboardFile | undefined,
+  dbBenchmarks: Record<string, LeaderboardEntry[]> | undefined,
+): { rankings: LeaderboardFile; benchmarks: Record<string, LeaderboardEntry[]> } {
+  const dbCategories = new Map((dbRankings?.categories ?? []).map((category) => [category.id, category]));
+  const seedCategories = new Map(rankingsSeed.categories.map((category) => [category.id, category]));
+  const orderedIds = [
+    ...rankingsSeed.categories.map((category) => category.id),
+    ...(dbRankings?.categories ?? [])
+      .map((category) => category.id)
+      .filter((id) => !seedCategories.has(id)),
+  ];
+  const categories: LeaderboardFile['categories'] = [];
+  const benchmarks: Record<string, LeaderboardEntry[]> = {};
+  for (const id of orderedIds) {
+    const seedCategory = seedCategories.get(id);
+    const dbCategory = dbCategories.get(id);
+    if (!seedCategory && dbCategory) {
+      categories.push(dbCategory);
+      benchmarks[id] = dbBenchmarks?.[id] ?? [];
+      continue;
+    }
+    if (!seedCategory) {
+      continue;
+    }
+    if (!dbCategory) {
+      categories.push({ ...seedCategory });
+      benchmarks[id] = benchmarksSeed[id] ?? [];
+      continue;
+    }
+    const useSeed = seedCategory.snapshotDate >= dbCategory.snapshotDate;
+    categories.push(useSeed ? { ...seedCategory } : dbCategory);
+    benchmarks[id] = useSeed ? (benchmarksSeed[id] ?? []) : (dbBenchmarks?.[id] ?? []);
+  }
+  const updatedAt = (dbRankings?.updatedAt ?? '') > rankingsSeed.updatedAt
+    ? dbRankings?.updatedAt ?? rankingsSeed.updatedAt
+    : rankingsSeed.updatedAt;
+  return {
+    rankings: {
+      updatedAt,
+      note: rankingsSeed.note,
+      categories,
+    },
+    benchmarks,
+  };
 }
 
 /** 首次读取时把构建期快照写入空库；种子更新后部署会自动合并回填一次，保证应用上线即有最新数据。 */
@@ -338,6 +475,18 @@ export interface StoredReport {
   sources: Array<Record<string, unknown>>;
   notes: string[];
   staleSources: Array<Record<string, unknown>>;
+  problemSources?: Array<Record<string, unknown>>;
+  leaderboard?: {
+    changed: boolean;
+    updatedAt: string;
+    categories: Array<{
+      id: string;
+      status: string;
+      snapshotDate: string;
+      entries: number;
+      message?: string;
+    }>;
+  };
   pendingCount: number;
 }
 

@@ -13,6 +13,20 @@ export interface Source {
   repos: string[];
   org: string | null;
   notes: string;
+  tier: string;
+  allowUrlPrefixes: string[];
+  denyUrlPrefixes: string[];
+  allowCategories: string[];
+  denyCategories: string[];
+  ingestNoiseFilter: {
+    dropMarkersTitleOnly?: string[];
+    dropMarkers?: string[];
+    keepIfMatches?: string[];
+  };
+  publishedAfter: string | null;
+  backfillLimit: number | null;
+  backfillMonths: number | null;
+  configErrors: string[];
 }
 
 export interface DiscoveredItem {
@@ -23,6 +37,13 @@ export interface DiscoveredItem {
   publishedAt: string | null;
   summary: string | null;
   origin: string;
+  categories?: string[];
+}
+
+export interface DiscoveryOutcome {
+  items: DiscoveredItem[];
+  raw: number;
+  filtered: Record<string, number>;
 }
 
 export interface PageInfo {
@@ -38,6 +59,10 @@ export interface Candidate {
   sourceId: string;
   url: string;
   officialTitle: string;
+  /** 面向读者展示的中文标题（自洽标题：主体 + 动作，保留模型名/版本号原文） */
+  displayTitle: string;
+  /** 发现来源形态：rss / github-repo / huggingface / news / changelog 等 */
+  origin: string;
   sourceName: string;
   modelName: string | null;
   series: string | null;

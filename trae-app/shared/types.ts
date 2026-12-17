@@ -42,7 +42,10 @@ export interface Model {
 
 export interface TimelineEvent {
   id: string;
+  /** 面向读者展示的中文标题（保留模型名/版本号原文） */
   name: string;
+  /** 官方原始标题（英文来源保留，用于溯源与去重） */
+  originalTitle?: string;
   vendor: string;
   date: string;
   summary: string;
@@ -99,6 +102,18 @@ export interface SourceConfig {
   repos?: string[];
   org?: string;
   notes?: string;
+  tier?: string;
+  allowUrlPrefixes?: string[];
+  denyUrlPrefixes?: string[];
+  allowCategories?: string[];
+  denyCategories?: string[];
+  ingestNoiseFilter?: {
+    dropMarkersTitleOnly?: string[];
+    dropMarkers?: string[];
+    keepIfMatches?: string[];
+  };
+  publishedAfter?: string;
+  backfill?: { limit?: number; months?: number };
 }
 
 export interface SourcesFile {

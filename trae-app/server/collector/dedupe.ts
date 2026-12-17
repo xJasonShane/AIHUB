@@ -66,6 +66,8 @@ export class Deduplicator {
 
   private eventByKey = new Map<string, EventRecord>();
 
+  private eventByModelDate = new Map<string, EventRecord>();
+
   private slugs = new Set<string>();
 
   private eventIds = new Set<string>();
@@ -108,6 +110,7 @@ export class Deduplicator {
   private rebuildEventIndex(): void {
     this.eventByUrl.clear();
     this.eventByKey.clear();
+    this.eventByModelDate.clear();
     this.timeline.forEach((event) => this.indexEvent(event));
   }
 
@@ -119,10 +122,19 @@ export class Deduplicator {
       bucket.push(event);
       this.eventByUrl.set(key, bucket);
     }
+    const titleForDedupe = typeof event.originalTitle === 'string' && event.originalTitle.trim()
+      ? event.originalTitle
+      : event.name;
     this.eventByKey.set(
-      `${event.vendor}::${normalizeName(event.name)}::${event.date ?? ''}`,
+      `${event.vendor}::${normalizeName(titleForDedupe)}::${event.date ?? ''}`,
       event,
     );
+    if (event.modelSlug) {
+      this.eventByModelDate.set(
+        `${event.vendor}::${event.modelSlug}::${event.date ?? ''}`,
+        event,
+      );
+    }
   }
 
   private uniqueSlug(name: string): string {
@@ -293,15 +305,26 @@ export class Deduplicator {
     if (this.eventByKey.has(key)) {
       return null;
     }
+    // 同一厂商、同一模型、同一天只保留一条时间线事件，避免中英文来源各记一次
+    if (
+      modelSlug
+      && this.eventByModelDate.has(`${candidate.vendor}::${modelSlug}::${candidate.releaseDate ?? ''}`)
+    ) {
+      return null;
+    }
+    const displayTitle = candidate.displayTitle || candidate.officialTitle;
     const event: EventRecord = {
       id: this.uniqueEventId(candidate.officialTitle, candidate.vendor),
-      name: candidate.officialTitle,
+      name: displayTitle,
       vendor: candidate.vendor,
       date: candidate.releaseDate ?? '',
       summary: candidate.summary,
       sourceName: candidate.sourceName,
       sourceUrl: candidate.url,
     };
+    if (displayTitle !== candidate.officialTitle && candidate.officialTitle) {
+      event.originalTitle = candidate.officialTitle;
+    }
     if (candidate.releaseType) {
       event.type = candidate.releaseType as EventRecord['type'];
     }
@@ -321,6 +344,10 @@ export class Deduplicator {
 
   hasEventForUrl(vendor: string, url: string): boolean {
     return (this.eventByUrl.get(`${vendor}::${normalizeUrl(url)}`) ?? []).length > 0;
+  }
+
+  hasEventForModel(modelSlug: string): boolean {
+    return this.timeline.some((event) => event.modelSlug === modelSlug);
   }
 
   findModelSlug(vendor: string, name: string): string | null {

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import gzip
+import http.client
 import json
 import time
 import urllib.error
@@ -106,7 +107,19 @@ class HttpClient:
         request = urllib.request.Request(url, headers=headers)
         try:
             with urllib.request.urlopen(request, timeout=self.settings.timeout) as resp:
-                raw = resp.read(self.settings.max_response_bytes)
+                chunks = bytearray()
+                while len(chunks) < self.settings.max_response_bytes:
+                    try:
+                        chunk = resp.read(min(65536, self.settings.max_response_bytes - len(chunks)))
+                    except http.client.IncompleteRead as exc:
+                        # 分块传输在连接提前关闭时保留已读取的内容
+                        if exc.partial:
+                            chunks.extend(exc.partial)
+                        break
+                    if not chunk:
+                        break
+                    chunks.extend(chunk)
+                raw = bytes(chunks)
                 headers = {k.lower(): v for k, v in resp.headers.items()}
                 status = resp.status
                 final_url = resp.geturl()

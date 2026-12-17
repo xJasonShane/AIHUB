@@ -94,7 +94,7 @@ const RELEASE_TYPE_KEYS: Record<ReleaseType, EventType> = {
 
 export function getEventType(event: TimelineEvent): EventType {
   if (event.type) return RELEASE_TYPE_KEYS[event.type] ?? 'release';
-  const text = `${event.name} ${event.summary}`;
+  const text = `${event.name} ${event.originalTitle ?? ''} ${event.summary}`;
   if (/预览|实验版|实验/.test(text)) return 'preview';
   if (/升级|更新|正式版|正式可用|GA/.test(text)) return 'update';
   return 'release';

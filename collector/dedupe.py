@@ -56,6 +56,7 @@ class Deduplicator:
         self._model_by_base: dict[tuple[str, str], list[dict]] = {}
         self._event_by_url: dict[tuple[str, str], list[dict]] = {}
         self._event_by_key: dict[tuple[str, str, str], dict] = {}
+        self._event_by_model_date: dict[tuple[str, str, str], dict] = {}
         self._slugs: set[str] = {model["slug"] for model in models}
         self._event_ids: set[str] = {event["id"] for event in timeline}
         self._rebuild_model_index()
@@ -81,6 +82,7 @@ class Deduplicator:
     def _rebuild_event_index(self) -> None:
         self._event_by_url.clear()
         self._event_by_key.clear()
+        self._event_by_model_date.clear()
         for event in self.timeline:
             self._index_event(event)
 
@@ -88,9 +90,14 @@ class Deduplicator:
         url_key = normalize_url(event.get("sourceUrl", ""))
         if url_key:
             self._event_by_url.setdefault((event["vendor"], url_key), []).append(event)
+        title_for_dedupe = event.get("originalTitle") or event["name"]
         self._event_by_key[
-            (event["vendor"], normalize_name(event["name"]), event.get("date", ""))
+            (event["vendor"], normalize_name(title_for_dedupe), event.get("date", ""))
         ] = event
+        if event.get("modelSlug"):
+            self._event_by_model_date[
+                (event["vendor"], event["modelSlug"], event.get("date", ""))
+            ] = event
 
     # ---------- 唯一标识 ----------
     def _unique_slug(self, name: str) -> str:
@@ -234,13 +241,23 @@ class Deduplicator:
         )
         if key in self._event_by_key:
             return None
+        # 同一厂商、同一模型、同一天只保留一条时间线事件，避免中英文来源各记一次
+        if model_slug and (
+            candidate.vendor,
+            model_slug,
+            candidate.release_date or "",
+        ) in self._event_by_model_date:
+            return None
 
+        display_title = candidate.display_title or candidate.official_title
         event: dict = {
             "id": self._unique_event_id(candidate.official_title, candidate.vendor),
-            "name": candidate.official_title,
+            "name": display_title,
             "vendor": candidate.vendor,
             "date": candidate.release_date,
         }
+        if display_title != candidate.official_title and candidate.official_title:
+            event["originalTitle"] = candidate.official_title
         if candidate.release_type:
             event["type"] = candidate.release_type
         event["summary"] = candidate.summary
@@ -255,6 +272,9 @@ class Deduplicator:
 
     def has_event_for_url(self, vendor: str, url: str) -> bool:
         return bool(self._event_by_url.get((vendor, normalize_url(url))))
+
+    def has_event_for_model(self, model_slug: str) -> bool:
+        return any(event.get("modelSlug") == model_slug for event in self.timeline)
 
     def find_model_slug(self, vendor: str, name: str) -> str | None:
         model = self._model_by_key.get((vendor, normalize_name(name)))

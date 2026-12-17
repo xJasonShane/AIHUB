@@ -206,7 +206,7 @@ def execute_run(
             Path(summary_path).write_text(report.to_markdown(), encoding="utf-8")
 
         deploy_status = "not-run"
-        if not dry_run and report.totals()["changes"] > 0:
+        if not dry_run and (report.totals()["changes"] > 0 or report.leaderboard_changed):
             deploy_status = run_deploy_hook(settings, log=log)
         return RunOutcome(report=report, deploy_status=deploy_status)
     finally:

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-17",
   "defaults": {
     "intervalHours": 6
   },
@@ -13,7 +13,10 @@
       "intervalHours": 6,
       "enabled": true,
       "allowedHosts": ["openai.com", "developers.openai.com", "platform.openai.com"],
-      "notes": "官方新闻 RSS，包含模型发布公告"
+      "notes": "官方新闻 RSS，包含模型发布公告",
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["careers", "hiring", "webinar", "podcast", "partnership", "partner", "acquisition", "acquires", "appoints"]
+      }
     },
     {
       "id": "openai-github",
@@ -25,7 +28,11 @@
       "enabled": true,
       "org": "openai",
       "allowedHosts": ["github.com", "openai.com"],
-      "notes": "官方组织的公开仓库与 Releases"
+      "notes": "官方组织的公开仓库与 Releases",
+      "backfill": { "limit": 40, "months": 36 },
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["cookbook", "example", "demos", "demo", "template", "awesome", "cheatsheet", "docs", "documentation", "website", "boilerplate", "starter", "playground", "tutorial", "guide", "benchmark", "evals", "datasets", "papers", "skills", "prompts"]
+      }
     },
     {
       "id": "anthropic-release-notes",
@@ -36,7 +43,10 @@
       "intervalHours": 6,
       "enabled": true,
       "allowedHosts": ["anthropic.com", "docs.anthropic.com", "platform.claude.com"],
-      "notes": "官方文档更新日志，模型上线通常在此公布"
+      "notes": "官方文档更新日志，模型上线通常在此公布",
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["deprecat", "retirement", "sunset", "documentation", "bug fix", "bugfix", "incident", "outage", "maintenance", "pricing", "billing", "security advisory"]
+      }
     },
     {
       "id": "anthropic-news",
@@ -47,7 +57,10 @@
       "intervalHours": 6,
       "enabled": true,
       "allowedHosts": ["anthropic.com", "www.anthropic.com", "platform.claude.com"],
-      "notes": "官方新闻列表页"
+      "notes": "官方新闻列表页",
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["careers", "hiring", "webinar", "podcast", "partnership", "partner", "acquisition", "acquires", "appoints"]
+      }
     },
     {
       "id": "google-ai-blog-rss",
@@ -58,7 +71,10 @@
       "intervalHours": 6,
       "enabled": true,
       "allowedHosts": ["blog.google", "deepmind.google", "ai.google.dev", "developers.googleblog.com"],
-      "notes": "官方 AI 博客 RSS"
+      "notes": "官方 AI 博客 RSS",
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["careers", "hiring", "webinar", "podcast", "partnership", "partner"]
+      }
     },
     {
       "id": "google-gemini-blog-rss",
@@ -69,7 +85,10 @@
       "intervalHours": 6,
       "enabled": true,
       "allowedHosts": ["blog.google", "deepmind.google", "ai.google.dev"],
-      "notes": "Gemini 模型与产品发布公告 RSS（ai.google.dev 在采集环境不可达，改用官方博客）"
+      "notes": "Gemini 模型与产品发布公告 RSS（ai.google.dev 在采集环境不可达，改用官方博客）",
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["careers", "hiring", "webinar", "podcast"]
+      }
     },
     {
       "id": "deepseek-updates",
@@ -80,7 +99,10 @@
       "intervalHours": 6,
       "enabled": true,
       "allowedHosts": ["api-docs.deepseek.com", "deepseek.com", "www.deepseek.com", "github.com", "huggingface.co"],
-      "notes": "官方 API 文档更新日志"
+      "notes": "DeepSeek 官方 API 更新日志（官方更新页只有英文版；展示标题由中文标题规则生成）",
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["deprecat", "retirement", "sunset", "documentation", "bug fix", "bugfix", "incident", "outage", "maintenance", "pricing", "billing", "security advisory"]
+      }
     },
     {
       "id": "deepseek-github",
@@ -92,18 +114,26 @@
       "enabled": true,
       "org": "deepseek-ai",
       "allowedHosts": ["github.com", "api.github.com", "deepseek.com", "huggingface.co"],
-      "notes": "官方组织的开放权重仓库与 Releases，补充更新日志未覆盖的发布"
+      "notes": "官方组织的开放权重仓库与 Releases，补充更新日志未覆盖的发布",
+      "backfill": { "limit": 40, "months": 36 },
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["cookbook", "example", "demos", "demo", "template", "awesome", "cheatsheet", "docs", "documentation", "website", "boilerplate", "starter", "playground", "tutorial", "guide", "benchmark", "evals", "datasets", "papers", "skills", "prompts"]
+      }
     },
     {
       "id": "qwen-blog",
       "vendor": "alibaba",
       "name": "Qwen 官方博客",
-      "url": "https://qwen.ai/blog",
-      "type": "news",
+      "url": "https://qwen.ai/research/rss?language=zh-CN",
+      "type": "rss",
       "intervalHours": 6,
       "enabled": true,
       "allowedHosts": ["qwen.ai", "www.alibabagroup.com", "github.com", "huggingface.co"],
-      "notes": "千问系列官方博客"
+      "notes": "千问系列官方中文 RSS（language=zh-CN 返回官方中文标题与摘要）",
+      "backfill": { "limit": 30, "months": 24 },
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["招聘", "活动", "课程", "大赛", "合作", "伙伴", "实习"]
+      }
     },
     {
       "id": "qwen-github",
@@ -115,7 +145,11 @@
       "enabled": true,
       "org": "QwenLM",
       "allowedHosts": ["github.com", "qwen.ai", "huggingface.co"],
-      "notes": "开放权重模型仓库与 Releases"
+      "notes": "开放权重模型仓库与 Releases",
+      "backfill": { "limit": 40, "months": 36 },
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["cookbook", "example", "demos", "demo", "template", "awesome", "cheatsheet", "docs", "documentation", "website", "boilerplate", "starter", "playground", "tutorial", "guide", "benchmark", "evals", "datasets", "papers", "skills", "prompts", "qwen3-vl", "qwen3.8"]
+      }
     },
     {
       "id": "meta-news-rss",
@@ -126,7 +160,10 @@
       "intervalHours": 6,
       "enabled": true,
       "allowedHosts": ["about.fb.com", "ai.meta.com", "github.com", "huggingface.co"],
-      "notes": "Meta 官方新闻 RSS（ai.meta.com 在采集环境不可达，改用官方新闻中心）"
+      "notes": "Meta 官方新闻 RSS（ai.meta.com 在采集环境不可达，改用官方新闻中心）",
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["careers", "hiring", "webinar", "podcast", "partnership", "partner"]
+      }
     },
     {
       "id": "xai-github",
@@ -138,7 +175,11 @@
       "enabled": true,
       "org": "xai-org",
       "allowedHosts": ["github.com", "api.github.com", "x.ai"],
-      "notes": "官方组织仓库与 Releases（x.ai / docs.x.ai 在采集环境不可达）"
+      "notes": "官方组织仓库与 Releases（x.ai / docs.x.ai 在采集环境不可达）",
+      "backfill": { "limit": 40, "months": 36 },
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["cookbook", "example", "demos", "demo", "template", "awesome", "cheatsheet", "docs", "documentation", "website", "boilerplate", "starter", "playground", "tutorial", "guide", "benchmark", "evals", "datasets", "papers", "skills", "prompts"]
+      }
     },
     {
       "id": "moonshot-docs",
@@ -148,8 +189,11 @@
       "type": "changelog",
       "intervalHours": 6,
       "enabled": true,
-      "allowedHosts": ["platform.moonshot.cn", "www.moonshot.cn", "github.com", "huggingface.co"],
-      "notes": "开放平台文档与模型上线说明"
+      "allowedHosts": ["platform.moonshot.cn", "www.moonshot.cn", "platform.kimi.com", "www.kimi.com", "kimi.com", "github.com", "huggingface.co"],
+      "notes": "Kimi 开放平台中文文档（platform.moonshot.cn 跳转 platform.kimi.com）",
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["deprecat", "retirement", "sunset", "documentation", "bug fix", "bugfix", "incident", "outage", "maintenance", "pricing", "billing", "security advisory"]
+      }
     },
     {
       "id": "moonshot-github",
@@ -161,18 +205,25 @@
       "enabled": true,
       "org": "MoonshotAI",
       "allowedHosts": ["github.com", "huggingface.co", "moonshot.cn"],
-      "notes": "官方组织仓库与 Releases"
+      "notes": "官方组织仓库与 Releases",
+      "backfill": { "limit": 40, "months": 36 },
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["cookbook", "example", "demos", "demo", "template", "awesome", "cheatsheet", "docs", "documentation", "website", "boilerplate", "starter", "playground", "tutorial", "guide", "benchmark", "evals", "datasets", "papers", "skills", "prompts"]
+      }
     },
     {
       "id": "minimax-news",
       "vendor": "minimax",
       "name": "MiniMax 官方新闻",
-      "url": "https://www.minimax.io/news",
+      "url": "https://www.minimaxi.com/news",
       "type": "news",
       "intervalHours": 6,
       "enabled": true,
-      "allowedHosts": ["minimax.io", "www.minimax.io", "github.com", "huggingface.co"],
-      "notes": "MiniMax 官方新闻列表"
+      "allowedHosts": ["www.minimax.cn", "minimax.cn", "www.minimaxi.com", "minimaxi.com", "minimax.io", "www.minimax.io", "github.com", "huggingface.co"],
+      "notes": "MiniMax 中国区官方新闻列表（minimaxi.com 跳转 minimax.cn，中文标题）",
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["career", "hiring", "webinar", "podcast", "partnership", "partner", "招聘", "活动"]
+      }
     },
     {
       "id": "mistral-github",
@@ -184,18 +235,26 @@
       "enabled": true,
       "org": "mistralai",
       "allowedHosts": ["github.com", "api.github.com", "mistral.ai"],
-      "notes": "开放权重仓库与 Releases（mistral.ai 在采集环境不可达）"
+      "notes": "开放权重仓库与 Releases（mistral.ai 在采集环境不可达）",
+      "backfill": { "limit": 40, "months": 36 },
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["cookbook", "example", "demos", "demo", "template", "awesome", "cheatsheet", "docs", "documentation", "website", "boilerplate", "starter", "playground", "tutorial", "guide", "benchmark", "evals", "datasets", "papers", "skills", "prompts"]
+      }
     },
     {
       "id": "zai-docs",
       "vendor": "zai",
-      "name": "Z.ai 官方开发者文档",
-      "url": "https://docs.z.ai/guides/llm/glm-5",
-      "type": "api",
+      "name": "智谱 BigModel 开放平台文档",
+      "url": "https://docs.bigmodel.cn/cn/guide/start/model-overview",
+      "type": "news",
       "intervalHours": 12,
-      "enabled": true,
-      "allowedHosts": ["docs.z.ai", "z.ai", "github.com", "huggingface.co"],
-      "notes": "GLM 系列官方文档"
+      "enabled": false,
+      "allowedHosts": ["docs.bigmodel.cn", "bigmodel.cn", "open.bigmodel.cn", "docs.z.ai", "z.ai", "github.com", "huggingface.co"],
+      "pathPatterns": ["/cn/guide/models/"],
+      "notes": "智谱 BigModel 中文模型文档页没有发布日期，无法作为发布时间线信源，已暂停；GLM 发布由官方 GitHub 源采集并把标题转换为中文",
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["deprecat", "retirement", "sunset", "documentation", "bug fix", "bugfix", "incident", "outage", "maintenance", "pricing", "billing", "security advisory"]
+      }
     },
     {
       "id": "aws-ml-rss",
@@ -206,7 +265,12 @@
       "intervalHours": 6,
       "enabled": true,
       "allowedHosts": ["aws.amazon.com", "docs.aws.amazon.com", "amazon.com"],
-      "notes": "AWS 官方机器学习博客 RSS"
+      "notes": "AWS 官方机器学习博客 RSS",
+      "ingestNoiseFilter": {
+        "dropMarkers": ["how to", "tutorial", "build a", "building a", "customer story", "customer spotlight", "case study", "best practices", "webinar", "workshop", "step-by-step", "guide to", "podcast", "office hours", "partner network", "startup", "training and certification"],
+        "dropMarkersTitleOnly": ["deploy", "deploying", "optimize", "optimizing"]
+      },
+      "backfill": { "limit": 8, "months": 6 }
     },
     {
       "id": "aws-blog-rss",
@@ -217,7 +281,11 @@
       "intervalHours": 12,
       "enabled": true,
       "allowedHosts": ["aws.amazon.com", "docs.aws.amazon.com", "amazon.com"],
-      "notes": "AWS 官方博客 RSS"
+      "notes": "AWS 官方博客 RSS",
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["how to", "case study", "customer", "partner", "webinar", "podcast", "training", "certification", "free tier", "pricing", "marketplace", "startup"]
+      },
+      "backfill": { "limit": 8, "months": 6 }
     },
     {
       "id": "ernie-site",
@@ -228,7 +296,10 @@
       "intervalHours": 12,
       "enabled": true,
       "allowedHosts": ["ernie.baidu.com", "cloud.baidu.com", "baidu.com", "github.com", "huggingface.co"],
-      "notes": "文心大模型官方站点"
+      "notes": "文心大模型官方站点",
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["招聘", "活动", "课程", "大赛", "合作", "伙伴"]
+      }
     },
     {
       "id": "hunyuan-site",
@@ -239,7 +310,10 @@
       "intervalHours": 12,
       "enabled": true,
       "allowedHosts": ["hunyuan.tencent.com", "cloud.tencent.com", "github.com", "huggingface.co"],
-      "notes": "混元大模型官方站点"
+      "notes": "混元大模型官方站点",
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["招聘", "活动", "课程", "大赛", "合作", "伙伴"]
+      }
     },
     {
       "id": "tencent-hunyuan-github",
@@ -251,7 +325,11 @@
       "enabled": true,
       "org": "Tencent-Hunyuan",
       "allowedHosts": ["github.com", "huggingface.co", "hunyuan.tencent.com"],
-      "notes": "混元开放权重仓库与 Releases"
+      "notes": "混元开放权重仓库与 Releases",
+      "backfill": { "limit": 40, "months": 36 },
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["cookbook", "example", "demos", "demo", "template", "awesome", "cheatsheet", "docs", "documentation", "website", "boilerplate", "starter", "playground", "tutorial", "guide", "benchmark", "evals", "datasets", "papers", "skills", "prompts"]
+      }
     },
     {
       "id": "xiaomi-mimo-github",
@@ -263,18 +341,26 @@
       "enabled": true,
       "org": "XiaomiMiMo",
       "allowedHosts": ["github.com", "huggingface.co"],
-      "notes": "MiMo 系列官方仓库与 Releases"
+      "notes": "MiMo 系列官方仓库与 Releases",
+      "backfill": { "limit": 40, "months": 36 },
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["cookbook", "example", "demos", "demo", "template", "awesome", "cheatsheet", "docs", "documentation", "website", "boilerplate", "starter", "playground", "tutorial", "guide", "benchmark", "evals", "datasets", "papers", "skills", "prompts"]
+      }
     },
     {
       "id": "stepfun-docs",
       "vendor": "stepfun",
       "name": "阶跃星辰开放平台文档",
-      "url": "https://platform.stepfun.com/docs",
-      "type": "api",
+      "url": "https://platform.stepfun.com/docs/zh/guides/models/list",
+      "type": "news",
       "intervalHours": 12,
-      "enabled": true,
+      "enabled": false,
       "allowedHosts": ["platform.stepfun.com", "www.stepfun.com", "github.com", "huggingface.co"],
-      "notes": "官方平台文档与模型列表"
+      "pathPatterns": ["/docs/zh/guides/models/"],
+      "notes": "阶跃星辰中文模型文档页只有最近更新日期、没有发布时间，无法作为发布时间线信源，已暂停；Step 系列发布由官方 GitHub 源采集并把标题转换为中文",
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["deprecat", "retirement", "sunset", "documentation", "bug fix", "bugfix", "incident", "outage", "maintenance", "pricing", "billing", "security advisory"]
+      }
     },
     {
       "id": "thinking-machines-site",
@@ -285,7 +371,10 @@
       "intervalHours": 12,
       "enabled": true,
       "allowedHosts": ["thinkingmachines.ai"],
-      "notes": "官方站点公告"
+      "notes": "官方站点公告",
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["careers", "jobs", "hiring", "webinar", "podcast", "newsletter", "partnership"]
+      }
     },
     {
       "id": "ms-official-blog-rss",
@@ -303,7 +392,11 @@
         "news.microsoft.com",
         "learn.microsoft.com"
       ],
-      "notes": "Build / Ignite 等大会的模型发布公告"
+      "notes": "Build / Ignite 等大会的模型发布公告",
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["copilot", "microsoft 365", "teams", "sharepoint", "azure", "windows", "surface", "xbox", "dynamics", "viva", "defender", "entra", "bing", "edge", "onedrive", "outlook", "webinar", "podcast"]
+      },
+      "backfill": { "limit": 8, "months": 6 }
     },
     {
       "id": "ms-ai-news",
@@ -320,7 +413,10 @@
         "www.microsoft.com",
         "news.microsoft.com"
       ],
-      "notes": "MAI 自研模型发布公告"
+      "notes": "MAI 自研模型发布公告",
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["webinar", "career", "hiring", "partnership", "partner", "podcast"]
+      }
     },
     {
       "id": "ms-research-rss",
@@ -331,7 +427,11 @@
       "intervalHours": 12,
       "enabled": true,
       "allowedHosts": ["www.microsoft.com", "microsoft.com", "microsoft.ai"],
-      "notes": "Phi 等研究模型发布"
+      "notes": "Phi 等研究模型发布",
+      "ingestNoiseFilter": {
+        "dropMarkers": ["podcast", "webinar", "conference", "workshop", "tutorial", "how to", "best practices", "internship", "career", "summit", "forum", "colloquium"]
+      },
+      "backfill": { "limit": 8, "months": 6 }
     },
     {
       "id": "nvidia-devblog-feed",
@@ -350,7 +450,12 @@
         "huggingface.co",
         "github.com"
       ],
-      "notes": "Nemotron 等模型的技术发布文章"
+      "notes": "Nemotron 等模型的技术发布文章",
+      "ingestNoiseFilter": {
+        "dropMarkers": ["how to", "how i", "how we", "tutorial", "step-by-step", "guide", "webinar", "office hours", "dli", "training", "certification", "customer story", "case study", "podcast", "optimize", "optimizing", "accelerate", "acceleration", "benchmark", "tuning guide"],
+        "keepIfMatches": ["nemotron", "cosmos", "gr00t"]
+      },
+      "backfill": { "limit": 8, "months": 6 }
     },
     {
       "id": "nvidia-blog-rss",
@@ -368,7 +473,12 @@
         "huggingface.co",
         "github.com"
       ],
-      "notes": "NVIDIA 官方博客 RSS"
+      "notes": "NVIDIA 官方博客 RSS",
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["rtx", "geforce", "omniverse", "isaac", "metropolis", "drive", "clara", "jetson", "dgx", "ai factory", "supercomputer", "data center", "gtc", "computex", "webinar", "partner", "customer", "case study", "podcast", "training", "certification"],
+        "keepIfMatches": ["nemotron", "cosmos", "gr00t"]
+      },
+      "backfill": { "limit": 8, "months": 6 }
     },
     {
       "id": "cohere-changelog",
@@ -379,7 +489,10 @@
       "intervalHours": 6,
       "enabled": true,
       "allowedHosts": ["docs.cohere.com", "cohere.com", "huggingface.co", "github.com"],
-      "notes": "每条发布记录带独立 URL 与日期"
+      "notes": "每条发布记录带独立 URL 与日期",
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["deprecat", "retirement", "sunset", "documentation", "bug fix", "bugfix", "incident", "outage", "maintenance", "pricing", "billing", "security advisory"]
+      }
     },
     {
       "id": "seed-blog",
@@ -397,7 +510,10 @@
         "github.com",
         "huggingface.co"
       ],
-      "notes": "Seed / 豆包模型发布博客"
+      "notes": "Seed / 豆包模型发布博客",
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["招聘", "活动", "课程", "大赛", "合作", "伙伴", "分享会", "论文解读"]
+      }
     },
     {
       "id": "ark-release-announcement",
@@ -409,7 +525,10 @@
       "enabled": true,
       "allowedHosts": ["docs.volcengine.com", "ark.volcengine.com", "seed.bytedance.com"],
       "pathPatterns": ["/docs/ark/model-release-announcement", "/docs/ark/product-update-announcement"],
-      "notes": "火山方舟按月发布的新模型公告"
+      "notes": "火山方舟按月发布的新模型公告",
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["deprecat", "retirement", "sunset", "documentation", "bug fix", "bugfix", "incident", "outage", "maintenance", "pricing", "billing", "security advisory"]
+      }
     },
     {
       "id": "bytedance-seed-github",
@@ -421,7 +540,11 @@
       "enabled": true,
       "org": "ByteDance-Seed",
       "allowedHosts": ["github.com", "huggingface.co", "seed.bytedance.com"],
-      "notes": "Seed 团队官方仓库"
+      "notes": "Seed 团队官方仓库",
+      "backfill": { "limit": 40, "months": 36 },
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["cookbook", "example", "demos", "demo", "template", "awesome", "cheatsheet", "docs", "documentation", "website", "boilerplate", "starter", "playground", "tutorial", "guide", "benchmark", "evals", "datasets", "papers", "skills", "prompts"]
+      }
     },
     {
       "id": "huawei-news",
@@ -438,7 +561,11 @@
         "support.huaweicloud.com",
         "www.huaweicloud.com"
       ],
-      "notes": "openPangu 开源公告"
+      "notes": "openPangu 开源公告",
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["华为云", "鸿蒙", "终端", "手机", "汽车", "数字能源", "运营商", "企业业务", "消费者业务", "招聘", "活动", "峰会", "签约", "合作", "公益", "年报", "财报", "培训", "认证"],
+        "keepIfMatches": ["盘古", "pangu"]
+      }
     },
     {
       "id": "huawei-pangu-updates",
@@ -454,7 +581,10 @@
         "www.huawei.com",
         "gitcode.com"
       ],
-      "notes": "盘古大模型版本动态"
+      "notes": "盘古大模型版本动态",
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["deprecat", "retirement", "sunset", "documentation", "bug fix", "bugfix", "incident", "outage", "maintenance", "pricing", "billing", "security advisory"]
+      }
     },
     {
       "id": "01ai-github",
@@ -466,7 +596,11 @@
       "enabled": true,
       "org": "01-ai",
       "allowedHosts": ["github.com", "huggingface.co", "lingyiwanwu.com", "www.lingyiwanwu.com"],
-      "notes": "Yi 系列开源仓库"
+      "notes": "Yi 系列开源仓库",
+      "backfill": { "limit": 40, "months": 36 },
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["cookbook", "example", "demos", "demo", "template", "awesome", "cheatsheet", "docs", "documentation", "website", "boilerplate", "starter", "playground", "tutorial", "guide", "benchmark", "evals", "datasets", "papers", "skills", "prompts"]
+      }
     },
     {
       "id": "baichuan-github",
@@ -478,7 +612,11 @@
       "enabled": true,
       "org": "baichuan-inc",
       "allowedHosts": ["github.com", "huggingface.co", "baichuan-ai.com", "www.baichuan-ai.com"],
-      "notes": "Baichuan 系列开源仓库"
+      "notes": "Baichuan 系列开源仓库",
+      "backfill": { "limit": 40, "months": 36 },
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["cookbook", "example", "demos", "demo", "template", "awesome", "cheatsheet", "docs", "documentation", "website", "boilerplate", "starter", "playground", "tutorial", "guide", "benchmark", "evals", "datasets", "papers", "skills", "prompts"]
+      }
     },
     {
       "id": "bfl-blog",
@@ -489,7 +627,10 @@
       "intervalHours": 6,
       "enabled": true,
       "allowedHosts": ["bfl.ai", "docs.bfl.ai", "api.bfl.ai", "github.com", "huggingface.co"],
-      "notes": "FLUX 系列发布博客"
+      "notes": "FLUX 系列发布博客",
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["career", "hiring", "webinar", "podcast", "pricing", "terms", "privacy", "security advisory"]
+      }
     },
     {
       "id": "bfl-sitemap",
@@ -500,7 +641,11 @@
       "intervalHours": 12,
       "enabled": true,
       "allowedHosts": ["bfl.ai", "docs.bfl.ai"],
-      "notes": "通过 lastmod 发现新页面"
+      "notes": "通过 lastmod 发现新页面",
+      "denyUrlPrefixes": ["https://bfl.ai/pricing", "https://bfl.ai/legal", "https://bfl.ai/privacy", "https://bfl.ai/terms", "https://bfl.ai/careers", "https://bfl.ai/cookie", "https://bfl.ai/company"],
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["career", "hiring", "webinar", "podcast", "pricing", "terms", "privacy", "security advisory", "deprecat"]
+      }
     },
     {
       "id": "bfl-release-notes",
@@ -511,7 +656,10 @@
       "intervalHours": 12,
       "enabled": true,
       "allowedHosts": ["docs.bfl.ai", "bfl.ai"],
-      "notes": "API 与模型发布记录"
+      "notes": "API 与模型发布记录",
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["deprecat", "retirement", "sunset", "documentation", "bug fix", "bugfix", "incident", "outage", "maintenance", "pricing", "billing", "security advisory"]
+      }
     },
     {
       "id": "stability-release-notes",
@@ -522,7 +670,10 @@
       "intervalHours": 12,
       "enabled": true,
       "allowedHosts": ["docs.stability.ai", "stability.ai", "github.com", "huggingface.co"],
-      "notes": "API 模型发布记录"
+      "notes": "API 模型发布记录",
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["deprecat", "retirement", "sunset", "documentation", "bug fix", "bugfix", "incident", "outage", "maintenance", "pricing", "billing", "security advisory"]
+      }
     },
     {
       "id": "runway-changelog",
@@ -533,7 +684,10 @@
       "intervalHours": 12,
       "enabled": true,
       "allowedHosts": ["runway.com", "runwayml.com", "docs.dev.runwayml.com", "github.com", "huggingface.co"],
-      "notes": "模型上线与功能更新"
+      "notes": "模型上线与功能更新",
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["deprecat", "retirement", "sunset", "documentation", "bug fix", "bugfix", "incident", "outage", "maintenance", "pricing", "billing", "security advisory"]
+      }
     },
     {
       "id": "runway-dev-models",
@@ -544,7 +698,58 @@
       "intervalHours": 12,
       "enabled": true,
       "allowedHosts": ["docs.dev.runwayml.com", "runway.com", "runwayml.com"],
-      "notes": "官方 API 模型目录与发布日期"
+      "notes": "官方 API 模型目录与发布日期",
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["deprecat", "retirement", "sunset", "pricing", "billing", "security advisory"]
+      }
+    },
+    {
+      "id": "stepfun-github",
+      "vendor": "stepfun",
+      "name": "阶跃星辰官方 GitHub",
+      "url": "https://github.com/stepfun-ai",
+      "type": "github",
+      "intervalHours": 12,
+      "enabled": true,
+      "org": "stepfun-ai",
+      "allowedHosts": ["github.com", "api.github.com", "stepfun.com", "platform.stepfun.com"],
+      "notes": "Step 系列官方开源模型仓库",
+      "backfill": { "limit": 40, "months": 36 },
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["cookbook", "example", "demos", "demo", "template", "awesome", "cheatsheet", "docs", "documentation", "website", "boilerplate", "starter", "playground", "tutorial", "guide", "benchmark", "evals", "datasets", "papers", "skills", "prompts"]
+      }
+    },
+    {
+      "id": "minimax-github",
+      "vendor": "minimax",
+      "name": "MiniMax 官方 GitHub",
+      "url": "https://github.com/MiniMax-AI",
+      "type": "github",
+      "intervalHours": 12,
+      "enabled": true,
+      "org": "MiniMax-AI",
+      "allowedHosts": ["github.com", "api.github.com", "minimax.io", "www.minimax.io"],
+      "notes": "MiniMax 系列官方开源模型仓库",
+      "backfill": { "limit": 40, "months": 36 },
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["cookbook", "example", "demos", "demo", "template", "awesome", "cheatsheet", "docs", "documentation", "website", "boilerplate", "starter", "playground", "tutorial", "guide", "benchmark", "evals", "datasets", "papers", "skills", "prompts"]
+      }
+    },
+    {
+      "id": "zai-github",
+      "vendor": "zai",
+      "name": "Z.ai 官方 GitHub",
+      "url": "https://github.com/zai-org",
+      "type": "github",
+      "intervalHours": 12,
+      "enabled": true,
+      "org": "zai-org",
+      "allowedHosts": ["github.com", "api.github.com", "z.ai", "docs.z.ai"],
+      "notes": "GLM 系列官方开源模型仓库",
+      "backfill": { "limit": 40, "months": 36 },
+      "ingestNoiseFilter": {
+        "dropMarkersTitleOnly": ["cookbook", "example", "demos", "demo", "template", "awesome", "cheatsheet", "docs", "documentation", "website", "boilerplate", "starter", "playground", "tutorial", "guide", "benchmark", "evals", "datasets", "papers", "skills", "prompts"]
+      }
     }
   ]
 }

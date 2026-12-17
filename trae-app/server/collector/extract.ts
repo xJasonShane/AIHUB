@@ -2,6 +2,7 @@
 
 import { aiEnabled, type CollectorSettings } from './settings.js';
 import { CONNECTOR_TOKENS, isNonModelName, modelNameFromTitle } from './filters.js';
+import { acceptableChineseTitle, buildChineseTitle, cleanSummary } from './naming.js';
 import { CATEGORIES, RELEASE_TYPES, type Candidate, type PageInfo } from './types.js';
 import { cleanText, normalizeName, parseDate, todayIso } from './utils.js';
 
@@ -35,17 +36,19 @@ const DATE_IN_TEXT =
 const URL_DATE = /\/(20\d{2})[/-](0?[1-9]|1[0-2])[/-](0?[1-9]|[12]\d|3[01])(?:[/-]|$)/;
 
 const MARKUP_DATE =
-  /"(?:datePublished|dateCreated|publishedAt|publishDate|publishTime|pubDate|发布时间)"\s*:\s*"([^"]{4,40})"/i;
+  /"(?:datePublished|dateCreated|createdAt|publishedAt|publishDate|publishTime|pubDate|发布时间)"\s*:\s*"([^"]{4,40})"/i;
 
-const AI_SYSTEM_PROMPT = `你是 AIHUB 的数据提取助手。只根据提供的官方公告内容提取结构化信息，并且只输出 JSON。
+const AI_SYSTEM_PROMPT = `你是 AIHUB 的数据提取与中文编辑助手。只根据提供的官方公告内容提取结构化信息，并且只输出 JSON。
 
 规则：
 1. 只能使用公告中明确出现的信息，禁止根据常识、记忆或推测补充。
 2. 无法确认的字段必须为 null 或空数组/空对象。
 3. releaseDate 必须是公告中出现的日期，格式 YYYY-MM-DD；无法确认则为 null。
-4. summary 与 highlights 使用中文；summary 不超过 120 字，highlights 最多 3 条、每条不超过 60 字。
-5. specs 只填写公告明确写出的参数，键和值都是字符串。
-6. 如果该公告不是「模型发布」或「模型重大更新」（例如只是功能更新、定价、活动、文档修订），isModelRelease 为 false。
+4. 如果该公告不是「模型发布」或「模型重大更新」（例如只是功能更新、定价、活动、文档修订），isModelRelease 为 false。
+5. titleZh 必须是自洽的中文标题：包含事件主体（模型/产品/公司）以及动作或结果，脱离来源名也能独立理解；保留必要的模型名、产品名、版本号和关键数字原文（如 GPT-6.3 Astra、Qwen4-Max、405B 不改写为 4050 亿）；不写「重磅」「颠覆」「首次」「重新定义」等营销词；原文是介绍、演示或分析（How / Guide / Analysis）时不得改写成「发布 / 推出 / 上线」；原文只提到此前已发布的内容时，不得写成今日发布；不得添加原文没有的公司、模型或能力。
+6. summary 使用中文，首句即答案（谁做了什么、结果或变化是什么），控制在 30-120 字、最多 3 句；保留原文出现的数字、版本号、可用性与价格；AI 领域术语按通行译法，模型名、版本号、技术缩写和人名保留英文；不得用「本文介绍了」「据报道」开头；不得补写原文之外的事实或推断；不得强化原文语气。
+7. highlights 最多 3 条、每条不超过 60 字，中文。
+8. specs 只填写公告明确写出的参数，键和值都是字符串。
 
 输出 JSON：
 {
@@ -55,7 +58,8 @@ const AI_SYSTEM_PROMPT = `你是 AIHUB 的数据提取助手。只根据提供�
   "releaseDate": "YYYY-MM-DD 或 null",
   "releaseType": "正式发布|预览版|重大更新|开放权重|API 上线 或 null",
   "category": "文本|推理|编程|图像|视频|语音|音频|多模态 或 null",
-  "summary": "中文简介或 null",
+  "titleZh": "中文展示标题或 null",
+  "summary": "中文摘要或 null",
   "highlights": ["中文要点"],
   "specs": {"参数名": "参数值"},
   "officialTitle": "公告标题或 null"
@@ -109,11 +113,22 @@ export function findDateInText(text: string, limit = 1200): string | null {
 }
 
 export function dateFromUrl(url: string): string | null {
-  const match = (url || '').match(URL_DATE);
-  if (!match) {
-    return null;
+  const text = url || '';
+  const match = text.match(URL_DATE);
+  if (match) {
+    return parseDate(`${match[1]}-${match[2]}-${match[3]}`);
   }
-  return parseDate(`${match[1]}-${match[2]}-${match[3]}`);
+  // DeepSeek 中文新闻页使用 newsYYMMDD（如 /zh-cn/news/news261214/）
+  const short = text.match(/\/news\/(?:news)?(\d{2})(\d{2})(\d{2})(?:\/|$)/);
+  if (short) {
+    const year = Number(short[1]);
+    const month = Number(short[2]);
+    const day = Number(short[3]);
+    if (year >= 20 && year <= 39 && month >= 1 && month <= 12 && day >= 1 && day <= 31) {
+      return parseDate(`${2000 + year}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`);
+    }
+  }
+  return null;
 }
 
 export function dateFromMarkup(html: string): string | null {
@@ -140,6 +155,7 @@ export function parsePage(url: string, html: string): PageInfo {
   let published = '';
   for (const tag of metaTags(html)) {
     const name = (tag.name ?? tag.property ?? '').toLowerCase();
+    const itemprop = (tag.itemprop ?? '').toLowerCase();
     const content = tag.content ?? '';
     if (!description && (name === 'description' || name === 'og:description')) {
       description = content;
@@ -147,7 +163,8 @@ export function parsePage(url: string, html: string): PageInfo {
       title = content;
     } else if (
       !published &&
-      ['article:published_time', 'og:published_time', 'publishdate', 'publish_date', 'date'].includes(name)
+      (['article:published_time', 'og:published_time', 'publishdate', 'publish_date', 'date'].includes(name)
+        || ['datepublished', 'datecreated'].includes(itemprop))
     ) {
       published = content;
     }
@@ -162,8 +179,8 @@ export function parsePage(url: string, html: string): PageInfo {
   const publishedAt =
     parseDate(published) ??
     dateFromMarkup(html) ??
-    findDateInText(text) ??
     dateFromUrl(url) ??
+    findDateInText(text) ??
     findDateInText(text, 6000);
   return {
     url,
@@ -190,6 +207,28 @@ function cleanName(raw: string): string {
   return tokens.join(' ').replace(/^[\s.,;:-]+|[\s.,;:-]+$/g, '');
 }
 
+const CJK_TEXT = /[\u4e00-\u9fff]/;
+const CJK_TITLE_LEAD = /^([A-Za-z][A-Za-z0-9.\-+ ]{1,50}?)(?=\s*[\u4e00-\u9fff，,：:|｜])/;
+
+/** 中文标题通常以「模型名 + 中文动作」开头（如 DeepSeek-R1 发布）。 */
+function chineseTitleLead(title: string): string | null {
+  if (!CJK_TEXT.test(title)) {
+    return null;
+  }
+  const match = CJK_TITLE_LEAD.exec(title.trim());
+  if (!match) {
+    return null;
+  }
+  const lead = (match[1] ?? '').trim();
+  if (!lead || lead.length > 50 || !/\d/.test(lead)) {
+    return null;
+  }
+  if (lead.split(/\s+/).length > 6 || isNonModelName(lead)) {
+    return null;
+  }
+  return lead;
+}
+
 /** 从标题中提取模型名，并要求该名称确实出现在公告正文中。 */
 export function extractName(
   title: string,
@@ -206,6 +245,12 @@ export function extractName(
   const lead = modelNameFromTitle(normalizedTitle);
   if (lead && haystack.includes(normalizeName(lead))) {
     return lead;
+  }
+
+  // 中文官方标题：优先取开头的主体，避免把正文/副标题里提到的其他模型当成模型名
+  const cnLead = chineseTitleLead(normalizedTitle);
+  if (cnLead && haystack.includes(normalizeName(cnLead)) && !isNonModelName(cnLead)) {
+    return cnLead;
   }
 
   for (const pattern of [EN_VERB_NAME, VERB_DESC_NAME, NAME_BEFORE]) {
@@ -261,17 +306,18 @@ export function ruleSummary(
   date: string,
   modelName: string | null,
   origin = '',
+  displayTitle = '',
 ): string {
   if (origin === 'huggingface') {
-    return `${vendorName} 于 ${date} 在官方 Hugging Face 组织发布 ${modelName ?? title}。`;
+    return `${vendorName} 于 ${date} 在官方 Hugging Face 组织发布 ${modelName ?? (displayTitle || title)}。`;
   }
   if (origin === 'github-repo') {
-    return `${vendorName} 于 ${date} 在官方 GitHub 组织发布 ${modelName ?? title}。`;
+    return `${vendorName} 于 ${date} 在官方 GitHub 组织发布 ${modelName ?? (displayTitle || title)}。`;
   }
   if (modelName) {
-    return `${vendorName} 于 ${date} 发布 ${modelName}，官方公告标题为《${title}》。`;
+    return `${vendorName} 于 ${date} 发布 ${modelName}。`;
   }
-  return `${vendorName} 官方公告《${title}》，发布日期 ${date}。`;
+  return `${vendorName} 于 ${date} 发布 ${displayTitle || title}。`;
 }
 
 export interface BuildCandidateInput {
@@ -298,18 +344,31 @@ export function buildCandidate(input: BuildCandidateInput): Candidate | null {
   if (!modelName) {
     return null;
   }
+  const origin = input.origin ?? '';
+  const releaseType = inferReleaseType(input.title, input.page.description);
+  const displayTitle = buildChineseTitle({
+    vendor: input.vendor,
+    originalTitle: input.title,
+    modelName,
+    releaseType,
+    openWeights: releaseType === '开放权重' || origin === 'github-repo' || origin === 'huggingface',
+    origin,
+    vendorName: input.vendorName,
+  });
   return {
     vendor: input.vendor,
     sourceId: input.sourceId,
     url: input.url,
     officialTitle: cleanText(input.title, 160),
+    displayTitle,
+    origin,
     sourceName: input.sourceName,
     modelName,
     series: null,
     releaseDate: date,
-    releaseType: inferReleaseType(input.title, input.page.description),
+    releaseType,
     category: inferCategory(input.title),
-    summary: ruleSummary(input.vendorName, cleanText(input.title, 120), date, modelName, input.origin ?? ''),
+    summary: ruleSummary(input.vendorName, cleanText(input.title, 120), date, modelName, origin, displayTitle),
     highlights: [],
     specs: {},
     specsSource: null,
@@ -433,8 +492,21 @@ export function applyAi(
   if (typeof ai.releaseDate === 'string' && ai.releaseDate && ai.releaseDate !== result.releaseDate) {
     warnings.push(`AI 提取日期 ${ai.releaseDate} 与来源日期 ${result.releaseDate} 不一致，保留来源日期`);
   }
+  if (typeof ai.titleZh === 'string' && ai.titleZh.trim()) {
+    if (
+      acceptableChineseTitle(ai.titleZh, {
+        modelName: result.modelName,
+        vendor: result.vendor,
+        sourceText: `${page.title} ${page.description} ${page.text}`,
+      })
+    ) {
+      result.displayTitle = cleanText(ai.titleZh, 120);
+    } else {
+      warnings.push('AI 返回的中文标题未通过自洽校验，已回退到规则生成标题');
+    }
+  }
   if (typeof ai.summary === 'string' && ai.summary.trim().length >= 10) {
-    result.summary = cleanText(ai.summary, 400);
+    result.summary = cleanSummary(cleanText(ai.summary, 400));
   }
   if (Array.isArray(ai.highlights)) {
     const cleaned = ai.highlights
